@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Coffee, Landmark, MapPin, Star, Users, Utensils } from "lucide-react";
+import { Coffee, Landmark, MapPin, Users, Utensils } from "lucide-react";
 import { hotel } from "@/lib/hotel";
 import { media } from "@/lib/media";
 import { HeroCarousel } from "@/components/site/hero-carousel";
@@ -19,12 +19,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-const quotes = [
-  { text: "Un almuerzo que se convirtió en una celebración de mi cumpleaños, en este bello hotel colonial.", who: "Huésped en Instagram" },
-  { text: "Un agradable despertar, bendecida y con un delicioso café.", who: "Irene G." },
-  { text: "Teziutlán… súper recomendado para un buen descanso.", who: "Claudia S." },
-];
 
 const rooms = [
   { img: media.galeria09, name: "Habitación Doble", cap: "Hasta 2 personas" },
@@ -54,16 +48,6 @@ function Index() {
             <p className="font-display text-2xl italic text-navy">
               Siempre comprometidos con la calidad en el servicio
             </p>
-          </div>
-          <div className="mt-10 flex flex-wrap gap-10">
-            <div>
-              <p className="flex items-center gap-2 font-display text-5xl">{hotel.rating}<Star className="size-6 fill-gold text-gold" /></p>
-              <p className="eyebrow mt-1 text-muted-foreground">{hotel.reviews} reseñas en Google</p>
-            </div>
-            <div>
-              <p className="font-display text-5xl">1 min</p>
-              <p className="eyebrow mt-1 text-muted-foreground">del centro histórico</p>
-            </div>
           </div>
         </Reveal>
         <Reveal variant="media" delay={140} className="relative">
@@ -109,25 +93,6 @@ function Index() {
           <Feature className="md:col-span-5" delay={100} img={media.cafeManana} icon={<Coffee className="size-4" />} title="Desayuno y café" text="Empiece el día con un buen café bajo el tragaluz del patio." />
           <Feature className="md:col-span-5" img={media.salonCantera} icon={<Landmark className="size-4" />} title="Salones coloniales" text="Chimeneas de cantera tallada y arte que cuenta la historia de la casa." />
           <Feature className="md:col-span-7" delay={100} img={media.patioEvento} icon={<Users className="size-4" />} title="Eventos" text="Cumpleaños, comuniones y reuniones en un patio con columnas salomónicas." />
-        </div>
-      </section>
-
-      <section className="bg-muted py-28">
-        <div className="mx-auto max-w-5xl px-6 text-center">
-          <Reveal>
-            <p className="eyebrow text-terracotta">Lo que dicen nuestros huéspedes</p>
-          </Reveal>
-          <div className="mt-12 grid gap-12 md:grid-cols-3">
-            {quotes.map((quote, index) => (
-              <Reveal key={quote.who} delay={index * 120}>
-                <figure>
-                  <span className="font-display text-6xl leading-none text-gold">“</span>
-                  <blockquote className="font-display text-2xl italic leading-snug">{quote.text}</blockquote>
-                  <figcaption className="eyebrow mt-5 text-muted-foreground">{quote.who}</figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 

@@ -1,6 +1,18 @@
+import { QueryClient } from "@tanstack/react-query";
+import { createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { HeroCarousel } from "@/components/site/hero-carousel";
+import { routeTree } from "@/routeTree.gen";
+
+function renderHeroCarousel() {
+  const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+  return render(
+    <RouterContextProvider router={router}>
+      <HeroCarousel />
+    </RouterContextProvider>,
+  );
+}
 
 describe("HeroCarousel", () => {
   beforeEach(() => {
@@ -24,7 +36,7 @@ describe("HeroCarousel", () => {
   });
 
   it("renders 3 hotel photos and synchronizes the 3-part description across slides", () => {
-    const { container } = render(<HeroCarousel />);
+    const { container } = renderHeroCarousel();
     const images = container.querySelectorAll("img.hero-reel-img");
     expect(images).toHaveLength(3);
 
@@ -47,15 +59,22 @@ describe("HeroCarousel", () => {
     ).toBeInTheDocument();
   });
 
-  it("allows manual scene selection and pausing", () => {
-    render(<HeroCarousel />);
-    const tabs = screen.getAllByRole("tab");
-    expect(tabs).toHaveLength(3);
-
-    fireEvent.click(tabs[2]!);
-    expect(
-      screen.getByText(/siempre comprometidos con la calidad en el servicio/i),
-    ).toBeInTheDocument();
+  it("allows pausing the automatic scene rotation", () => {
+    renderHeroCarousel();
+    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Llegada")).toHaveAttribute("type", "date");
+    expect(screen.getByLabelText("Salida")).toHaveAttribute("type", "date");
+    expect(screen.getByLabelText("Huéspedes")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Consultar disponibilidad/i })).toHaveAttribute(
+      "href",
+      expect.stringContaining("mailto:"),
+    );
+    expect(screen.getByRole("link", { name: "Habitaciones" })).toHaveAttribute(
+      "href",
+      "/habitaciones",
+    );
+    expect(screen.getByRole("link", { name: "Galería" })).toHaveAttribute("href", "/galeria");
+    expect(screen.getByRole("link", { name: "Cómo llegar" })).toHaveAttribute("href", "/contacto");
 
     const pauseBtn = screen.getByRole("button", { name: /Pausar carrusel/i });
     fireEvent.click(pauseBtn);
@@ -68,8 +87,7 @@ describe("HeroCarousel", () => {
       vi.advanceTimersByTime(12000);
     });
     expect(
-      screen.getByText(/siempre comprometidos con la calidad en el servicio/i),
+      screen.getByText(/En el Hotel Virreynal de Teziutlán le ofrecemos la estancia placentera/i),
     ).toBeInTheDocument();
   });
 });
-
