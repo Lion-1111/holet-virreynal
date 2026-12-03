@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type CSSProperties } from "react";
-import { MapPin, Star, Users } from "lucide-react";
-import { hotel, reservationMailto } from "@/lib/hotel";
+import type { ReactNode } from "react";
+import { Coffee, Landmark, MapPin, Star, Users, Utensils } from "lucide-react";
+import { hotel } from "@/lib/hotel";
 import { media } from "@/lib/media";
-import { ExperiencesTimeline } from "@/components/site/experiences-timeline";
+import { HeroCarousel } from "@/components/site/hero-carousel";
 import { Reveal } from "@/components/site/reveal";
 
 export const Route = createFileRoute("/")({
@@ -32,71 +32,29 @@ const rooms = [
   { img: media.galeria11, name: "Suite Dúplex", cap: "Hasta 5 personas" },
 ];
 
-function heroDelay(delay: number) {
-  return { "--hero-delay": `${delay}ms` } as CSSProperties;
-}
-
-function BookingBar() {
-  const [inDate, setIn] = useState("");
-  const [outDate, setOut] = useState("");
-  const [guests, setGuests] = useState("2");
-  const href = reservationMailto(
-    `Hola, me gustaría reservar.\nLlegada: ${inDate || "-"}\nSalida: ${outDate || "-"}\nHuéspedes: ${guests}`,
-  );
-  const field = "w-full border-0 border-b border-gold/60 bg-transparent py-2 text-sm text-primary-foreground outline-hidden [color-scheme:dark]";
-  return (
-    <div className="grid gap-6 bg-navy/90 p-6 backdrop-blur md:grid-cols-[1fr_1fr_1fr_auto] md:items-end md:p-8">
-      <label className="block">
-        <span className="eyebrow text-gold">Llegada</span>
-        <input type="date" value={inDate} onChange={(e) => setIn(e.target.value)} className={field} />
-      </label>
-      <label className="block">
-        <span className="eyebrow text-gold">Salida</span>
-        <input type="date" value={outDate} onChange={(e) => setOut(e.target.value)} className={field} />
-      </label>
-      <label className="block">
-        <span className="eyebrow text-gold">Huéspedes</span>
-        <select value={guests} onChange={(e) => setGuests(e.target.value)} className={field}>
-          {["1", "2", "3", "4", "5"].map((g) => (
-            <option key={g} value={g} className="text-navy">{g}</option>
-          ))}
-        </select>
-      </label>
-      <a href={href} className="eyebrow bg-gold px-8 py-4 text-center text-navy transition-colors duration-300 hover:bg-terracotta hover:text-primary-foreground">
-        Consultar disponibilidad
-      </a>
-    </div>
-  );
-}
-
 function Index() {
   return (
     <>
-      <section className="relative flex min-h-screen flex-col justify-end overflow-hidden">
-        <img src={media.patioTragaluz} alt="Patio central del hotel con tragaluz y arcos coloniales" fetchPriority="high" className="hero-image absolute inset-0 size-full object-cover" />
-        <div className="bg-overlay absolute inset-0" />
-        <div className="relative mx-auto w-full max-w-7xl px-6 pb-10 pt-40 text-primary-foreground">
-          <p className="hero-enter eyebrow text-gold" style={heroDelay(180)}>Teziutlán · Puebla · México</p>
-          <h1 className="hero-enter mt-6 max-w-4xl text-6xl leading-[0.95] md:text-8xl" style={heroDelay(320)}>
-            Donde el descanso <em className="text-gold">se vuelve</em> tradición
-          </h1>
-          <p className="hero-enter mt-6 max-w-xl text-base font-light text-primary-foreground/85" style={heroDelay(480)}>
-            Una casona virreinal en el centro de Teziutlán, con la calidez que distingue a nuestro personal.
-          </p>
-          <div className="hero-enter mt-12" style={heroDelay(640)}><BookingBar /></div>
-        </div>
-      </section>
+      <HeroCarousel />
 
       <section className="mx-auto grid max-w-7xl gap-16 px-6 py-28 md:grid-cols-2 md:items-center">
         <Reveal>
           <p className="eyebrow text-terracotta">Bienvenido</p>
           <h2 className="mt-4 text-5xl md:text-6xl">Una estancia placentera, a pasos del centro</h2>
           <div className="mt-6 h-px w-20 origin-left bg-gold" />
-          <p className="mt-8 leading-relaxed text-muted-foreground">
-            En el Hotel Virreynal de Teziutlán le ofrecemos la estancia placentera que requiere su viaje de negocios,
-            familiar o de descanso. Un lugar donde el descanso, la tranquilidad y el servicio se funden para consentir
-            sus sentidos. Es para nosotros un placer atenderle, siempre comprometidos con la calidad en el servicio.
-          </p>
+          <div className="mt-8 space-y-4 leading-relaxed text-muted-foreground">
+            <p>
+              En el Hotel Virreynal de Teziutlán le ofrecemos la estancia placentera que requiere su viaje de negocios,
+              familiar o descanso.
+            </p>
+            <p>
+              Un lugar donde el descanso, la tranquilidad y el servicio se funden para consentir sus sentidos. Es para
+              nosotros un placer atenderle con la calidez que distingue a nuestro personal.
+            </p>
+            <p className="font-display text-2xl italic text-navy">
+              Siempre comprometidos con la calidad en el servicio
+            </p>
+          </div>
           <div className="mt-10 flex flex-wrap gap-10">
             <div>
               <p className="flex items-center gap-2 font-display text-5xl">{hotel.rating}<Star className="size-6 fill-gold text-gold" /></p>
@@ -141,7 +99,18 @@ function Index() {
         </div>
       </section>
 
-      <ExperiencesTimeline />
+      <section className="mx-auto max-w-7xl px-6 py-28">
+        <Reveal className="text-center">
+          <p className="eyebrow text-terracotta">Experiencias</p>
+          <h2 className="mx-auto mt-4 max-w-3xl text-5xl md:text-6xl">Sabores, patios y celebraciones</h2>
+        </Reveal>
+        <div className="mt-16 grid gap-6 md:grid-cols-12">
+          <Feature className="md:col-span-7" img={media.mesaTalavera} icon={<Utensils className="size-4" />} title="Restaurante" text="Mesas vestidas con talavera poblana para desayunos, comidas y sobremesas largas." />
+          <Feature className="md:col-span-5" delay={100} img={media.cafeManana} icon={<Coffee className="size-4" />} title="Desayuno y café" text="Empiece el día con un buen café bajo el tragaluz del patio." />
+          <Feature className="md:col-span-5" img={media.salonCantera} icon={<Landmark className="size-4" />} title="Salones coloniales" text="Chimeneas de cantera tallada y arte que cuenta la historia de la casa." />
+          <Feature className="md:col-span-7" delay={100} img={media.patioEvento} icon={<Users className="size-4" />} title="Eventos" text="Cumpleaños, comuniones y reuniones en un patio con columnas salomónicas." />
+        </div>
+      </section>
 
       <section className="bg-muted py-28">
         <div className="mx-auto max-w-5xl px-6 text-center">
@@ -175,5 +144,20 @@ function Index() {
         </Reveal>
       </section>
     </>
+  );
+}
+
+function Feature({ img, title, text, icon, className, delay = 0 }: { img: string; title: string; text: string; icon: ReactNode; className: string; delay?: number }) {
+  return (
+    <Reveal className={`h-[460px] ${className}`} delay={delay} variant="media">
+      <article className="group relative size-full overflow-hidden">
+        <img src={img} alt={title} loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.035]" />
+        <div className="absolute inset-0 bg-linear-to-t from-navy/90 via-navy/20 to-transparent" />
+        <div className="absolute bottom-0 p-8 text-primary-foreground transition-transform duration-500 ease-out group-hover:-translate-y-1">
+          <p className="eyebrow flex items-center gap-2 text-gold">{icon}{title}</p>
+          <p className="mt-3 max-w-md font-display text-2xl leading-snug">{text}</p>
+        </div>
+      </article>
+    </Reveal>
   );
 }

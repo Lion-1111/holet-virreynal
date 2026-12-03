@@ -22,6 +22,5 @@ export const media = {
   patioEvento: "/images/patio-evento.jpg",
   patioTragaluz: "/images/patio-tragaluz.jpg",
   salonCantera: "/images/salon-cantera.jpg",
-  timelineFrame: "/images/timeline-frame.png",
 } as const;
 
