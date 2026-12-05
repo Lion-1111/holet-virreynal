@@ -14,6 +14,11 @@ describe("ChristmasScene", () => {
     const { container } = render(<ChristmasScene />);
 
     expect(screen.getByRole("region", { name: /bienvenida navideña/i })).toBeInTheDocument();
+    expect(screen.queryByText(/navidad 2026/i)).not.toBeInTheDocument();
+    expect(container.querySelector(".scene-background")).toHaveAttribute(
+      "src",
+      "/images/christmas-2026/ornamental-background.png",
+    );
     expect(screen.getByRole("img", { name: /Virreynal Hotel & Suites/i })).toHaveAttribute(
       "src",
       "/images/christmas-2026/virreynal-logo.png",

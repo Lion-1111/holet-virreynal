@@ -159,10 +159,6 @@ export function ChristmasScene(): ReactElement | null {
       <Snow paused={false} enabled />
       <div className="scene-header">
         <span className="hotel-label">HOTEL &amp; SUITES</span>
-        <span className="season-label">
-          <span className="season-line" aria-hidden="true" />
-          NAVIDAD 2026
-        </span>
       </div>
       <div className="identity-stage">
         <div className="logo-stage">
