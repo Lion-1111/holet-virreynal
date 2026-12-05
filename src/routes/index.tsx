@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Coffee, Landmark, MapPin, Users, Utensils } from "lucide-react";
 import { hotel } from "@/lib/hotel";
 import { media } from "@/lib/media";
+import { ChristmasScene } from "@/components/site/christmas-scene";
 import { HeroCarousel } from "@/components/site/hero-carousel";
 import { Reveal } from "@/components/site/reveal";
 
@@ -29,6 +30,7 @@ const rooms = [
 function Index() {
   return (
     <>
+      <ChristmasScene />
       <HeroCarousel />
 
       <section className="mx-auto grid max-w-7xl gap-16 px-6 py-28 md:grid-cols-2 md:items-center">
