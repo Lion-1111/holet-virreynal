@@ -247,7 +247,7 @@ html.christmas-intro-active header {
 
 .christmas-scene {
   --snow: oklch(0.96 0.013 90);
-  --snow-density: 92;
+  --snow-density: 150;
   --snow-fall-speed: 0.027;
   --snow-drift: 0.022;
   --scene-center: oklch(0.24 0.053 268);
@@ -272,7 +272,7 @@ html.christmas-intro-active header {
 
 .christmas-scene--intro {
   position: fixed;
-  z-index: 40;
+  z-index: 60;
   inset: 0;
 }
 
