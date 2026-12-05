@@ -125,11 +125,31 @@ function Snow({ paused, enabled }: { paused: boolean; enabled: boolean }): React
   return <canvas className="snow-layer" ref={canvasRef} aria-hidden="true" />;
 }
 
-export function ChristmasScene(): ReactElement {
+export function ChristmasScene(): ReactElement | null {
   const [replay, setReplay] = useState(0);
+  const [leaving, setLeaving] = useState(false);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const exitDelay = reducedMotion ? 0 : 5200;
+    const fadeDuration = reducedMotion ? 0 : 700;
+    const exitTimer = window.setTimeout(() => setLeaving(true), exitDelay);
+    const removeTimer = window.setTimeout(() => setVisible(false), exitDelay + fadeDuration);
+
+    return () => {
+      window.clearTimeout(exitTimer);
+      window.clearTimeout(removeTimer);
+    };
+  }, []);
+
+  if (!visible) return null;
 
   return (
-    <section className="christmas-scene" aria-label="Animación navideña del Hotel Virreynal">
+    <section
+      className={`christmas-scene christmas-scene--intro${leaving ? " christmas-scene--leaving" : ""}`}
+      aria-label="Bienvenida navideña del Hotel Virreynal"
+    >
       <img src={SCENE_BACKGROUND} className="scene-background" alt="" aria-hidden="true" />
       <Snow paused={false} enabled />
       <div className="scene-header">

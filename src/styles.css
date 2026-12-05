@@ -265,6 +265,23 @@
   color: var(--cream);
 }
 
+.christmas-scene--intro {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+}
+
+.christmas-scene--leaving {
+  animation: christmas-scene-exit 700ms ease both;
+  pointer-events: none;
+}
+
+@keyframes christmas-scene-exit {
+  to {
+    opacity: 0;
+  }
+}
+
 .scene-background {
   position: absolute;
   z-index: -1;
@@ -685,6 +702,10 @@
   }
 
   .hotel-logo {
+    animation: none;
+  }
+
+  .christmas-scene--leaving {
     animation: none;
   }
 

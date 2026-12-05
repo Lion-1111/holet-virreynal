@@ -1,9 +1,10 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ChristmasScene } from "@/components/site/christmas-scene";
 
 describe("ChristmasScene", () => {
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 
@@ -12,7 +13,7 @@ describe("ChristmasScene", () => {
 
     const { container } = render(<ChristmasScene />);
 
-    expect(screen.getByRole("region", { name: /animación navideña/i })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: /bienvenida navideña/i })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: /Virreynal Hotel & Suites/i })).toHaveAttribute(
       "src",
       "/images/christmas-2026/virreynal-logo.png",
@@ -23,5 +24,20 @@ describe("ChristmasScene", () => {
 
     expect(container.querySelector(".hat-touch")).toBeInTheDocument();
     expect(container.querySelectorAll(".hat-snow-release span")).toHaveLength(8);
+  });
+
+  it("automatically reveals the hotel page after the welcome animation", () => {
+    vi.useFakeTimers();
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+
+    render(<ChristmasScene />);
+
+    expect(screen.getByRole("region", { name: /bienvenida navideña/i })).toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(5900);
+    });
+
+    expect(screen.queryByRole("region", { name: /bienvenida navideña/i })).not.toBeInTheDocument();
   });
 });
