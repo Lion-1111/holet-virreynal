@@ -15,6 +15,9 @@ import appCss from "../styles.css?url";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 
+const SITE_URL = "https://www.hotelsuitesvirreynal.com.mx";
+const SOCIAL_IMAGE_URL = `${SITE_URL}/images/logodelhotelvirreynal.jpeg`;
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -82,11 +85,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Hotel & Suites Virreynal" },
       { property: "og:title", content: "Hotel & Suites Virreynal · Teziutlán" },
       { property: "og:description", content: "Hotel colonial en el centro de Teziutlán, Puebla: descanso, tranquilidad y servicio cálido." },
+      { property: "og:url", content: SITE_URL },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "/images/logodelhotelvirreynal.jpeg" },
+      { property: "og:image", content: SOCIAL_IMAGE_URL },
+      { property: "og:image:secure_url", content: SOCIAL_IMAGE_URL },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "827" },
+      { property: "og:image:height", content: "827" },
       { property: "og:image:alt", content: "Logo del Hotel & Suites Virreynal" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/images/logodelhotelvirreynal.jpeg" },
+      { name: "twitter:image", content: SOCIAL_IMAGE_URL },
       { name: "twitter:image:alt", content: "Logo del Hotel & Suites Virreynal" },
     ],
     links: [
