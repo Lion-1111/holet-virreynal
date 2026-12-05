@@ -134,12 +134,17 @@ export function ChristmasScene(): ReactElement | null {
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const exitDelay = reducedMotion ? 0 : 5200;
     const fadeDuration = reducedMotion ? 0 : 700;
+    document.documentElement.classList.add("christmas-intro-active");
     const exitTimer = window.setTimeout(() => setLeaving(true), exitDelay);
-    const removeTimer = window.setTimeout(() => setVisible(false), exitDelay + fadeDuration);
+    const removeTimer = window.setTimeout(() => {
+      setVisible(false);
+      document.documentElement.classList.remove("christmas-intro-active");
+    }, exitDelay + fadeDuration);
 
     return () => {
       window.clearTimeout(exitTimer);
       window.clearTimeout(removeTimer);
+      document.documentElement.classList.remove("christmas-intro-active");
     };
   }, []);
 

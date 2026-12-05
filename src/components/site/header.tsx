@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { hotel } from "@/lib/hotel";
@@ -11,6 +11,8 @@ const nav = [
 ] as const;
 
 export function Header() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isHomePage = pathname === "/";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -19,6 +21,9 @@ export function Header() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+  useEffect(() => {
+    if (isHomePage) setOpen(false);
+  }, [isHomePage]);
 
   return (
     <header
@@ -29,33 +34,51 @@ export function Header() {
           <span className="block font-display text-3xl italic">Virreynal</span>
           <span className="eyebrow block text-[0.55rem] text-gold">Hotel & Suites · Teziutlán</span>
         </Link>
-        <nav className="hidden items-center gap-9 md:flex">
+        {!isHomePage && (
+          <>
+            <nav className="hidden items-center gap-9 md:flex">
+              {nav.map((n) => (
+                <Link
+                  key={n.to}
+                  to={n.to}
+                  activeOptions={{ exact: true }}
+                  className="eyebrow text-primary-foreground/85 transition-colors hover:text-gold data-[status=active]:text-gold"
+                >
+                  {n.label}
+                </Link>
+              ))}
+              <a
+                href={hotel.phoneHref}
+                className="eyebrow border border-gold bg-gold px-5 py-3 text-navy transition-colors hover:bg-transparent hover:text-gold"
+              >
+                Reservar
+              </a>
+            </nav>
+            <button
+              className="text-primary-foreground md:hidden"
+              onClick={() => setOpen(!open)}
+              aria-label="Menú"
+            >
+              {open ? <X /> : <Menu />}
+            </button>
+          </>
+        )}
+      </div>
+      {!isHomePage && open && (
+        <nav className="flex flex-col gap-5 border-t border-gold/30 px-6 py-6 md:hidden">
           {nav.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              activeOptions={{ exact: true }}
-              className="eyebrow text-primary-foreground/85 transition-colors hover:text-gold data-[status=active]:text-gold"
+              onClick={() => setOpen(false)}
+              className="eyebrow text-primary-foreground"
             >
               {n.label}
             </Link>
           ))}
-          <a href={hotel.phoneHref} className="eyebrow border border-gold bg-gold px-5 py-3 text-navy transition-colors hover:bg-transparent hover:text-gold">
+          <a href={hotel.phoneHref} className="eyebrow bg-gold px-5 py-3 text-center text-navy">
             Reservar
           </a>
-        </nav>
-        <button className="text-primary-foreground md:hidden" onClick={() => setOpen(!open)} aria-label="Menú">
-          {open ? <X /> : <Menu />}
-        </button>
-      </div>
-      {open && (
-        <nav className="flex flex-col gap-5 border-t border-gold/30 px-6 py-6 md:hidden">
-          {nav.map((n) => (
-            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="eyebrow text-primary-foreground">
-              {n.label}
-            </Link>
-          ))}
-          <a href={hotel.phoneHref} className="eyebrow bg-gold px-5 py-3 text-center text-navy">Reservar</a>
         </nav>
       )}
     </header>

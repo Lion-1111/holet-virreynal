@@ -23,9 +23,9 @@ describe("HeroCarousel", () => {
         constructor(cb: IntersectionObserverCallback) {
           cb([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver);
         }
-        observe() {}
-        unobserve() {}
-        disconnect() {}
+        observe() { }
+        unobserve() { }
+        disconnect() { }
       },
     );
   });

@@ -48,10 +48,10 @@ function BookingBar() {
     `Hola, me gustaría reservar.\nLlegada: ${inDate || "-"}\nSalida: ${outDate || "-"}\nHuéspedes: ${guests}`,
   );
   const field =
-    "mt-2 w-full border-0 border-b border-border bg-transparent px-0 py-2 text-sm text-navy outline-hidden transition-colors focus:border-terracotta [color-scheme:light]";
+    "mt-1 w-full border-0 border-b border-border bg-transparent px-0 py-1.5 text-sm text-navy outline-hidden transition-colors focus:border-terracotta [color-scheme:light] sm:mt-2 sm:py-2";
   return (
-    <section className="relative z-10 bg-cream px-4 pb-5 pt-24 sm:px-6 md:pb-7 md:pt-28">
-      <div className="mx-auto max-w-7xl">
+    <section className="relative z-20 mx-auto -mt-20 max-w-7xl px-3 sm:px-6">
+      <div className="bg-cream/95 p-3 shadow-[0_12px_40px_-20px_oklch(0.24_0.08_270_/_0.3)] backdrop-blur-md sm:p-5 md:p-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <p className="eyebrow text-navy">Planea tu estancia</p>
           <a
@@ -61,7 +61,7 @@ function BookingBar() {
             ¿Tienes dudas? Llámanos
           </a>
         </div>
-        <div className="grid gap-x-8 gap-y-5 bg-white p-5 shadow-[0_12px_40px_-20px_oklch(0.24_0.08_270_/_0.3)] sm:grid-cols-2 md:grid-cols-[1fr_1fr_0.7fr_auto] md:items-end md:p-6">
+        <div className="grid grid-cols-1 gap-x-3 gap-y-3 bg-white p-4 min-[360px]:grid-cols-2 sm:gap-x-8 sm:gap-y-5 sm:p-5 lg:grid-cols-[1fr_1fr_0.7fr_auto] lg:items-end lg:p-6">
           <label className="block min-w-0">
             <span className="eyebrow text-muted-foreground">Llegada</span>
             <input
@@ -82,7 +82,7 @@ function BookingBar() {
               className={field}
             />
           </label>
-          <label className="block min-w-0">
+          <label className="block min-w-0 min-[360px]:col-span-2 lg:col-span-1">
             <span className="eyebrow text-muted-foreground">Huéspedes</span>
             <select
               aria-label="Huéspedes"
@@ -99,7 +99,7 @@ function BookingBar() {
           </label>
           <a
             href={href}
-            className="eyebrow group flex min-h-12 items-center justify-center gap-3 bg-navy px-6 py-4 text-center text-primary-foreground transition-colors duration-300 hover:bg-terracotta sm:col-span-2 md:col-span-1 md:min-w-56"
+            className="eyebrow group flex min-h-11 items-center justify-center gap-2 bg-navy px-3 py-2 text-center text-[0.62rem] tracking-[0.16em] text-primary-foreground transition-colors duration-300 hover:bg-terracotta min-[360px]:col-span-2 sm:min-h-12 sm:gap-3 sm:px-6 sm:py-4 sm:text-[0.7rem] sm:tracking-[0.3em] lg:col-span-1 lg:min-w-56"
           >
             Consultar disponibilidad
             <ArrowRight
@@ -157,11 +157,10 @@ export function HeroCarousel() {
 
   return (
     <>
-      <BookingBar />
       <section
         ref={sectionRef}
         aria-label="Presentación del Hotel & Suites Virreynal"
-        className="relative flex min-h-[610px] flex-col justify-end overflow-hidden md:min-h-[min(760px,78vh)]"
+        className="relative flex min-h-[min(640px,76svh)] flex-col justify-end overflow-hidden md:min-h-[min(820px,90vh)]"
       >
         {/* Synchronized video-style photo reel */}
         <div className="absolute inset-0 overflow-hidden bg-navy" aria-hidden="true">
@@ -187,14 +186,14 @@ export function HeroCarousel() {
 
         <div className="bg-overlay absolute inset-0" />
 
-        <div className="relative mx-auto grid w-full max-w-7xl flex-1 items-end gap-8 px-5 pb-8 pt-24 text-primary-foreground sm:px-6 md:grid-cols-12 md:gap-10 md:pb-10 md:pt-32">
+        <div className="relative mx-auto grid w-full max-w-7xl flex-1 items-end gap-8 px-5 pb-28 pt-24 text-primary-foreground sm:px-6 md:grid-cols-12 md:gap-10 md:pb-40 md:pt-32">
           <div className="md:col-span-7">
             <p key={`eyebrow-${active}`} className="hero-caption-enter eyebrow text-gold">
               {current.eyebrow}
             </p>
 
             <h1
-              className="hero-enter mt-6 max-w-4xl text-5xl leading-[0.98] sm:text-6xl md:text-6xl lg:text-7xl"
+              className="hero-enter mt-5 max-w-4xl text-[2.5rem] leading-[0.98] sm:mt-6 sm:text-6xl md:text-6xl lg:text-7xl"
               style={heroDelay(320)}
             >
               Siempre comprometidos <em className="text-gold">con la calidad</em> en el servicio
@@ -244,7 +243,7 @@ export function HeroCarousel() {
           aria-pressed={paused}
           disabled={reducedMotion}
           aria-label={paused ? "Reanudar carrusel" : "Pausar carrusel"}
-          className="absolute bottom-4 right-4 inline-flex size-8 items-center justify-center border border-primary-foreground/40 bg-navy/40 text-primary-foreground backdrop-blur transition-colors hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-40 md:bottom-6 md:right-6"
+          className="absolute bottom-20 right-4 inline-flex size-8 items-center justify-center border border-primary-foreground/40 bg-navy/40 text-primary-foreground backdrop-blur transition-colors hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-40 lg:bottom-6 lg:right-6"
         >
           {paused ? (
             <Play className="size-3" aria-hidden="true" />
@@ -253,6 +252,7 @@ export function HeroCarousel() {
           )}
         </button>
       </section>
+      <BookingBar />
     </>
   );
 }

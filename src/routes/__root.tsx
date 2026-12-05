@@ -83,7 +83,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Hotel & Suites Virreynal · Teziutlán" },
       { property: "og:description", content: "Hotel colonial en el centro de Teziutlán, Puebla: descanso, tranquilidad y servicio cálido." },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/images/logodelhotelvirreynal.jpeg" },
+      { property: "og:image:alt", content: "Logo del Hotel & Suites Virreynal" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "/images/logodelhotelvirreynal.jpeg" },
+      { name: "twitter:image:alt", content: "Logo del Hotel & Suites Virreynal" },
     ],
     links: [
       {
