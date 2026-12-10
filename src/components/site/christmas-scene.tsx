@@ -130,6 +130,14 @@ export function ChristmasScene(): ReactElement | null {
   const [leaving, setLeaving] = useState(false);
   const [visible, setVisible] = useState(true);
 
+  const skipIntro = () => {
+    setLeaving(true);
+    setTimeout(() => {
+      setVisible(false);
+      document.documentElement.classList.remove("christmas-intro-active");
+    }, 700);
+  };
+
   useEffect(() => {
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const exitDelay = reducedMotion ? 0 : 5200;
@@ -154,6 +162,7 @@ export function ChristmasScene(): ReactElement | null {
     <section
       className={`christmas-scene christmas-scene--intro${leaving ? " christmas-scene--leaving" : ""}`}
       aria-label="Bienvenida navideña del Hotel Virreynal"
+      onClick={skipIntro}
     >
       <img src={SCENE_BACKGROUND} className="scene-background" alt="" aria-hidden="true" />
       <Snow paused={false} enabled />

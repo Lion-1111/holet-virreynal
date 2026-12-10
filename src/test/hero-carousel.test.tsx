@@ -1,6 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, RouterContextProvider } from "@tanstack/react-router";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { HeroCarousel } from "@/components/site/hero-carousel";
 import { routeTree } from "@/routeTree.gen";
@@ -23,9 +23,9 @@ describe("HeroCarousel", () => {
         constructor(cb: IntersectionObserverCallback) {
           cb([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver);
         }
-        observe() { }
-        unobserve() { }
-        disconnect() { }
+        observe() {}
+        unobserve() {}
+        disconnect() {}
       },
     );
   });
@@ -35,59 +35,21 @@ describe("HeroCarousel", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders 3 hotel photos and synchronizes the 3-part description across slides", () => {
+  it("renders the single entrance photo with its description", () => {
     const { container } = renderHeroCarousel();
     const images = container.querySelectorAll("img.hero-reel-img");
-    expect(images).toHaveLength(3);
+    expect(images).toHaveLength(1);
 
     expect(
       screen.getByText(/En el Hotel Virreynal de Teziutlán le ofrecemos la estancia placentera/i),
-    ).toBeInTheDocument();
-
-    act(() => {
-      vi.advanceTimersByTime(6000);
-    });
-    expect(
-      screen.getByText(/Un lugar donde el descanso, la tranquilidad y el servicio se funden/i),
-    ).toBeInTheDocument();
-
-    act(() => {
-      vi.advanceTimersByTime(6000);
-    });
-    expect(
-      screen.getByText(/Es para nosotros un placer atenderle con la calidez/i),
     ).toBeInTheDocument();
   });
 
-  it("allows pausing the automatic scene rotation", () => {
+  it("does not render its own reservation form", () => {
     renderHeroCarousel();
-    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
-    expect(screen.getByLabelText("Llegada")).toHaveAttribute("type", "date");
-    expect(screen.getByLabelText("Salida")).toHaveAttribute("type", "date");
-    expect(screen.getByLabelText("Huéspedes")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Consultar disponibilidad/i })).toHaveAttribute(
-      "href",
-      expect.stringContaining("mailto:"),
-    );
-    expect(screen.getByRole("link", { name: "Habitaciones" })).toHaveAttribute(
-      "href",
-      "/habitaciones",
-    );
-    expect(screen.getByRole("link", { name: "Galería" })).toHaveAttribute("href", "/galeria");
-    expect(screen.getByRole("link", { name: "Cómo llegar" })).toHaveAttribute("href", "/contacto");
-
-    const pauseBtn = screen.getByRole("button", { name: /Pausar carrusel/i });
-    fireEvent.click(pauseBtn);
-    expect(screen.getByRole("button", { name: /Reanudar carrusel/i })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-
-    act(() => {
-      vi.advanceTimersByTime(12000);
-    });
+    expect(screen.queryByLabelText("Llegada")).not.toBeInTheDocument();
     expect(
-      screen.getByText(/En el Hotel Virreynal de Teziutlán le ofrecemos la estancia placentera/i),
-    ).toBeInTheDocument();
+      screen.queryByRole("link", { name: /Consultar disponibilidad/i }),
+    ).not.toBeInTheDocument();
   });
 });

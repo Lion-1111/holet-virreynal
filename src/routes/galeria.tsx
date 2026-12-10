@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
+import { BookingBar } from "@/components/site/booking-bar";
 import { media } from "@/lib/media";
 
 export const Route = createFileRoute("/galeria")({
@@ -53,7 +54,7 @@ function Galeria() {
   return (
     <>
       <PageHero image={media.galeria12} eyebrow="Galería" title="Historia en cada rincón" />
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-20">
         <Reveal>
           <div className="flex flex-wrap justify-center gap-3">
             {cats.map((c) => (
@@ -73,6 +74,7 @@ function Galeria() {
           ))}
         </div>
       </section>
+      <BookingBar />
       {open && createPortal(
         <div className="lightbox-in fixed inset-0 z-[60] flex items-center justify-center bg-navy p-6" onClick={() => setOpen(null)}>
           <button className="absolute right-6 top-6 z-10 text-gold" aria-label="Cerrar foto"><X className="size-8" /></button>

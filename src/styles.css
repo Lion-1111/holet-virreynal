@@ -152,6 +152,31 @@
   background-image: var(--overlay);
 }
 
+/* Scrim del hero: más oscuro en la franja donde va el texto para asegurar contraste. */
+.hero-scrim {
+  background-image: linear-gradient(
+    180deg,
+    oklch(0.17 0.05 270 / 0.62) 0%,
+    oklch(0.16 0.05 270 / 0.42) 30%,
+    oklch(0.14 0.045 270 / 0.72) 62%,
+    oklch(0.12 0.04 270 / 0.94) 100%
+  );
+}
+
+.hero-shadow {
+  text-shadow:
+    0 1px 2px oklch(0.12 0.03 270 / 0.6),
+    0 8px 34px oklch(0.12 0.03 270 / 0.55);
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 html.christmas-intro-active header {
   opacity: 0;
   pointer-events: none;

@@ -1,8 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Clock, Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { Check, Clock, Facebook, Info, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
-import { hotel, reservationMailto } from "@/lib/hotel";
+import { BookingBar } from "@/components/site/booking-bar";
+import {
+  hotel,
+  hotelFacilities,
+  hotelPolicies,
+  hotelRatings,
+  hotelRestrictions,
+  reservationMailto,
+} from "@/lib/hotel";
 import { media } from "@/lib/media";
 
 export const Route = createFileRoute("/contacto")({
@@ -66,6 +74,49 @@ function Contacto() {
           <iframe title="Mapa del Hotel Virreynal" src={hotel.mapEmbed} className="size-full min-h-[460px]" loading="lazy" />
         </Reveal>
       </section>
+
+      <section className="bg-navy py-24 text-primary-foreground">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal>
+            <p className="eyebrow text-gold">El hotel en detalle</p>
+            <h2 className="mt-4 text-5xl md:text-6xl">Calificaciones, servicios y políticas</h2>
+          </Reveal>
+          <Reveal delay={80} className="mt-14 grid gap-6 md:grid-cols-3">
+            {hotelRatings.map((r) => (
+              <div key={r.source} className="border border-primary-foreground/15 bg-primary-foreground/5 p-8">
+                <p className="font-display text-6xl text-gold">{r.score}</p>
+                <p className="eyebrow mt-4">{r.source} · {r.label}</p>
+                <p className="mt-3 text-sm leading-relaxed text-primary-foreground/70">{r.detail}</p>
+              </div>
+            ))}
+          </Reveal>
+          <div className="mt-16 grid gap-12 border-t border-primary-foreground/10 pt-16 md:grid-cols-2">
+            <Reveal>
+              <h3 className="text-3xl">Servicios del hotel</h3>
+              <ul className="mt-6 space-y-3 text-sm leading-relaxed text-primary-foreground/80">
+                {hotelFacilities.map((f) => (
+                  <li key={f} className="flex gap-3"><Check className="mt-0.5 size-4 shrink-0 text-gold" />{f}</li>
+                ))}
+              </ul>
+              <p className="mt-6 flex gap-3 text-sm text-primary-foreground/60">
+                <Info className="mt-0.5 size-4 shrink-0 text-gold/80" />{hotelRestrictions.join(" · ")}
+              </p>
+            </Reveal>
+            <Reveal delay={120}>
+              <h3 className="text-3xl">Horarios y políticas</h3>
+              <ul className="mt-6 space-y-3 text-sm leading-relaxed text-primary-foreground/80">
+                {hotelPolicies.map((p) => (
+                  <li key={p} className="flex gap-3"><Check className="mt-0.5 size-4 shrink-0 text-gold" />{p}</li>
+                ))}
+              </ul>
+              <p className="mt-6 flex gap-3 text-sm text-primary-foreground/60">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-gold/80" />{hotel.landmark} · {hotel.airport}
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+      <BookingBar />
     </>
   );
 }

@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { BedDouble, Maximize, Tv, Users, Wind, Bath } from "lucide-react";
 import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
-import { hotel, reservationMailto } from "@/lib/hotel";
+import { BookingBar } from "@/components/site/booking-bar";
+import { extraRoomTypes, hotel, reservationMailto } from "@/lib/hotel";
 import { media } from "@/lib/media";
 
 export const Route = createFileRoute("/habitaciones")({
@@ -20,12 +21,12 @@ export const Route = createFileRoute("/habitaciones")({
 });
 
 const rooms = [
-  { name: "Habitación Doble", img: media.galeria09, guests: 2, size: null, text: "Dos camas, ideal para viajes familiares o de trabajo compartido." },
-  { name: "Habitación Queen", img: media.galeria14, guests: 2, size: 25, text: "Cama Queen y un ambiente cálido para descansar después de recorrer el centro." },
-  { name: "Habitación King", img: media.galeria10, guests: 2, size: 30, text: "Más espacio y una cama King para una estancia sin prisas." },
-  { name: "Habitación Deluxe", img: media.galeria08, guests: 2, size: 60, text: "Nuestra habitación más amplia, con detalles coloniales." },
-  { name: "Suite Estándar", img: media.galeria04, guests: 3, size: null, text: "Espacio de estar para quienes viajan en grupo pequeño." },
-  { name: "Suite Dúplex", img: media.galeria11, guests: 5, size: null, text: "Dos niveles, perfecta para familias de hasta cinco personas." },
+  { id: "habitacion-doble", name: "Habitación Doble", img: media.galeria09, guests: 2, size: null, text: "Dos camas, ideal para viajes familiares o de trabajo compartido." },
+  { id: "habitacion-queen", name: "Habitación Queen", img: media.galeria14, guests: 2, size: 25, text: "Cama Queen y un ambiente cálido para descansar después de recorrer el centro." },
+  { id: "habitacion-king", name: "Habitación King", img: media.galeria10, guests: 2, size: 30, text: "Más espacio y una cama King para una estancia sin prisas." },
+  { id: "habitacion-deluxe", name: "Habitación Deluxe", img: media.galeria08, guests: 2, size: 60, text: "Nuestra habitación más amplia, con detalles coloniales." },
+  { id: "suite-estandar", name: "Suite Estándar", img: media.galeria04, guests: 3, size: null, text: "Espacio de estar para quienes viajan en grupo pequeño." },
+  { id: "suite-duplex", name: "Suite Dúplex", img: media.galeria11, guests: 5, size: null, text: "Dos niveles, perfecta para familias de hasta cinco personas." },
 ];
 
 const amenities = [
@@ -49,7 +50,7 @@ function Habitaciones() {
         </Reveal>
         <div className="mt-20 space-y-24">
           {rooms.map((r, i) => (
-            <article key={r.name} className={`grid gap-10 md:grid-cols-2 md:items-center ${i % 2 ? "md:[&>div:first-child]:order-2" : ""}`}>
+            <article key={r.name} id={r.id} className={`grid gap-10 md:grid-cols-2 md:items-center ${i % 2 ? "md:[&>div:first-child]:order-2" : ""}`}>
               <Reveal variant="media">
                 <div className="overflow-hidden">
                   <img src={r.img} alt={r.name} loading={i === 0 ? "eager" : "lazy"} className="aspect-[4/3] w-full object-cover" />
@@ -72,6 +73,32 @@ function Habitaciones() {
           ))}
         </div>
       </section>
+
+      <section className="mx-auto max-w-7xl px-6 pb-24">
+        <Reveal>
+          <div className="border-t border-border pt-16">
+            <p className="eyebrow text-terracotta">Otras configuraciones</p>
+            <h2 className="mt-4 text-5xl">Más opciones al reservar</h2>
+            <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">
+              Además de las habitaciones anteriores, al reservar por teléfono están disponibles estas configuraciones con
+              su cama y servicios. La Habitación Triple Básica es la que publica Agoda, con tarifa de referencia desde
+              $969 MXN por noche.
+            </p>
+          </div>
+        </Reveal>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {extraRoomTypes.map((r, i) => (
+            <Reveal key={r.name} delay={(i % 3) * 90}>
+              <article className="h-full border border-border p-8">
+                <h3 className="text-2xl">{r.name}</h3>
+                <p className="mt-4 flex items-center gap-2 text-sm text-navy"><BedDouble className="size-4 shrink-0 text-gold" />{r.beds}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{r.features}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+      <BookingBar />
     </>
   );
 }
