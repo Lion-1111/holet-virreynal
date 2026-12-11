@@ -8,6 +8,8 @@ import tsConfigPaths from "vite-tsconfig-paths";
 export default defineConfig(({ command }) => ({
   server: {
     port: 8080,
+    host: true,
+    allowedHosts: [".vercel.run"],
   },
   resolve: {
     alias: {
