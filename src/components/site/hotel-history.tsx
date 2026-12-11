@@ -38,6 +38,7 @@ const SLIDE_TRANSITION = "transition-transform duration-1000 ease-in-out";
 
 export function HotelHistory() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const mobileContainerRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [reduced, setReduced] = useState(false);
   const total = slides.length;
@@ -56,6 +57,33 @@ export function HotelHistory() {
     if (!node) return;
 
     const onScroll = () => {
+      if (!node.getClientRects().length) return;
+      const rect = node.getBoundingClientRect();
+      const range = rect.height - window.innerHeight;
+      if (range <= 0) {
+        setActive(0);
+        return;
+      }
+      const progress = Math.min(Math.max(-rect.top / range, 0), 1);
+      setActive(Math.min(total - 1, Math.floor(progress * total)));
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [reduced, total]);
+
+  useEffect(() => {
+    if (reduced || total <= 1) return;
+    const node = mobileContainerRef.current;
+    if (!node) return;
+
+    const onScroll = () => {
+      if (window.matchMedia("(min-width: 1024px)").matches) return;
       const rect = node.getBoundingClientRect();
       const range = rect.height - window.innerHeight;
       if (range <= 0) {
@@ -81,8 +109,45 @@ export function HotelHistory() {
 
   return (
     <>
-      <div className="lg:hidden">
-        <HistoryCards />
+      <div
+        ref={mobileContainerRef}
+        className="relative border-b border-gold/30 lg:hidden"
+        style={{ height: `${total * 100}svh` }}
+      >
+        <div className="sticky top-0 h-[100svh] overflow-hidden bg-[oklch(0.16_0.05_270)]">
+          {slides.map((slide, index) => {
+            const isActive = index === active;
+            const multiple = slide.images.length > 1;
+            return (
+              <article key={slide.heading} className="absolute inset-0" aria-hidden={!isActive}>
+                <div
+                  className={`absolute inset-x-4 top-4 flex h-[40svh] items-stretch ${multiple ? "gap-2" : ""} ${SLIDE_TRANSITION} ${
+                    isActive ? "translate-y-0" : "translate-y-[100svh]"
+                  }`}
+                >
+                  {slide.images.map((src, imageIndex) => (
+                    <img
+                      key={src}
+                      src={src}
+                      alt={slide.imageAlt}
+                      loading={index === 0 && imageIndex === 0 ? "eager" : "lazy"}
+                      className={`h-full min-w-0 ${multiple ? "w-1/2" : "w-full"} object-cover`}
+                    />
+                  ))}
+                </div>
+                <div
+                  className={`absolute inset-x-0 top-[42svh] bottom-0 flex items-start overflow-y-auto ${SLIDE_TRANSITION} ${
+                    isActive ? "translate-y-0" : "-translate-y-[100svh]"
+                  }`}
+                >
+                  <div className="w-full px-4 py-6 sm:px-6">
+                    <SlideCopy slide={slide} />
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
       <div
         ref={containerRef}
@@ -188,7 +253,7 @@ function SlideCopy({ slide }: { slide: HistorySlide }) {
         {slide.heading}
       </h3>
       <div className="mt-4 h-px w-16 bg-gold sm:mt-6" />
-      <p className="mt-4 max-w-md text-sm leading-relaxed text-primary-foreground/85 sm:mt-6 sm:text-base">
+      <p className="mt-4 max-w-md text-base leading-relaxed text-primary-foreground/85 sm:mt-6 sm:text-base">
         {slide.text}
       </p>
     </div>
