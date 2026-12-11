@@ -33,7 +33,7 @@ const slides: HistorySlide[] = [
   },
 ];
 
-const SLIDE_TRANSITION = "transition-transform duration-1000 ease-in-out";
+const SLIDE_TRANSITION = "transition-[opacity,transform] duration-1000 ease-in-out";
 
 export function HotelHistory() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -80,23 +80,20 @@ export function HotelHistory() {
 
   return (
     <>
-      <div className="lg:hidden">
-        <HistoryCards />
-      </div>
       <div
         ref={containerRef}
-        className="relative hidden border-b border-gold/30 lg:block"
+        className="relative border-b border-gold/30"
         style={{ height: `${total * 100}vh` }}
       >
-        <div className="sticky top-0 h-screen overflow-hidden bg-[oklch(0.16_0.05_270)]">
+        <div className="sticky top-0 h-dvh overflow-hidden bg-[oklch(0.16_0.05_270)]">
           {slides.map((slide, index) => {
             const isActive = index === active;
             const multiple = slide.images.length > 1;
             return (
               <article key={slide.heading} className="absolute inset-0" aria-hidden={!isActive}>
                 <div
-                  className={`absolute inset-y-0 left-0 flex w-1/2 flex-col items-stretch justify-center ${multiple ? "gap-2" : ""} ${SLIDE_TRANSITION} ${
-                    isActive ? "translate-y-0" : "translate-y-full"
+                  className={`absolute inset-x-0 top-0 flex h-1/2 flex-col items-stretch justify-center md:inset-y-0 md:right-auto md:h-auto md:w-1/2 ${multiple ? "gap-2" : ""} ${SLIDE_TRANSITION} ${
+                    isActive ? "opacity-100 md:translate-y-0" : "opacity-0 md:translate-y-full"
                   }`}
                 >
                   {slide.images.map((src, imageIndex) => (
@@ -115,8 +112,8 @@ export function HotelHistory() {
                 </div>
 
                 <div
-                  className={`absolute inset-y-0 left-1/2 flex w-1/2 items-center ${SLIDE_TRANSITION} ${
-                    isActive ? "translate-y-0" : "-translate-y-full"
+                  className={`absolute inset-x-0 bottom-0 flex h-1/2 items-center md:inset-y-0 md:right-auto md:left-1/2 md:h-auto md:w-1/2 ${SLIDE_TRANSITION} ${
+                    isActive ? "opacity-100 md:translate-y-0" : "opacity-0 md:-translate-y-full"
                   }`}
                 >
                   <div className="w-full px-4 sm:px-8 md:px-12">
