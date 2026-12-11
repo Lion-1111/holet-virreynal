@@ -1,17 +1,25 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, MapPin, Phone, X } from "lucide-react";
+import { ArrowUpRight, Globe, MapPin, Menu, Phone, X } from "lucide-react";
 import { hotel } from "@/lib/hotel";
+import { useSiteLanguage } from "@/lib/site-language";
 
-const nav = [
-  { to: "/", label: "Inicio" },
-  { to: "/habitaciones", label: "Habitaciones" },
-  { to: "/galeria", label: "Galería" },
-  { to: "/contacto", label: "Contacto" },
+const navItems = [
+  { to: "/", es: "Inicio", en: "Home" },
+  { to: "/habitaciones", es: "Habitaciones", en: "Rooms" },
+  { to: "/galeria", es: "Galería", en: "Gallery" },
+  { to: "/contacto", es: "Contacto", en: "Contact" },
 ] as const;
 
 export function Header() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isHome = pathname === "/";
+  const { language, setLanguage } = useSiteLanguage();
+  const isEnglish = language === "en";
+  const nav = navItems.map((item) => ({
+    to: item.to,
+    label: isEnglish ? item.en : item.es,
+  }));
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -33,38 +41,100 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open
-          ? "bg-navy/95 shadow-lg backdrop-blur"
-          : "bg-linear-to-b from-navy/70 to-transparent"
-      }`}
+      className={
+        isHome
+          ? "relative z-50 border-b border-navy/10 bg-white text-navy"
+          : `fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+              scrolled || open
+                ? "bg-navy/95 shadow-lg backdrop-blur"
+                : "bg-linear-to-b from-navy/70 to-transparent"
+            }`
+      }
     >
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:h-16 sm:px-6">
-        <Link to="/" className="leading-none text-primary-foreground">
-          <span className="block font-display text-xl italic sm:text-2xl">Virreynal</span>
-          <span className="eyebrow block text-[0.42rem] text-gold sm:text-[0.5rem]">
-            Hotel & Suites · Teziutlán
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 ${
+          isHome ? "h-[4.25rem]" : "h-14 sm:h-16"
+        }`}
+      >
+        <Link to="/" className={`leading-none ${isHome ? "text-navy" : "text-primary-foreground"}`}>
+          <span className="block font-display text-2xl italic sm:text-[1.75rem]">Virreynal</span>
+          <span
+            className={`eyebrow mt-1 block text-[0.42rem] sm:text-[0.5rem] ${
+              isHome ? "text-terracotta" : "text-gold"
+            }`}
+          >
+            HOTEL & SUITES
           </span>
         </Link>
 
         <div className="flex items-center gap-2 sm:gap-4">
+          <div
+            className="flex items-center gap-1.5 text-xs"
+            role="group"
+            aria-label={isEnglish ? "Choose language" : "Elegir idioma"}
+          >
+            <Globe className={`size-4 ${isHome ? "text-navy" : "text-primary-foreground"}`} />
+            <button
+              type="button"
+              onClick={() => setLanguage("es")}
+              aria-pressed={!isEnglish}
+              className={`px-1 py-2 font-semibold transition-colors ${
+                isHome
+                  ? isEnglish
+                    ? "text-navy/65 hover:text-navy"
+                    : "text-terracotta"
+                  : isEnglish
+                    ? "text-primary-foreground/65 hover:text-white"
+                    : "text-gold"
+              }`}
+            >
+              ES
+            </button>
+            <span className={`text-primary-foreground/50 ${isHome ? "text-navy/50" : ""}`} aria-hidden="true">
+              |
+            </span>
+            <button
+              type="button"
+              onClick={() => setLanguage("en")}
+              aria-pressed={isEnglish}
+              className={`px-1 py-2 font-semibold transition-colors ${
+                isHome
+                  ? isEnglish
+                    ? "text-terracotta"
+                    : "text-navy/65 hover:text-navy"
+                  : isEnglish
+                    ? "text-gold"
+                    : "text-primary-foreground/65 hover:text-white"
+              }`}
+            >
+              EN
+            </button>
+          </div>
+          <span className="hidden text-right text-[0.65rem] leading-relaxed text-muted-foreground md:block">
+            {isEnglish ? "Heritage and comfort" : "Tradición y descanso"}
+            <br />
+            {isEnglish ? "in the historic center" : "en el centro histórico"}
+          </span>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
-            className="flex size-10 items-center justify-center border border-primary-foreground/25 text-primary-foreground transition-colors duration-300 hover:border-gold hover:text-gold"
+            className={`flex size-11 items-center justify-center transition-colors duration-300 ${
+              isHome
+                ? "border border-navy/20 text-navy hover:border-terracotta hover:text-terracotta"
+                : "border border-primary-foreground/25 text-primary-foreground hover:border-gold hover:text-gold"
+            }`}
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
       </div>
 
-      {/* Menú desplegable */}
       <div
         className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${
           open ? "max-h-[85vh] opacity-100" : "max-h-0 opacity-0"
-        }`}
+        } ${isHome ? "bg-navy" : ""}`}
       >
         <nav className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-10">
           <ul className="border-t border-primary-foreground/15">
@@ -108,7 +178,7 @@ export function Header() {
               href={hotel.phoneHref}
               className="eyebrow bg-gold px-7 py-3.5 text-center text-navy transition-colors duration-300 hover:bg-primary-foreground"
             >
-              Reservar ahora
+              {isEnglish ? "Reserve your stay" : "Reservar ahora"}
             </a>
           </div>
         </nav>

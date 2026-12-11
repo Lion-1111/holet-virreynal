@@ -89,8 +89,13 @@ export const extraRoomTypes = [
   },
 ];
 
-export function reservationMailto(details?: string) {
-  const subject = encodeURIComponent("Solicitud de reservación - Hotel Virreynal");
-  const body = encodeURIComponent(details ?? "Hola, me gustaría consultar disponibilidad y tarifas.");
+export function reservationMailto(
+  details?: string,
+  subjectText = "Solicitud de reservación - Hotel Virreynal",
+) {
+  const subject = encodeURIComponent(subjectText);
+  const body = encodeURIComponent(
+    details ?? "Hola, me gustaría consultar disponibilidad y tarifas.",
+  );
   return `mailto:${hotel.email}?subject=${subject}&body=${body}`;
 }

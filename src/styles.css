@@ -177,8 +177,9 @@
   display: none;
 }
 
-html.christmas-intro-active header {
-  opacity: 0;
+html.christmas-intro-active header,
+html:has(.christmas-scene--intro) header {
+  display: none;
   pointer-events: none;
 }
 

@@ -10,6 +10,7 @@ import { HotelHistory } from "@/components/site/hotel-history";
 import { Reveal } from "@/components/site/reveal";
 import { BookingBar } from "@/components/site/booking-bar";
 import { RoomsCarousel } from "@/components/site/rooms-carousel";
+import { RoomsCarouselV2 } from "@/components/site/rooms-carousel-v2";
 import { TextEffect } from "@/components/ui/text-effect";
 
 export const Route = createFileRoute("/")({
@@ -38,6 +39,7 @@ function Index() {
     <>
       <ChristmasScene />
       <HeroCarousel />
+      <BookingBar />
 
       <section className="mx-auto max-w-7xl px-6 pt-28 pb-16">
         <Reveal>
@@ -57,15 +59,7 @@ function Index() {
 
       <HotelHistory />
 
-      <section className="bg-navy py-20 text-primary-foreground md:py-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow text-gold">Habitaciones & Suites</p>
-            <h2 className="mt-3 text-4xl md:mt-4 md:text-6xl">Descanse con estilo colonial</h2>
-          </Reveal>
-          <RoomsCarousel />
-        </div>
-      </section>
+      <RoomsCarouselV2 />
 
       <section className="mx-auto max-w-7xl px-6 py-28">
         <Reveal className="text-center">
@@ -133,7 +127,6 @@ function Index() {
           </div>
         </Reveal>
       </section>
-      <BookingBar />
     </>
   );
 }

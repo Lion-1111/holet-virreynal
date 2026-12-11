@@ -14,6 +14,7 @@ import { type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
+import { SiteLanguageProvider } from "@/lib/site-language-provider";
 
 const SITE_URL = "https://www.hotelsuitesvirreynal.com.mx";
 const SOCIAL_IMAGE_URL = `${SITE_URL}/images/logodelhotelvirreynal.jpeg`;
@@ -81,10 +82,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Hotel & Suites Virreynal · Teziutlán" },
-      { name: "description", content: "Hotel colonial en el centro de Teziutlán, Puebla: descanso, tranquilidad y servicio cálido." },
+      {
+        name: "description",
+        content:
+          "Hotel colonial en el centro de Teziutlán, Puebla: descanso, tranquilidad y servicio cálido.",
+      },
       { name: "author", content: "Hotel & Suites Virreynal" },
       { property: "og:title", content: "Hotel & Suites Virreynal · Teziutlán" },
-      { property: "og:description", content: "Hotel colonial en el centro de Teziutlán, Puebla: descanso, tranquilidad y servicio cálido." },
+      {
+        property: "og:description",
+        content:
+          "Hotel colonial en el centro de Teziutlán, Puebla: descanso, tranquilidad y servicio cálido.",
+      },
       { property: "og:url", content: SITE_URL },
       { property: "og:type", content: "website" },
       { property: "og:image", content: SOCIAL_IMAGE_URL },
@@ -138,12 +147,14 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Header />
-      <main key={pathname} className="page-enter">
-        <Outlet />
-      </main>
-      <Footer />
+      <SiteLanguageProvider>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Header />
+        <main key={pathname} className="page-enter">
+          <Outlet />
+        </main>
+        <Footer />
+      </SiteLanguageProvider>
     </QueryClientProvider>
   );
 }

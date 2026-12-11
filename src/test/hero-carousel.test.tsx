@@ -1,7 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, RouterContextProvider } from "@tanstack/react-router";
-import { render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 import { HeroCarousel } from "@/components/site/hero-carousel";
 import { routeTree } from "@/routeTree.gen";
 
@@ -15,34 +15,21 @@ function renderHeroCarousel() {
 }
 
 describe("HeroCarousel", () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        constructor(cb: IntersectionObserverCallback) {
-          cb([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver);
-        }
-        observe() {}
-        unobserve() {}
-        disconnect() {}
-      },
-    );
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-    vi.unstubAllGlobals();
-  });
-
-  it("renders the single entrance photo with its description", () => {
+  it("shows a hotel photo and lets visitors move through the carousel", () => {
     const { container } = renderHeroCarousel();
     const images = container.querySelectorAll("img.hero-reel-img");
     expect(images).toHaveLength(1);
+    expect(images[0]).toHaveAccessibleName("Habitación doble del Hotel & Suites Virreynal");
 
-    expect(
-      screen.getByText(/En el Hotel Virreynal de Teziutlán le ofrecemos la estancia placentera/i),
-    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Ver imagen siguiente" }));
+    expect(container.querySelector("img.hero-reel-img")).toHaveAccessibleName(
+      "Patio colonial con tragaluz del Hotel Virreynal",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Ver imagen anterior" }));
+    expect(container.querySelector("img.hero-reel-img")).toHaveAccessibleName(
+      "Habitación doble del Hotel & Suites Virreynal",
+    );
   });
 
   it("does not render its own reservation form", () => {

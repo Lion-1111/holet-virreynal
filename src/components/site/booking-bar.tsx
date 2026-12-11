@@ -1,94 +1,109 @@
-import { useState } from "react";
-import { Calendar, Users, Tag, Search, ChevronUp, ChevronDown } from "lucide-react";
 import { hotel } from "@/lib/hotel";
 
 export function BookingBar() {
-  const [isOpen, setIsOpen] = useState(false);
-
   return (
-    <div className="sticky bottom-0 z-50 bg-white shadow-2xl border-t border-border">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-2.5 sm:py-3">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-3 sm:gap-6">
-            <div className="flex items-center gap-2">
-              <Calendar className="size-4 sm:size-5 text-navy" />
-              <div>
-                <p className="text-[10px] sm:text-xs text-muted-foreground">Fechas</p>
-                <p className="text-xs sm:text-sm font-medium text-navy">Entrada - Salida</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <Users className="size-4 sm:size-5 text-navy" />
-              <div>
-                <p className="text-[10px] sm:text-xs text-muted-foreground">Ocupación</p>
-                <p className="text-xs sm:text-sm font-medium text-navy">2 adultos - 1 hab</p>
-              </div>
+    <div className="bg-white shadow-2xl">
+      <div className="mx-auto max-w-[520px] px-4 py-7 sm:px-7">
+        <h2 className="mb-2.5 font-serif text-[22px] font-normal text-[#3d5a73]">
+          Reserva tu estancia
+        </h2>
+        <p className="mb-6.5 border-b border-[#999] pb-3.5 text-[15px] text-[#555] whitespace-nowrap overflow-hidden text-ellipsis">
+          Hotel & Suites Virreynal Teziutlán...
+        </p>
+
+        <div className="mb-6.5 grid grid-cols-2 gap-9">
+          <div>
+            <label htmlFor="llegada" className="mb-3 block text-[17px] text-[#5b7d99]">
+              LLEGADA
+            </label>
+            <div className="flex items-center justify-between border-b border-[#777] pb-2">
+              <input
+                id="llegada"
+                name="llegada"
+                type="text"
+                placeholder="DD/MM/AAAA"
+                onFocus={(e) => (e.target.type = "date")}
+                onBlur={(e) => {
+                  if (!e.target.value) e.target.type = "text";
+                }}
+                required
+                className="w-full border-0 bg-transparent text-[17px] text-[#444] outline-none"
+              />
+              <span className="pointer-events-none text-[20px] text-[#5b7d99]">▦</span>
             </div>
           </div>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium text-navy hover:text-gold transition-colors"
-            >
-              <Search className="size-3 sm:size-4" />
-              {isOpen ? (
-                <ChevronUp className="size-3 sm:size-4" />
-              ) : (
-                <ChevronDown className="size-3 sm:size-4" />
-              )}
-            </button>
-            <a
-              href={hotel.phoneHref}
-              className="bg-navy px-4 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-white transition-colors hover:bg-gold hover:text-navy"
-            >
-              RESERVAR
-            </a>
+
+          <div>
+            <label htmlFor="salida" className="mb-3 block text-[17px] text-[#5b7d99]">
+              SALIDA
+            </label>
+            <div className="flex items-center justify-between border-b border-[#777] pb-2">
+              <input
+                id="salida"
+                name="salida"
+                type="text"
+                placeholder="DD/MM/AAAA"
+                onFocus={(e) => (e.target.type = "date")}
+                onBlur={(e) => {
+                  if (!e.target.value) e.target.type = "text";
+                }}
+                required
+                className="w-full border-0 bg-transparent text-[17px] text-[#444] outline-none"
+              />
+              <span className="pointer-events-none text-[20px] text-[#5b7d99]">▦</span>
+            </div>
           </div>
         </div>
 
-        {isOpen && (
-          <div className="mt-4 grid gap-3 sm:gap-4 border-t border-border pt-4 grid-cols-2 sm:grid-cols-4">
-            <div>
-              <label className="block text-[10px] sm:text-xs font-medium text-muted-foreground mb-1 sm:mb-2">
-                Entrada
-              </label>
-              <input
-                type="date"
-                className="w-full rounded-lg border border-border px-2 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-navy focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-[10px] sm:text-xs font-medium text-muted-foreground mb-1 sm:mb-2">
-                Salida
-              </label>
-              <input
-                type="date"
-                className="w-full rounded-lg border border-border px-2 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-navy focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-[10px] sm:text-xs font-medium text-muted-foreground mb-1 sm:mb-2">
-                Adultos
-              </label>
-              <select className="w-full rounded-lg border border-border px-2 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-navy focus:outline-none">
-                <option>1 adulto</option>
-                <option selected>2 adultos</option>
-                <option>3 adultos</option>
-                <option>4 adultos</option>
+        <div className="mb-6.5 grid grid-cols-2 gap-9">
+          <div>
+            <label htmlFor="adultos" className="mb-3 block text-[17px] text-[#5b7d99]">
+              ADULTOS
+            </label>
+            <div className="flex items-center justify-between border-b border-[#777] pb-2">
+              <select
+                id="adultos"
+                name="adultos"
+                className="w-full cursor-pointer appearance-none border-0 bg-transparent text-center text-[17px] text-[#444] outline-none"
+              >
+                <option value="1">01</option>
+                <option value="2" selected>02</option>
+                <option value="3">03</option>
+                <option value="4">04</option>
+                <option value="5">05</option>
+                <option value="6">06</option>
               </select>
-            </div>
-            <div>
-              <label className="block text-[10px] sm:text-xs font-medium text-muted-foreground mb-1 sm:mb-2">
-                Habitaciones
-              </label>
-              <select className="w-full rounded-lg border border-border px-2 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm focus:border-navy focus:outline-none">
-                <option selected>1 habitación</option>
-                <option>2 habitaciones</option>
-                <option>3 habitaciones</option>
-              </select>
+              <span className="pointer-events-none text-[20px] text-[#5b7d99]">⌄</span>
             </div>
           </div>
-        )}
+
+          <div>
+            <label htmlFor="ninos" className="mb-3 block text-[17px] text-[#5b7d99]">
+              NIÑOS*
+            </label>
+            <div className="flex items-center justify-between border-b border-[#777] pb-2">
+              <select
+                id="ninos"
+                name="ninos"
+                className="w-full cursor-pointer appearance-none border-0 bg-transparent text-center text-[17px] text-[#444] outline-none"
+              >
+                <option value="0" selected>00</option>
+                <option value="1">01</option>
+                <option value="2">02</option>
+                <option value="3">03</option>
+                <option value="4">04</option>
+              </select>
+              <span className="pointer-events-none text-[20px] text-[#5b7d99]">⌄</span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          className="mx-auto mt-1.5 block w-[68%] bg-[#55748f] px-5 py-4 text-[18px] tracking-[3px] text-white transition-colors hover:bg-[#46647c]"
+        >
+          RESERVAR
+        </button>
       </div>
     </div>
   );
