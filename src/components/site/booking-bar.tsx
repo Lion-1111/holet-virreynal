@@ -3,7 +3,7 @@ import { hotel } from "@/lib/hotel";
 export function BookingBar() {
   return (
     <div className="bg-white shadow-2xl">
-      <div className="mx-auto max-w-[520px] px-4 py-7 sm:px-7">
+      <div className="mx-auto max-w-[680px] px-4 py-7 sm:px-8">
         <h2 className="mb-2.5 font-serif text-[22px] font-normal text-[#3d5a73]">
           Reserva tu estancia
         </h2>
@@ -11,7 +11,7 @@ export function BookingBar() {
           Hotel & Suites Virreynal Teziutlán...
         </p>
 
-        <div className="mb-6.5 grid grid-cols-2 gap-9">
+        <div className="mb-6.5 grid grid-cols-2 gap-4 sm:gap-8">
           <div>
             <label htmlFor="llegada" className="mb-3 block text-[17px] text-[#5b7d99]">
               LLEGADA
@@ -55,7 +55,7 @@ export function BookingBar() {
           </div>
         </div>
 
-        <div className="mb-6.5 grid grid-cols-2 gap-9">
+        <div className="mb-6.5 grid grid-cols-2 gap-4 sm:gap-8">
           <div>
             <label htmlFor="adultos" className="mb-3 block text-[17px] text-[#5b7d99]">
               ADULTOS
@@ -67,7 +67,9 @@ export function BookingBar() {
                 className="w-full cursor-pointer appearance-none border-0 bg-transparent text-center text-[17px] text-[#444] outline-none"
               >
                 <option value="1">01</option>
-                <option value="2" selected>02</option>
+                <option value="2" selected>
+                  02
+                </option>
                 <option value="3">03</option>
                 <option value="4">04</option>
                 <option value="5">05</option>
@@ -87,7 +89,9 @@ export function BookingBar() {
                 name="ninos"
                 className="w-full cursor-pointer appearance-none border-0 bg-transparent text-center text-[17px] text-[#444] outline-none"
               >
-                <option value="0" selected>00</option>
+                <option value="0" selected>
+                  00
+                </option>
                 <option value="1">01</option>
                 <option value="2">02</option>
                 <option value="3">03</option>

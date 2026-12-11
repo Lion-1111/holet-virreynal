@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Reveal } from "@/components/site/reveal";
 import { media } from "@/lib/media";
 
 type HistorySlide = {
@@ -151,29 +152,28 @@ function HistoryCards() {
       {slides.map((slide) => {
         const multiple = slide.images.length > 1;
         return (
-          <section
-            key={slide.heading}
-            className="mx-auto grid max-w-7xl items-center px-4 py-5 sm:px-6 sm:py-8 md:grid-cols-2 md:gap-8 md:py-12"
-          >
-            <div
-              className={`grid h-[min(62vw,300px)] w-full overflow-hidden ${
-                multiple ? "grid-cols-2 gap-2" : ""
-              } sm:h-[300px] md:h-[420px]`}
-            >
-              {slide.images.map((src) => (
-                <img
-                  key={src}
-                  src={src}
-                  alt={slide.imageAlt}
-                  loading="lazy"
-                  className="size-full object-cover"
-                />
-              ))}
-            </div>
-            <div className="py-5 md:py-8">
-              <SlideCopy slide={slide} />
-            </div>
-          </section>
+          <Reveal key={slide.heading}>
+            <section className="mx-auto grid max-w-7xl items-center px-4 py-5 sm:px-6 sm:py-8 md:grid-cols-2 md:gap-8 md:py-12">
+              <div
+                className={`grid h-[min(62vw,300px)] w-full overflow-hidden ${
+                  multiple ? "grid-cols-2 gap-2" : ""
+                } sm:h-[300px] md:h-[420px]`}
+              >
+                {slide.images.map((src) => (
+                  <img
+                    key={src}
+                    src={src}
+                    alt={slide.imageAlt}
+                    loading="lazy"
+                    className="size-full object-cover"
+                  />
+                ))}
+              </div>
+              <div className="py-5 md:py-8">
+                <SlideCopy slide={slide} />
+              </div>
+            </section>
+          </Reveal>
         );
       })}
     </div>
