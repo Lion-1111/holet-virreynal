@@ -1,7 +1,9 @@
 export const media = {
   cafeManana: "/images/cafe-manana.jpg",
   desayuno: "/images/desayuno.jpg",
+  edificioAngelita: "/images/Edificio Angelita historiadelhotel.webp",
   escalera: "/images/escalera.jpg",
+  esposos: "/images/esposos.jpeg",
   fachada: "/images/fachada.jpg",
   galeria01: "/images/galeria-01.jpg",
   galeria02: "/images/galeria-02.jpg",
@@ -17,10 +19,11 @@ export const media = {
   galeria12: "/images/galeria-12.jpg",
   galeria13: "/images/galeria-13.jpg",
   galeria14: "/images/galeria-14.jpg",
+  huespedes: "/images/huespedes.jpeg",
   mesaTalavera: "/images/mesa-talavera.jpg",
   nocheCantante: "/images/noche-cantante.jpg",
   patioEvento: "/images/patio-evento.jpg",
   patioTragaluz: "/images/patio-tragaluz.jpg",
   salonCantera: "/images/salon-cantera.jpg",
+  susInquilinos: "/images/sus_inquilinos.jpeg",
 } as const;
-

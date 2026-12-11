@@ -6,6 +6,7 @@ import { hotel } from "@/lib/hotel";
 import { media } from "@/lib/media";
 import { ChristmasScene } from "@/components/site/christmas-scene";
 import { HeroCarousel } from "@/components/site/hero-carousel";
+import { HotelHistory } from "@/components/site/hotel-history";
 import { Reveal } from "@/components/site/reveal";
 import { BookingBar } from "@/components/site/booking-bar";
 import { RoomsCarousel } from "@/components/site/rooms-carousel";
@@ -38,7 +39,7 @@ function Index() {
       <ChristmasScene />
       <HeroCarousel />
 
-      <section className="mx-auto max-w-7xl px-6 py-28">
+      <section className="mx-auto max-w-7xl px-6 pt-28 pb-16">
         <Reveal>
           <div ref={welcomeRef}>
             <TextEffect
@@ -52,43 +53,9 @@ function Index() {
             </TextEffect>
           </div>
         </Reveal>
-        <div className="mt-12 grid gap-16 md:grid-cols-2 md:items-center">
-          <Reveal>
-            <h2 className="text-5xl md:text-6xl">Una estancia placentera, a pasos del centro</h2>
-            <div className="mt-6 h-px w-20 origin-left bg-gold" />
-            <div className="mt-8 space-y-4 leading-relaxed text-muted-foreground">
-              <p>
-                En el Hotel Virreynal de Teziutlán le ofrecemos la estancia placentera que requiere
-                su viaje de negocios, familiar o descanso.
-              </p>
-              <p>
-                Un lugar donde el descanso, la tranquilidad y el servicio se funden para consentir
-                sus sentidos. Es para nosotros un placer atenderle con la calidez que distingue a
-                nuestro personal.
-              </p>
-              <p className="font-display text-2xl italic text-navy">
-                Siempre comprometidos con la calidad en el servicio
-              </p>
-            </div>
-          </Reveal>
-          <Reveal variant="media" delay={140} className="relative">
-            <div className="overflow-hidden">
-              <img
-                src={media.fachada}
-                alt="Fachada del Hotel Virreynal"
-                loading="lazy"
-                className="aspect-[4/5] w-full object-cover"
-              />
-            </div>
-            <img
-              src={media.galeria01}
-              alt="Vitral del hotel"
-              loading="lazy"
-              className="absolute -bottom-10 -left-10 hidden w-56 border-8 border-cream object-cover shadow-2xl md:block"
-            />
-          </Reveal>
-        </div>
       </section>
+
+      <HotelHistory />
 
       <section className="bg-navy py-20 text-primary-foreground md:py-28">
         <div className="mx-auto max-w-7xl px-6">

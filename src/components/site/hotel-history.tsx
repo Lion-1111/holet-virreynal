@@ -1,0 +1,178 @@
+import { useEffect, useRef, useState } from "react";
+import { media } from "@/lib/media";
+
+type HistorySlide = {
+  images: readonly string[];
+  imageAlt: string;
+  eyebrow: string;
+  heading: string;
+  text: string;
+};
+
+const slides: HistorySlide[] = [
+  {
+    images: [media.edificioAngelita],
+    imageAlt: "Edificio Angelita, el origen del Hotel Virreynal",
+    eyebrow: "Nuestra historia",
+    heading: "El origen",
+    text: "Con la idea del Sr. Tirso Agüero C. y la de la Sra. Adela Mirón de Agüero, decidieron construir un edificio llamado ADELITA, nombre de su primogénita.",
+  },
+  {
+    images: [media.esposos],
+    imageAlt: "Inauguración del edificio apadrinada por Don Manuel Ávila Camacho",
+    eyebrow: "Nuestra historia",
+    heading: "La inauguración",
+    text: "Su inauguración es apadrinada por el presidente de la república Don Manuel Ávila Camacho y su distinguida esposa.",
+  },
+  {
+    images: [media.susInquilinos, media.huespedes],
+    imageAlt: "Huéspedes ilustres que han descansado en el Hotel Virreynal",
+    eyebrow: "Nuestra historia",
+    heading: "Huéspedes ilustres",
+    text: "En sus habitaciones han descansado personalidades del mundo, político, intelectual, cultural, deportivo y artístico.",
+  },
+];
+
+const SLIDE_TRANSITION = "transition-transform duration-1000 ease-in-out";
+
+export function HotelHistory() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [reduced, setReduced] = useState(false);
+  const total = slides.length;
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduced(query.matches);
+    const onChange = (event: MediaQueryListEvent) => setReduced(event.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (reduced || total <= 1) return;
+    const node = containerRef.current;
+    if (!node) return;
+
+    const onScroll = () => {
+      const rect = node.getBoundingClientRect();
+      const range = rect.height - window.innerHeight;
+      if (range <= 0) {
+        setActive(0);
+        return;
+      }
+      const progress = Math.min(Math.max(-rect.top / range, 0), 1);
+      setActive(Math.min(total - 1, Math.floor(progress * total)));
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [reduced, total]);
+
+  if (reduced) {
+    return (
+      <div className="border-b border-gold/30 bg-[oklch(0.16_0.05_270)]">
+        {slides.map((slide) => (
+          <section
+            key={slide.heading}
+            className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-20 md:grid-cols-2"
+          >
+            <div className="flex flex-col items-stretch gap-4">
+              {slide.images.map((src) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={slide.imageAlt}
+                  loading="lazy"
+                  className="w-full object-cover"
+                />
+              ))}
+            </div>
+            <SlideCopy slide={slide} />
+          </section>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative border-b border-gold/30"
+      style={{ height: `${total * 100}vh` }}
+    >
+      <div className="sticky top-0 h-screen overflow-hidden bg-[oklch(0.16_0.05_270)]">
+        {slides.map((slide, index) => {
+          const isActive = index === active;
+          const multiple = slide.images.length > 1;
+          return (
+            <article key={slide.heading} className="absolute inset-0" aria-hidden={!isActive}>
+              <div
+                className={`absolute inset-y-0 left-0 flex w-1/2 flex-col items-stretch justify-center ${multiple ? "gap-2" : ""} ${SLIDE_TRANSITION} ${
+                  isActive ? "translate-y-0" : "translate-y-full"
+                }`}
+              >
+                {slide.images.map((src, imageIndex) => (
+                  <img
+                    key={src}
+                    src={src}
+                    alt={slide.imageAlt}
+                    loading={index === 0 && imageIndex === 0 ? "eager" : "lazy"}
+                    className={
+                      multiple
+                        ? "max-h-[45%] w-full object-contain"
+                        : "min-h-0 w-full flex-1 object-contain"
+                    }
+                  />
+                ))}
+              </div>
+
+              <div
+                className={`absolute inset-y-0 left-1/2 flex w-1/2 items-center ${SLIDE_TRANSITION} ${
+                  isActive ? "translate-y-0" : "-translate-y-full"
+                }`}
+              >
+                <div className="w-full px-4 sm:px-8 md:px-12">
+                  <SlideCopy slide={slide} />
+                </div>
+              </div>
+            </article>
+          );
+        })}
+
+        {total > 1 && (
+          <div className="absolute top-1/2 right-5 hidden -translate-y-1/2 flex-col items-center gap-3 md:flex">
+            {slides.map((slide, index) => (
+              <span
+                key={slide.heading}
+                className={`h-8 w-px transition-colors duration-500 ${
+                  index === active ? "bg-gold" : "bg-primary-foreground/30"
+                }`}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function SlideCopy({ slide }: { slide: HistorySlide }) {
+  return (
+    <div>
+      <p className="eyebrow text-gold">{slide.eyebrow}</p>
+      <h3 className="mt-3 font-display text-3xl leading-tight text-primary-foreground sm:mt-4 sm:text-4xl md:text-5xl">
+        {slide.heading}
+      </h3>
+      <div className="mt-4 h-px w-16 bg-gold sm:mt-6" />
+      <p className="mt-4 max-w-md text-sm leading-relaxed text-primary-foreground/85 sm:mt-6 sm:text-base">
+        {slide.text}
+      </p>
+    </div>
+  );
+}

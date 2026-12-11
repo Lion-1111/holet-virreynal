@@ -19,19 +19,18 @@ function renderHeader(pathname: string) {
 }
 
 describe("Header", () => {
-  it("shows only the hotel logo on the home page", () => {
+  it("shows the hotel logo and the menu toggle on the home page", () => {
     renderHeader("/");
 
     expect(screen.getByText("Virreynal")).toBeInTheDocument();
-    expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Menú" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Abrir menú" })).toBeInTheDocument();
   });
 
-  it("keeps the navigation on other pages", () => {
+  it("keeps the navigation and reserve call to action on other pages", () => {
     renderHeader("/habitaciones");
 
     expect(screen.getByRole("navigation")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Reservar" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Menú" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Habitaciones" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Reservar ahora" })).toBeInTheDocument();
   });
 });

@@ -140,7 +140,7 @@ export function ChristmasScene(): ReactElement | null {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    const exitDelay = reducedMotion ? 0 : 5200;
+    const exitDelay = reducedMotion ? 0 : 1600;
     const fadeDuration = reducedMotion ? 0 : 700;
     document.documentElement.classList.add("christmas-intro-active");
     const exitTimer = window.setTimeout(() => setLeaving(true), exitDelay);
