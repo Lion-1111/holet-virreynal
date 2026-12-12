@@ -4,6 +4,7 @@ const SCENE_BACKGROUND = "/images/christmas-2026/ornamental-background.png";
 const HOTEL_LOGO = "/images/christmas-2026/virreynal-logo.png";
 const SANTA_HAT = "/images/christmas-2026/santa-hat.png";
 const INTRO_EXIT_DELAY_MS = 250;
+const MOBILE_INTRO_EXIT_DELAY_MS = 2_800;
 const INTRO_FADE_DURATION_MS = 250;
 
 function Snow({ paused, enabled }: { paused: boolean; enabled: boolean }): ReactElement {
@@ -142,7 +143,12 @@ export function ChristmasScene(): ReactElement | null {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    const exitDelay = reducedMotion ? 0 : INTRO_EXIT_DELAY_MS;
+    const isMobile = window.matchMedia?.("(max-width: 767px)").matches ?? false;
+    const exitDelay = reducedMotion
+      ? 0
+      : isMobile
+        ? MOBILE_INTRO_EXIT_DELAY_MS
+        : INTRO_EXIT_DELAY_MS;
     const fadeDuration = reducedMotion ? 0 : INTRO_FADE_DURATION_MS;
     document.documentElement.classList.add("christmas-intro-active");
     const exitTimer = window.setTimeout(() => setLeaving(true), exitDelay);

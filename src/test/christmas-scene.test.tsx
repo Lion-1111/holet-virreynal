@@ -50,4 +50,31 @@ describe("ChristmasScene", () => {
 
     expect(screen.queryByRole("region", { name: /bienvenida navideña/i })).not.toBeInTheDocument();
   });
+
+  it("keeps the welcome intro visible longer on mobile", () => {
+    vi.useFakeTimers();
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+    vi.spyOn(window, "matchMedia").mockImplementation((query) => ({
+      matches: query === "(max-width: 767px)",
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    render(<ChristmasScene />);
+
+    act(() => {
+      vi.advanceTimersByTime(3_049);
+    });
+    expect(screen.getByRole("region", { name: /bienvenida navideña/i })).toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(screen.queryByRole("region", { name: /bienvenida navideña/i })).not.toBeInTheDocument();
+  });
 });
