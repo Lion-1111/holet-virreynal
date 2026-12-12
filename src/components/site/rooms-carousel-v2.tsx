@@ -5,7 +5,7 @@ import { useSiteLanguage } from "@/lib/site-language";
 
 const habitaciones = [
   {
-    foto: media.galeria09,
+    foto: media.habitacionDobleDosCamas,
     nombre: "Habitación<br>Doble",
     capacidad: "HASTA 2<br>PERSONAS",
     suite: "HABITACIÓN DOBLE",
@@ -15,7 +15,7 @@ const habitaciones = [
     link: "/habitaciones#habitacion-doble",
   },
   {
-    foto: media.galeria14,
+    foto: media.habitacionQueen,
     nombre: "Habitación<br>Queen",
     capacidad: "HASTA 2<br>PERSONAS",
     suite: "HABITACIÓN QUEEN",
@@ -25,7 +25,7 @@ const habitaciones = [
     link: "/habitaciones#habitacion-queen",
   },
   {
-    foto: media.galeria10,
+    foto: media.habitacionKing,
     nombre: "Habitación<br>King",
     capacidad: "HASTA 2<br>PERSONAS",
     suite: "HABITACIÓN KING",
@@ -35,7 +35,7 @@ const habitaciones = [
     link: "/habitaciones#habitacion-king",
   },
   {
-    foto: media.galeria08,
+    foto: media.habitacionDeluxe,
     nombre: "Habitación<br>Deluxe",
     capacidad: "HASTA 2<br>PERSONAS",
     suite: "HABITACIÓN DELUXE",
@@ -55,7 +55,7 @@ const habitaciones = [
     link: "/habitaciones#suite-estandar",
   },
   {
-    foto: media.galeria11,
+    foto: media.habitacionDobleArco,
     nombre: "Suite Dúplex<br>Familiar",
     capacidad: "HASTA 5<br>PERSONAS",
     suite: "SUITE DÚPLEX",
