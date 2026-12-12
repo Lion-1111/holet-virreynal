@@ -56,7 +56,7 @@ const rooms = [
   {
     id: "habitacion-deluxe",
     name: "Habitación Deluxe",
-    img: media.galeria08,
+    img: media.habitacionDeluxe,
     guests: 2,
     size: 60,
     text: "Nuestra habitación más amplia, con detalles coloniales.",
