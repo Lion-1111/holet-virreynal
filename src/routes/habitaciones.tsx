@@ -32,7 +32,12 @@ const rooms = [
   {
     id: "habitacion-doble",
     name: "Habitación Doble",
-    img: media.habitacionDobleDosCamas,
+    photos: [
+      {
+        src: media.habitacionDobleDosCamas,
+        alt: "Habitación Doble con dos camas y cabeceras acolchadas",
+      },
+    ],
     guests: 2,
     size: null,
     text: "Dos camas, ideal para viajes familiares o de trabajo compartido.",
@@ -40,7 +45,16 @@ const rooms = [
   {
     id: "habitacion-queen",
     name: "Habitación Queen",
-    img: media.habitacionQueen,
+    photos: [
+      {
+        src: media.habitacionQueen,
+        alt: "Habitación Queen con cama amplia, cabecera oscura y cortina color vino",
+      },
+      {
+        src: media.galeria14,
+        alt: "Otra vista de una habitación con cama Queen y mobiliario clásico",
+      },
+    ],
     guests: 2,
     size: 25,
     text: "Cama Queen y un ambiente cálido para descansar después de recorrer el centro.",
@@ -48,7 +62,12 @@ const rooms = [
   {
     id: "habitacion-king",
     name: "Habitación King",
-    img: media.habitacionKing,
+    photos: [
+      {
+        src: media.habitacionKing,
+        alt: "Habitación King con cabecera de madera y ropa de cama color vino",
+      },
+    ],
     guests: 2,
     size: 30,
     text: "Más espacio y una cama King para una estancia sin prisas.",
@@ -56,7 +75,20 @@ const rooms = [
   {
     id: "habitacion-deluxe",
     name: "Habitación Deluxe",
-    img: media.habitacionDeluxe,
+    photos: [
+      {
+        src: media.habitacionDeluxe,
+        alt: "Habitación Deluxe con cama amplia y detalles de madera",
+      },
+      {
+        src: media.habitacionDeluxeButaca,
+        alt: "Rincón de la habitación Deluxe con butaca tapizada y escritorio de madera",
+      },
+      {
+        src: media.habitacionDeluxeArco1,
+        alt: "Arco decorativo de la habitación Deluxe",
+      },
+    ],
     guests: 2,
     size: 60,
     text: "Nuestra habitación más amplia, con detalles coloniales.",
@@ -64,7 +96,12 @@ const rooms = [
   {
     id: "suite-estandar",
     name: "Suite Estándar",
-    img: media.suiteEstandarDosCamas,
+    photos: [
+      {
+        src: media.suiteEstandarDosCamas,
+        alt: "Suite Estándar con dos camas, techo tallado y una ventana amplia",
+      },
+    ],
     guests: 3,
     size: null,
     text: "Espacio de estar para quienes viajan en grupo pequeño.",
@@ -72,7 +109,20 @@ const rooms = [
   {
     id: "suite-duplex",
     name: "Suite Dúplex",
-    img: media.suiteDuplexBano,
+    photos: [
+      {
+        src: media.suiteDuplexBano,
+        alt: "Baño privado de la Suite Dúplex con lavabos y ducha",
+      },
+      {
+        src: media.habitacionDobleArco,
+        alt: "Dormitorio de la suite con un arco decorativo y cama amplia",
+      },
+      {
+        src: media.habitacionDobleCama,
+        alt: "Vista adicional de la habitación con cama y cabecera de madera",
+      },
+    ],
     guests: 5,
     size: null,
     text: "Dos niveles, perfecta para familias de hasta cinco personas.",
@@ -120,39 +170,22 @@ function Habitaciones() {
                       : "overflow-hidden"
                   }
                 >
-                  {(r.id === "habitacion-deluxe"
-                    ? [media.habitacionDeluxeButaca, media.habitacionDeluxeArco1]
-                    : r.id === "suite-duplex"
-                      ? [media.habitacionDobleArco, media.habitacionDobleCama]
-                      : [r.img]
-                  ).map((image, imageIndex) => (
-                    <div key={image} className="overflow-hidden">
-                      <img
-                        src={image}
-                        alt={
-                          r.id === "habitacion-deluxe"
-                            ? imageIndex === 0
-                              ? "Rincón con butaca tapizada y escritorio de madera"
-                              : "Espejo de arco con marco dorado en una pared color ocre"
-                            : r.id === "suite-duplex"
-                              ? imageIndex === 0
-                                ? "Dormitorio con cama en un arco decorativo oscuro"
-                                : "Cama matrimonial con cabecera acolchada y cortinas claras"
-                              : r.id === "suite-estandar"
-                                ? "Suite Estándar con dos camas, techo de madera tallada y una ventana amplia"
-                                : r.id === "habitacion-queen"
-                                  ? "Habitación Queen con cama amplia, cabecera oscura y cortina color vino"
-                                  : r.id === "habitacion-king"
-                                    ? "Habitación con cama de colcha roja, cortinas rojizas y techo de madera"
-                                    : r.id === "habitacion-doble"
-                                      ? "Habitación Doble con dos camas y cabeceras acolchadas"
-                                      : r.name
-                        }
-                        loading={i === 0 && imageIndex === 0 ? "eager" : "lazy"}
-                        className="aspect-[4/3] w-full object-cover"
-                      />
-                    </div>
-                  ))}
+                  <div
+                    className={
+                      r.photos.length > 1 ? "grid gap-3 sm:grid-cols-2" : "overflow-hidden"
+                    }
+                  >
+                    {r.photos.map((photo, imageIndex) => (
+                      <div key={photo.src} className="overflow-hidden">
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          loading={i === 0 && imageIndex === 0 ? "eager" : "lazy"}
+                          className="aspect-[4/3] w-full object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </Reveal>
               <Reveal delay={140} className="md:px-8">
