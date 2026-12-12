@@ -125,6 +125,66 @@ export function GuestReviews() {
             ))}
           </dl>
         </article>
+
+        <article className="mt-5 max-w-4xl border border-border bg-background p-5 sm:p-8">
+          <header>
+            <h3 className="text-xl font-medium">nerymau5</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {t("Guía local · 425 reseñas · 480 fotos", "Local Guide · 425 reviews · 480 photos")}
+            </p>
+            <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+              <span
+                role="img"
+                aria-label={t("Calificación: 4 de 5 estrellas", "Rating: 4 out of 5 stars")}
+                className="inline-flex gap-0.5 text-terracotta"
+              >
+                {Array.from({ length: 5 }, (_, index) => (
+                  <Star
+                    key={index}
+                    className={`size-3.5 ${index < 4 ? "fill-current" : "fill-none"}`}
+                    aria-hidden="true"
+                  />
+                ))}
+              </span>
+              <span>4/5 · {t("Google · hace 3 meses", "Google · 3 months ago")}</span>
+            </p>
+          </header>
+
+          <blockquote className="mt-6 text-base leading-relaxed text-foreground">
+            <p>
+              {t(
+                "Por el costo vale la pena hospedarse. Es un hotel antiguo, tiene algunos detalles para mejorar (remodelación). El refrigerador no sirve; cuenta con desayuno incluido, estacionamiento, televisión por cable y aire acondicionado. Tiene buena ubicación; considero que el caballero de recepción no es servicial.",
+                "For the price, it is worth staying here. It is an old hotel with a few things that could be improved (renovations). The refrigerator does not work. It has included breakfast, parking, cable TV, and air conditioning. It is well located; I did not find the receptionist helpful.",
+              )}
+            </p>
+          </blockquote>
+
+          <div className="mt-6 flex flex-wrap gap-2 text-sm text-muted-foreground">
+            <span className="border border-border px-3 py-1.5">
+              {t("Negocios · viaje en grupo · solo/a", "Business · group trip · solo")}
+            </span>
+            <span className="border border-border px-3 py-1.5">{t("Tranquilo", "Quiet")}</span>
+            <span className="border border-border px-3 py-1.5">
+              {t(
+                "Comodidad de la cama: ni fácil ni difícil",
+                "Bed comfort: neither easy nor difficult",
+              )}
+            </span>
+          </div>
+
+          <dl className="mt-6 grid grid-cols-1 gap-x-6 gap-y-3 border-t border-border pt-5 text-sm sm:grid-cols-3">
+            {[
+              [t("Habitaciones", "Rooms"), "4/5"],
+              [t("Servicio", "Service"), "3/5"],
+              [t("Ubicación", "Location"), "4/5"],
+            ].map(([label, rating]) => (
+              <div key={label} className="flex items-center justify-between gap-3">
+                <dt className="text-muted-foreground">{label}</dt>
+                <dd className="font-medium text-foreground">{rating}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
       </div>
     </section>
   );
