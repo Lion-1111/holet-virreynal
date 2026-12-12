@@ -45,7 +45,7 @@ const habitaciones = [
     link: "/habitaciones#habitacion-deluxe",
   },
   {
-    foto: media.galeria04,
+    foto: media.suiteEstandarDosCamas,
     nombre: "Suite<br>Estándar",
     capacidad: "HASTA 3<br>PERSONAS",
     suite: "SUITE ESTÁNDAR",
