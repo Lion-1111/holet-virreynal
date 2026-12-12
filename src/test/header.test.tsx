@@ -28,6 +28,12 @@ describe("Header", () => {
     expect(screen.getByText("Virreynal")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Abrir menú" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Elegir idioma" })).toHaveTextContent("ES");
+    expect(screen.getByRole("banner")).toHaveClass("sticky");
+    expect(screen.getByRole("link", { name: "CONTACTO" })).toHaveAttribute("href", "/contacto");
+    expect(screen.getByRole("link", { name: "RESERVAR" })).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^tel:/),
+    );
   });
 
   it("opens the language menu and switches the header to English", () => {

@@ -72,7 +72,9 @@ export function Header() {
     <header
       className={
         isHome
-          ? "relative z-50 border-b border-navy/10 bg-white text-navy"
+          ? `sticky top-0 z-50 border-b border-navy/10 bg-white text-navy transition-shadow duration-300 ${
+              scrolled ? "shadow-md" : ""
+            }`
           : `fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
               scrolled || open
                 ? "bg-navy/95 shadow-lg backdrop-blur"
@@ -178,6 +180,23 @@ export function Header() {
           </button>
         </div>
       </div>
+
+      {isHome && (
+        <div className="grid grid-cols-2 md:hidden">
+          <Link
+            to="/contacto"
+            className="flex min-h-11 items-center justify-center bg-navy/65 px-4 text-xs font-semibold tracking-[0.16em] text-primary-foreground transition-colors hover:bg-navy focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-gold"
+          >
+            {t("CONTACTO", "CONTACT")}
+          </Link>
+          <a
+            href={hotel.phoneHref}
+            className="flex min-h-11 items-center justify-center bg-gold px-4 text-xs font-semibold tracking-[0.16em] text-navy transition-colors hover:bg-primary-foreground focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-navy"
+          >
+            {t("RESERVAR", "BOOK")}
+          </a>
+        </div>
+      )}
 
       <div
         className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${
