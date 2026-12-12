@@ -3,6 +3,8 @@ import { useEffect, useRef, useState, type ReactElement } from "react";
 const SCENE_BACKGROUND = "/images/christmas-2026/ornamental-background.png";
 const HOTEL_LOGO = "/images/christmas-2026/virreynal-logo.png";
 const SANTA_HAT = "/images/christmas-2026/santa-hat.png";
+const INTRO_EXIT_DELAY_MS = 250;
+const INTRO_FADE_DURATION_MS = 250;
 
 function Snow({ paused, enabled }: { paused: boolean; enabled: boolean }): ReactElement {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -135,13 +137,13 @@ export function ChristmasScene(): ReactElement | null {
     setTimeout(() => {
       setVisible(false);
       document.documentElement.classList.remove("christmas-intro-active");
-    }, 700);
+    }, INTRO_FADE_DURATION_MS);
   };
 
   useEffect(() => {
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    const exitDelay = reducedMotion ? 0 : 1600;
-    const fadeDuration = reducedMotion ? 0 : 700;
+    const exitDelay = reducedMotion ? 0 : INTRO_EXIT_DELAY_MS;
+    const fadeDuration = reducedMotion ? 0 : INTRO_FADE_DURATION_MS;
     document.documentElement.classList.add("christmas-intro-active");
     const exitTimer = window.setTimeout(() => setLeaving(true), exitDelay);
     const removeTimer = window.setTimeout(() => {

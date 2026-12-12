@@ -40,7 +40,12 @@ describe("ChristmasScene", () => {
     expect(screen.getByRole("region", { name: /bienvenida navideña/i })).toBeInTheDocument();
 
     act(() => {
-      vi.advanceTimersByTime(5900);
+      vi.advanceTimersByTime(499);
+    });
+    expect(screen.getByRole("region", { name: /bienvenida navideña/i })).toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(1);
     });
 
     expect(screen.queryByRole("region", { name: /bienvenida navideña/i })).not.toBeInTheDocument();

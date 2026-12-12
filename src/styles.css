@@ -179,7 +179,7 @@
 
 html.christmas-intro-active header,
 html:has(.christmas-scene--intro) header {
-  display: none;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -303,7 +303,7 @@ html:has(.christmas-scene--intro) header {
 }
 
 .christmas-scene--leaving {
-  animation: christmas-scene-exit 700ms ease both;
+  animation: christmas-scene-exit 250ms ease both;
   pointer-events: none;
 }
 
