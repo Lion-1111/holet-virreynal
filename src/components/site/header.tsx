@@ -185,13 +185,13 @@ export function Header() {
         <div className="grid grid-cols-2 md:hidden">
           <Link
             to="/contacto"
-            className="flex min-h-11 items-center justify-center bg-navy/65 px-4 text-xs font-semibold tracking-[0.16em] text-primary-foreground transition-colors hover:bg-navy focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-gold"
+            className="flex min-h-10 items-center justify-center bg-navy/65 px-4 text-xs font-semibold tracking-[0.16em] text-primary-foreground transition-colors hover:bg-navy focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-gold"
           >
             {t("CONTACTO", "CONTACT")}
           </Link>
           <a
             href={hotel.phoneHref}
-            className="flex min-h-11 items-center justify-center bg-gold px-4 text-xs font-semibold tracking-[0.16em] text-navy transition-colors hover:bg-primary-foreground focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-navy"
+            className="flex min-h-10 items-center justify-center bg-gold px-4 text-xs font-semibold tracking-[0.16em] text-navy transition-colors hover:bg-primary-foreground focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-navy"
           >
             {t("RESERVAR", "BOOK")}
           </a>
