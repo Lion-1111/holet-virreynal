@@ -4,6 +4,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
 import { BookingBar } from "@/components/site/booking-bar";
 import { BookingSnapshot } from "@/components/site/booking-snapshot";
+import { GuestReviews } from "@/components/site/guest-reviews";
 import { extraRoomTypes, hotel, reservationMailto } from "@/lib/hotel";
 import { media } from "@/lib/media";
 
@@ -186,6 +187,7 @@ function Habitaciones() {
           ))}
         </div>
       </section>
+      <GuestReviews />
       <BookingBar />
     </>
   );
