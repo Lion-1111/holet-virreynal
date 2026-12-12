@@ -14,9 +14,9 @@ const slides: HistorySlide[] = [
   {
     images: [media.edificioAngelita],
     imageAlt: "Edificio Angelita, el origen del Hotel Virreynal",
-    eyebrow: "Nuestra historia",
-    heading: "El origen",
-    text: "Con la idea del Sr. Tirso Agüero C. y la de la Sra. Adela Mirón de Agüero, decidieron construir un edificio llamado ADELITA, nombre de su primogénita.",
+    eyebrow: "Una casona, muchas historias",
+    heading: "Conoce la historia del Virreynal",
+    text: "Todo comenzó con la idea del Sr. Tirso Agüero C. y la Sra. Adela Mirón de Agüero: construir el edificio ADELITA, llamado así en honor a su primogénita.",
   },
   {
     images: [media.esposos],
