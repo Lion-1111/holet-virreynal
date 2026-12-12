@@ -6,120 +6,114 @@ import { useSiteLanguage } from "@/lib/site-language";
 const habitaciones = [
   {
     foto: media.galeria09,
-    nombre: "Habitación<br>01",
+    nombre: "Habitación<br>Doble",
     capacidad: "HASTA 2<br>PERSONAS",
-    suite: "HABITACIÓN 01",
+    suite: "HABITACIÓN DOBLE",
     personas: "Hasta 2 personas",
-    metros: "0 m²",
-    detalle: "1 recámara",
-    precio: "Desde $0 por noche",
+    metros: null,
+    detalle: "2 camas individuales",
     link: "/habitaciones#habitacion-doble",
   },
   {
     foto: media.galeria14,
-    nombre: "Habitación<br>02",
+    nombre: "Habitación<br>Queen",
     capacidad: "HASTA 2<br>PERSONAS",
-    suite: "HABITACIÓN 02",
+    suite: "HABITACIÓN QUEEN",
     personas: "Hasta 2 personas",
-    metros: "0 m²",
-    detalle: "1 recámara",
-    precio: "Desde $0 por noche",
+    metros: "25 m²",
+    detalle: "1 cama Queen",
     link: "/habitaciones#habitacion-queen",
   },
   {
     foto: media.galeria10,
-    nombre: "Habitación<br>03",
-    capacidad: "HASTA 3<br>PERSONAS",
-    suite: "HABITACIÓN 03",
-    personas: "Hasta 3 personas",
-    metros: "0 m²",
-    detalle: "1 recámara",
-    precio: "Desde $0 por noche",
+    nombre: "Habitación<br>King",
+    capacidad: "HASTA 2<br>PERSONAS",
+    suite: "HABITACIÓN KING",
+    personas: "Hasta 2 personas",
+    metros: "30 m²",
+    detalle: "1 cama King",
     link: "/habitaciones#habitacion-king",
   },
   {
     foto: media.galeria08,
-    nombre: "Habitación<br>04",
-    capacidad: "HASTA 4<br>PERSONAS",
-    suite: "HABITACIÓN 04",
-    personas: "Hasta 4 personas",
-    metros: "0 m²",
-    detalle: "1 recámara",
-    precio: "Desde $0 por noche",
+    nombre: "Habitación<br>Deluxe",
+    capacidad: "HASTA 2<br>PERSONAS",
+    suite: "HABITACIÓN DELUXE",
+    personas: "Hasta 2 personas",
+    metros: "60 m²",
+    detalle: "La habitación más amplia",
     link: "/habitaciones#habitacion-deluxe",
   },
   {
     foto: media.galeria04,
-    nombre: "Habitación<br>05",
-    capacidad: "HASTA 4<br>PERSONAS",
-    suite: "HABITACIÓN 05",
-    personas: "Hasta 4 personas",
-    metros: "0 m²",
-    detalle: "1 recámara",
-    precio: "Desde $0 por noche",
+    nombre: "Suite<br>Estándar",
+    capacidad: "HASTA 3<br>PERSONAS",
+    suite: "SUITE ESTÁNDAR",
+    personas: "Hasta 3 personas",
+    metros: null,
+    detalle: "Espacio de estar independiente",
     link: "/habitaciones#suite-estandar",
   },
   {
     foto: media.galeria11,
     nombre: "Suite Dúplex<br>Familiar",
     capacidad: "HASTA 5<br>PERSONAS",
-    suite: "SUITE 301",
+    suite: "SUITE DÚPLEX",
     personas: "Hasta 5 personas",
-    metros: "58 m²",
-    detalle: "Dos niveles · 2 recámaras",
-    precio: "Desde $0 por noche",
+    metros: null,
+    detalle: "Dos niveles",
     link: "/habitaciones#suite-duplex",
   },
 ];
 
 const habitacionesEn = [
   {
-    nombre: "Room<br>01",
+    nombre: "Double<br>Room",
     capacidad: "UP TO 2<br>GUESTS",
-    suite: "ROOM 01",
+    suite: "DOUBLE ROOM",
     personas: "Up to 2 guests",
-    detalle: "1 bedroom",
-    precio: "From $0 per night",
+    metros: null,
+    detalle: "2 single beds",
   },
   {
-    nombre: "Room<br>02",
+    nombre: "Queen<br>Room",
     capacidad: "UP TO 2<br>GUESTS",
-    suite: "ROOM 02",
+    suite: "QUEEN ROOM",
     personas: "Up to 2 guests",
-    detalle: "1 bedroom",
-    precio: "From $0 per night",
+    metros: "25 m²",
+    detalle: "1 Queen bed",
   },
   {
-    nombre: "Room<br>03",
+    nombre: "King<br>Room",
+    capacidad: "UP TO 2<br>GUESTS",
+    suite: "KING ROOM",
+    personas: "Up to 2 guests",
+    metros: "30 m²",
+    detalle: "1 King bed",
+  },
+  {
+    nombre: "Deluxe<br>Room",
+    capacidad: "UP TO 2<br>GUESTS",
+    suite: "DELUXE ROOM",
+    personas: "Up to 2 guests",
+    metros: "60 m²",
+    detalle: "The hotel's largest room",
+  },
+  {
+    nombre: "Standard<br>Suite",
     capacidad: "UP TO 3<br>GUESTS",
-    suite: "ROOM 03",
+    suite: "STANDARD SUITE",
     personas: "Up to 3 guests",
-    detalle: "1 bedroom",
-    precio: "From $0 per night",
+    metros: null,
+    detalle: "Separate sitting area",
   },
   {
-    nombre: "Room<br>04",
-    capacidad: "UP TO 4<br>GUESTS",
-    suite: "ROOM 04",
-    personas: "Up to 4 guests",
-    detalle: "1 bedroom",
-    precio: "From $0 per night",
-  },
-  {
-    nombre: "Room<br>05",
-    capacidad: "UP TO 4<br>GUESTS",
-    suite: "ROOM 05",
-    personas: "Up to 4 guests",
-    detalle: "1 bedroom",
-    precio: "From $0 per night",
-  },
-  {
-    nombre: "Family<br>Duplex Suite",
+    nombre: "Family Duplex<br>Suite",
     capacidad: "UP TO 5<br>GUESTS",
-    suite: "SUITE 301",
+    suite: "DUPLEX SUITE",
     personas: "Up to 5 guests",
-    detalle: "Two levels · 2 bedrooms",
-    precio: "From $0 per night",
+    metros: null,
+    detalle: "Two levels",
   },
 ];
 
@@ -214,16 +208,20 @@ export function RoomsCarouselV2() {
               <Users className="size-4 text-gold" aria-hidden="true" />{" "}
               <b className="font-normal">{t(h.personas, hEn.personas)}</b>
             </span>
-            <span>
-              <Maximize className="size-4 text-gold" aria-hidden="true" />{" "}
-              <b className="font-normal">{h.metros}</b>
-            </span>
+            {h.metros && (
+              <span>
+                <Maximize className="size-4 text-gold" aria-hidden="true" />{" "}
+                <b className="font-normal">{h.metros}</b>
+              </span>
+            )}
           </div>
           <p className="mt-4 text-[17px] text-[#dbe4f2]">
             <BedDouble className="size-4 text-gold" aria-hidden="true" />{" "}
             <span>{t(h.detalle, hEn.detalle)}</span>
           </p>
-          <p className="mt-5 text-[18px] text-[#e6cf9a]">{t(h.precio, hEn.precio)}</p>
+          <p className="mt-5 text-[15px] text-[#e6cf9a]">
+            {t("Tarifa vigente: consultar al hotel", "Current rate: contact the hotel")}
+          </p>
           <a
             href={h.link}
             className="mt-6.5 block bg-[#e3cfa0] px-5 py-[19px] text-center text-[14px] font-bold tracking-[3px] text-[#0a1730] transition-colors hover:bg-[#d4bf90]"

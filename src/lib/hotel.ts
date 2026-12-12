@@ -23,13 +23,35 @@ export const hotel = {
 };
 
 export const hotelRatings = [
-  { source: "Agoda", score: "10.0", label: "Excepcional", detail: "1 reseña verificada" },
-  { source: "Booking.com", score: "8.8", label: "Excelente", detail: "274 reseñas verificadas" },
+  {
+    source: "Agoda",
+    score: "10.0",
+    label: "Excepcional",
+    detail: "1 reseña verificada · consulta del 9 dic. 2026",
+  },
+  {
+    source: "Booking.com",
+    score: "8.7",
+    label: "Fabuloso",
+    detail: "284 reseñas · parejas 9.5 · consulta del 9 dic. 2026",
+  },
+  {
+    source: "Priceline",
+    score: "8.8",
+    label: "Muy bueno",
+    detail: "4 opiniones · consulta del 9 dic. 2026",
+  },
+  {
+    source: "Trip.com",
+    score: "8.6",
+    label: "Muy bueno",
+    detail: "4 reseñas · consulta del 9 dic. 2026",
+  },
   {
     source: "Ubicación",
     score: "9.6",
     label: "Sobre 10",
-    detail: "Limpieza 8.7 · Servicio 9.0 · Precio-calidad 8.9",
+    detail: "La mejor nota del hotel en Booking.com · consulta del 9 dic. 2026",
   },
 ];
 
