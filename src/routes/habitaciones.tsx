@@ -48,7 +48,7 @@ const rooms = [
   {
     id: "habitacion-king",
     name: "Habitación King",
-    img: media.galeria10,
+    img: media.habitacionKing,
     guests: 2,
     size: 30,
     text: "Más espacio y una cama King para una estancia sin prisas.",
@@ -119,7 +119,9 @@ function Habitaciones() {
                     alt={
                       r.id === "suite-duplex"
                         ? "Baño de la Suite Dúplex con lavabos y sanitario"
-                        : r.name
+                        : r.id === "habitacion-king"
+                          ? "Habitación con cama de colcha roja, cortinas rojizas y techo de madera"
+                          : r.name
                     }
                     loading={i === 0 ? "eager" : "lazy"}
                     className="aspect-[4/3] w-full object-cover"
