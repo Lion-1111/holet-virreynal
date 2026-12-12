@@ -32,7 +32,7 @@ const rooms = [
   {
     id: "habitacion-doble",
     name: "Habitación Doble",
-    img: media.galeria09,
+    img: media.habitacionDobleDosCamas,
     guests: 2,
     size: null,
     text: "Dos camas, ideal para viajes familiares o de trabajo compartido.",
@@ -64,7 +64,7 @@ const rooms = [
   {
     id: "suite-estandar",
     name: "Suite Estándar",
-    img: media.galeria04,
+    img: media.suiteEstandarDosCamas,
     guests: 3,
     size: null,
     text: "Espacio de estar para quienes viajan en grupo pequeño.",
@@ -115,28 +115,38 @@ function Habitaciones() {
               <Reveal variant="media">
                 <div
                   className={
-                    r.id === "habitacion-doble" ? "grid gap-3 sm:grid-cols-2" : "overflow-hidden"
+                    r.id === "habitacion-deluxe" || r.id === "suite-duplex"
+                      ? "grid gap-3 sm:grid-cols-2"
+                      : "overflow-hidden"
                   }
                 >
-                  {(r.id === "habitacion-doble"
-                    ? [media.habitacionDobleArco, media.habitacionDobleCama]
-                    : [r.img]
+                  {(r.id === "habitacion-deluxe"
+                    ? [media.habitacionDeluxeButaca, media.habitacionDeluxeArco1]
+                    : r.id === "suite-duplex"
+                      ? [media.habitacionDobleArco, media.habitacionDobleCama]
+                      : [r.img]
                   ).map((image, imageIndex) => (
                     <div key={image} className="overflow-hidden">
                       <img
                         src={image}
                         alt={
-                          r.id === "habitacion-doble"
+                          r.id === "habitacion-deluxe"
                             ? imageIndex === 0
-                              ? "Dormitorio con cama en un arco decorativo oscuro"
-                              : "Cama matrimonial con cabecera acolchada y cortinas claras"
+                              ? "Rincón con butaca tapizada y escritorio de madera"
+                              : "Espejo de arco con marco dorado en una pared color ocre"
                             : r.id === "suite-duplex"
-                              ? "Baño de la Suite Dúplex con lavabos y sanitario"
-                              : r.id === "habitacion-queen"
-                                ? "Habitación Queen con cama amplia, cabecera oscura y cortina color vino"
-                                : r.id === "habitacion-king"
-                                  ? "Habitación con cama de colcha roja, cortinas rojizas y techo de madera"
-                                  : r.name
+                              ? imageIndex === 0
+                                ? "Dormitorio con cama en un arco decorativo oscuro"
+                                : "Cama matrimonial con cabecera acolchada y cortinas claras"
+                              : r.id === "suite-estandar"
+                                ? "Suite Estándar con dos camas, techo de madera tallada y una ventana amplia"
+                                : r.id === "habitacion-queen"
+                                  ? "Habitación Queen con cama amplia, cabecera oscura y cortina color vino"
+                                  : r.id === "habitacion-king"
+                                    ? "Habitación con cama de colcha roja, cortinas rojizas y techo de madera"
+                                    : r.id === "habitacion-doble"
+                                      ? "Habitación Doble con dos camas y cabeceras acolchadas"
+                                      : r.name
                         }
                         loading={i === 0 && imageIndex === 0 ? "eager" : "lazy"}
                         className="aspect-[4/3] w-full object-cover"
