@@ -72,7 +72,7 @@ const rooms = [
   {
     id: "suite-duplex",
     name: "Suite Dúplex",
-    img: media.galeria11,
+    img: media.suiteDuplexBano,
     guests: 5,
     size: null,
     text: "Dos niveles, perfecta para familias de hasta cinco personas.",
@@ -116,7 +116,11 @@ function Habitaciones() {
                 <div className="overflow-hidden">
                   <img
                     src={r.img}
-                    alt={r.name}
+                    alt={
+                      r.id === "suite-duplex"
+                        ? "Baño de la Suite Dúplex con lavabos y sanitario"
+                        : r.name
+                    }
                     loading={i === 0 ? "eager" : "lazy"}
                     className="aspect-[4/3] w-full object-cover"
                   />

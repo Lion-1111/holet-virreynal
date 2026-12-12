@@ -21,6 +21,7 @@ export const media = {
   galeria14: "/images/galeria-14.jpg",
   habitacionDeluxe: "/images/habitacion-deluxe.png",
   huespedes: "/images/huespedes.jpeg",
+  suiteDuplexBano: "/images/suite-duplex-bano.jpg",
   mesaTalavera: "/images/mesa-talavera.jpg",
   nocheCantante: "/images/noche-cantante.jpg",
   patioEvento: "/images/patio-evento.jpg",
