@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useRef, type ReactNode } from "react";
-import { useInView } from "framer-motion";
+import { type ReactNode } from "react";
 import { Coffee, Landmark, MapPin, Users, Utensils } from "lucide-react";
 import { hotel } from "@/lib/hotel";
 import { media } from "@/lib/media";
@@ -11,7 +10,7 @@ import { Reveal } from "@/components/site/reveal";
 import { BookingBar } from "@/components/site/booking-bar";
 import { RoomsCarousel } from "@/components/site/rooms-carousel";
 import { RoomsCarouselV2 } from "@/components/site/rooms-carousel-v2";
-import { TextEffect } from "@/components/ui/text-effect";
+import { WelcomeToTeziutlan } from "@/components/site/welcome-to-teziutlan";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,30 +31,13 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const welcomeRef = useRef<HTMLDivElement>(null);
-  const welcomeInView = useInView(welcomeRef, { once: true, amount: 0.6 });
-
   return (
     <>
       <ChristmasScene />
       <HeroCarousel />
       <BookingBar />
 
-      <section className="mx-auto max-w-7xl px-6 pt-28 pb-16">
-        <Reveal>
-          <div ref={welcomeRef}>
-            <TextEffect
-              as="p"
-              per="char"
-              preset="blur"
-              trigger={welcomeInView}
-              className="font-display text-[clamp(1.75rem,7vw,4.5rem)] leading-[1.05] italic text-terracotta"
-            >
-              Bienvenidos a Teziutlán
-            </TextEffect>
-          </div>
-        </Reveal>
-      </section>
+      <WelcomeToTeziutlan />
 
       <HotelHistory />
 
