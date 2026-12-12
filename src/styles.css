@@ -302,7 +302,8 @@ html:has(.christmas-scene--intro) header {
   inset: 0;
 }
 
-html.christmas-intro-active .floating-call-button {
+html.christmas-intro-active .floating-call-button,
+body:has(.christmas-scene--intro) .floating-call-button {
   display: none;
 }
 
