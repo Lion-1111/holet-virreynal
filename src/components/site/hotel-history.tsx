@@ -3,8 +3,7 @@ import { Reveal } from "@/components/site/reveal";
 import { media } from "@/lib/media";
 
 type HistorySlide = {
-  images: readonly string[];
-  imageAlt: string;
+  images: readonly { src: string; alt: string }[];
   eyebrow: string;
   heading: string;
   text: string;
@@ -12,22 +11,39 @@ type HistorySlide = {
 
 const slides: HistorySlide[] = [
   {
-    images: [media.edificioAngelita],
-    imageAlt: "Edificio Angelita, el origen del Hotel Virreynal",
+    images: [
+      { src: media.edificioAngelita, alt: "Edificio Angelita, el origen del Hotel Virreynal" },
+    ],
     eyebrow: "Los primeros años",
     heading: "El origen",
     text: "Todo comenzó con la idea del Sr. Tirso Agüero C. y la Sra. Adela Mirón de Agüero: construir el edificio ADELITA, llamado así en honor a su primogénita.",
   },
   {
-    images: [media.esposos],
-    imageAlt: "Inauguración del edificio apadrinada por Don Manuel Ávila Camacho",
+    images: [
+      {
+        src: media.esposos,
+        alt: "Inauguración del edificio apadrinada por Don Manuel Ávila Camacho",
+      },
+    ],
     eyebrow: "Nuestra historia",
     heading: "La inauguración",
     text: "Su inauguración es apadrinada por el presidente de la república Don Manuel Ávila Camacho y su distinguida esposa.",
   },
   {
-    images: [media.susInquilinos, media.huespedes],
-    imageAlt: "Huéspedes ilustres que han descansado en el Hotel Virreynal",
+    images: [
+      {
+        src: media.susInquilinos,
+        alt: "Grupo de huéspedes reunidos alrededor de una mesa en el Hotel Virreynal",
+      },
+      {
+        src: media.huespedes,
+        alt: "Huéspedes ilustres reunidos en el Hotel Virreynal",
+      },
+      {
+        src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/noche-cantante-8gso4g8l360U4RzAyMUGDD1KCmBpmG.jpg",
+        alt: "Cantante actuando durante una noche musical en el Hotel Virreynal",
+      },
+    ],
     eyebrow: "Nuestra historia",
     heading: "Huéspedes ilustres",
     text: "En sus habitaciones han descansado personalidades del mundo, político, intelectual, cultural, deportivo y artístico.",
@@ -121,20 +137,21 @@ export function HotelHistory() {
           {slides.map((slide, index) => {
             const isActive = index === active;
             const multiple = slide.images.length > 1;
+            const compactGallery = slide.images.length > 2;
             return (
               <article key={slide.heading} className="absolute inset-0" aria-hidden={!isActive}>
                 <div
-                  className={`absolute inset-x-4 top-20 flex h-[40svh] items-stretch ${multiple ? "gap-2" : ""} ${SLIDE_TRANSITION} ${
+                  className={`absolute inset-x-4 top-16 h-[40svh] ${compactGallery ? "grid grid-cols-2 grid-rows-2 gap-2" : `flex items-stretch ${multiple ? "gap-2" : ""}`} ${SLIDE_TRANSITION} ${
                     isActive ? "translate-y-0" : "translate-y-[100svh]"
                   }`}
                 >
-                  {slide.images.map((src, imageIndex) => (
+                  {slide.images.map((image, imageIndex) => (
                     <img
-                      key={src}
-                      src={src}
-                      alt={slide.imageAlt}
+                      key={image.src}
+                      src={image.src}
+                      alt={image.alt}
                       loading={index === 0 && imageIndex === 0 ? "eager" : "lazy"}
-                      className={`h-full min-w-0 ${multiple ? "w-1/2" : "w-full"} object-contain`}
+                      className={`h-full min-h-0 min-w-0 ${compactGallery && imageIndex === slide.images.length - 1 ? "col-span-2 mx-auto aspect-square w-auto" : multiple && !compactGallery ? "w-1/2" : "w-full"} object-contain`}
                     />
                   ))}
                 </div>
@@ -164,23 +181,26 @@ export function HotelHistory() {
           {slides.map((slide, index) => {
             const isActive = index === active;
             const multiple = slide.images.length > 1;
+            const compactGallery = slide.images.length > 2;
             return (
               <article key={slide.heading} className="absolute inset-0" aria-hidden={!isActive}>
                 <div
-                  className={`absolute inset-x-0 top-24 bottom-0 flex w-1/2 flex-col items-stretch justify-center ${multiple ? "gap-2" : ""} ${SLIDE_TRANSITION} ${
+                  className={`absolute inset-x-0 top-24 bottom-0 w-1/2 ${compactGallery ? "grid grid-cols-2 grid-rows-2 gap-3" : `flex flex-col items-stretch justify-center ${multiple ? "gap-2" : ""}`} ${SLIDE_TRANSITION} ${
                     isActive ? "translate-y-0" : "translate-y-full"
                   }`}
                 >
-                  {slide.images.map((src, imageIndex) => (
+                  {slide.images.map((image, imageIndex) => (
                     <img
-                      key={src}
-                      src={src}
-                      alt={slide.imageAlt}
+                      key={image.src}
+                      src={image.src}
+                      alt={image.alt}
                       loading={index === 0 && imageIndex === 0 ? "eager" : "lazy"}
                       className={
-                        multiple
-                          ? "max-h-[45%] w-full object-contain"
-                          : "min-h-0 w-full flex-1 object-contain"
+                        compactGallery
+                          ? `min-h-0 w-full object-contain ${imageIndex === slide.images.length - 1 ? "col-span-2 mx-auto aspect-square h-full w-auto" : ""}`
+                          : multiple
+                            ? "max-h-[45%] w-full object-contain"
+                            : "min-h-0 w-full flex-1 object-contain"
                       }
                     />
                   ))}
@@ -227,21 +247,26 @@ function HistoryCards() {
       </header>
       {slides.map((slide) => {
         const multiple = slide.images.length > 1;
+        const compactGallery = slide.images.length > 2;
         return (
           <Reveal key={slide.heading}>
             <section className="mx-auto grid max-w-7xl items-center px-4 py-5 sm:px-6 sm:py-8 md:grid-cols-2 md:gap-8 md:py-12">
               <div
                 className={`grid h-[min(62vw,300px)] w-full overflow-hidden ${
-                  multiple ? "grid-cols-2 gap-2" : ""
+                  compactGallery
+                    ? "grid-cols-2 grid-rows-2 gap-2"
+                    : multiple
+                      ? "grid-cols-2 gap-2"
+                      : ""
                 } sm:h-[300px] md:h-[420px]`}
               >
-                {slide.images.map((src) => (
+                {slide.images.map((image, imageIndex) => (
                   <img
-                    key={src}
-                    src={src}
-                    alt={slide.imageAlt}
+                    key={image.src}
+                    src={image.src}
+                    alt={image.alt}
                     loading="lazy"
-                    className="size-full object-contain"
+                    className={`size-full object-contain ${compactGallery && imageIndex === slide.images.length - 1 ? "col-span-2" : ""}`}
                   />
                 ))}
               </div>
