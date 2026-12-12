@@ -40,7 +40,7 @@ const rooms = [
   {
     id: "habitacion-queen",
     name: "Habitación Queen",
-    img: media.galeria14,
+    img: media.habitacionQueen,
     guests: 2,
     size: 25,
     text: "Cama Queen y un ambiente cálido para descansar después de recorrer el centro.",
@@ -132,9 +132,11 @@ function Habitaciones() {
                               : "Cama matrimonial con cabecera acolchada y cortinas claras"
                             : r.id === "suite-duplex"
                               ? "Baño de la Suite Dúplex con lavabos y sanitario"
-                              : r.id === "habitacion-king"
-                                ? "Habitación con cama de colcha roja, cortinas rojizas y techo de madera"
-                                : r.name
+                              : r.id === "habitacion-queen"
+                                ? "Habitación Queen con cama amplia, cabecera oscura y cortina color vino"
+                                : r.id === "habitacion-king"
+                                  ? "Habitación con cama de colcha roja, cortinas rojizas y techo de madera"
+                                  : r.name
                         }
                         loading={i === 0 && imageIndex === 0 ? "eager" : "lazy"}
                         className="aspect-[4/3] w-full object-cover"

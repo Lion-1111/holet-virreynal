@@ -22,6 +22,7 @@ export const media = {
   habitacionDobleArco: "/images/habitacion-doble-arco.png",
   habitacionDobleCama: "/images/habitacion-doble-cama.png",
   habitacionDeluxe: "/images/habitacion-deluxe.png",
+  habitacionQueen: "/images/habitacion-queen.jpg",
   habitacionKing: "/images/habitacion-king.jpg",
   huespedes: "/images/huespedes.jpeg",
   suiteDuplexBano: "/images/suite-duplex-bano.jpg",
