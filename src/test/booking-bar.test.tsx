@@ -44,7 +44,8 @@ describe("BookingBar", () => {
 
   it("translates the reservation form when English is selected", () => {
     renderBookingComponents();
-    fireEvent.click(screen.getByRole("button", { name: "EN" }));
+    fireEvent.click(screen.getByRole("button", { name: "Elegir idioma" }));
+    fireEvent.click(screen.getByRole("button", { name: "English" }));
 
     expect(
       screen.getByRole("heading", { name: "Where would you like to go?" }),

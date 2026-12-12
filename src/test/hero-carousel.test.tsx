@@ -1,35 +1,34 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, RouterContextProvider } from "@tanstack/react-router";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { HeroCarousel } from "@/components/site/hero-carousel";
+import { SiteLanguageContext } from "@/lib/site-language";
 import { routeTree } from "@/routeTree.gen";
 
 function renderHeroCarousel() {
   const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
   return render(
     <RouterContextProvider router={router}>
-      <HeroCarousel />
+      <SiteLanguageContext.Provider value={{ language: "es", setLanguage: () => {} }}>
+        <HeroCarousel />
+      </SiteLanguageContext.Provider>
     </RouterContextProvider>,
   );
 }
 
 describe("HeroCarousel", () => {
-  it("shows a hotel photo and lets visitors move through the carousel", () => {
+  it("shows the hotel introduction video", () => {
     const { container } = renderHeroCarousel();
-    const images = container.querySelectorAll("img.hero-reel-img");
-    expect(images).toHaveLength(1);
-    expect(images[0]).toHaveAccessibleName("Habitación doble del Hotel & Suites Virreynal");
+    const video = container.querySelector("video.hero-reel-video");
 
-    fireEvent.click(screen.getByRole("button", { name: "Ver imagen siguiente" }));
-    expect(container.querySelector("img.hero-reel-img")).toHaveAccessibleName(
-      "Patio colonial con tragaluz del Hotel Virreynal",
+    expect(video).toBeInTheDocument();
+    expect(video).toHaveAttribute(
+      "src",
+      "/hotel-virreynal-fachada-restaurante-sin-castillo-celular.mp4",
     );
-
-    fireEvent.click(screen.getByRole("button", { name: "Ver imagen anterior" }));
-    expect(container.querySelector("img.hero-reel-img")).toHaveAccessibleName(
-      "Habitación doble del Hotel & Suites Virreynal",
-    );
+    expect(video).toHaveAttribute("autoplay");
+    expect(video).toHaveProperty("muted", true);
   });
 
   it("does not render its own reservation form", () => {

@@ -1,11 +1,30 @@
-import { hotel } from "@/lib/hotel";
+import { useState } from "react";
+import { hotel, reservationMailto } from "@/lib/hotel";
+import { useSiteLanguage } from "@/lib/site-language";
 
 export function BookingBar() {
+  const { isEnglish, t } = useSiteLanguage();
+  const [arrival, setArrival] = useState("");
+  const [departure, setDeparture] = useState("");
+  const [adults, setAdults] = useState("2");
+  const [children, setChildren] = useState("0");
+
+  const reservationDetails = [
+    `${t("Llegada", "Arrival")}: ${arrival || t("Por confirmar", "To be confirmed")}`,
+    `${t("Salida", "Departure")}: ${departure || t("Por confirmar", "To be confirmed")}`,
+    `${t("Adultos", "Adults")}: ${adults}`,
+    `${t("Niños", "Children")}: ${children}`,
+  ].join("\n");
+  const reservationHref = reservationMailto(
+    reservationDetails,
+    t("Solicitud de reservación - Hotel Virreynal", "Reservation request - Hotel Virreynal"),
+  );
+
   return (
     <div className="bg-white shadow-2xl">
       <div className="mx-auto max-w-[680px] px-4 py-7 sm:px-8">
         <h2 className="mb-2.5 font-serif text-[22px] font-normal text-[#3d5a73]">
-          Reserva tu estancia
+          {t("Reserva tu estancia", "Where would you like to go?")}
         </h2>
         <p className="mb-6.5 border-b border-[#999] pb-3.5 text-[15px] text-[#555] whitespace-nowrap overflow-hidden text-ellipsis">
           Hotel & Suites Virreynal Teziutlán...
@@ -13,15 +32,17 @@ export function BookingBar() {
 
         <div className="mb-6.5 grid grid-cols-2 gap-4 sm:gap-8">
           <div>
-            <label htmlFor="llegada" className="mb-3 block text-[17px] text-[#5b7d99]">
-              LLEGADA
+            <label htmlFor="llegada" className="mb-3 block text-[17px] uppercase text-[#5b7d99]">
+              {t("Llegada", "Arrival")}
             </label>
             <div className="flex items-center justify-between border-b border-[#777] pb-2">
               <input
                 id="llegada"
                 name="llegada"
                 type="text"
-                placeholder="DD/MM/AAAA"
+                value={arrival}
+                onChange={(e) => setArrival(e.target.value)}
+                placeholder={isEnglish ? "MM/DD/YYYY" : "DD/MM/AAAA"}
                 onFocus={(e) => (e.target.type = "date")}
                 onBlur={(e) => {
                   if (!e.target.value) e.target.type = "text";
@@ -34,15 +55,17 @@ export function BookingBar() {
           </div>
 
           <div>
-            <label htmlFor="salida" className="mb-3 block text-[17px] text-[#5b7d99]">
-              SALIDA
+            <label htmlFor="salida" className="mb-3 block text-[17px] uppercase text-[#5b7d99]">
+              {t("Salida", "Departure")}
             </label>
             <div className="flex items-center justify-between border-b border-[#777] pb-2">
               <input
                 id="salida"
                 name="salida"
                 type="text"
-                placeholder="DD/MM/AAAA"
+                value={departure}
+                onChange={(e) => setDeparture(e.target.value)}
+                placeholder={isEnglish ? "MM/DD/YYYY" : "DD/MM/AAAA"}
                 onFocus={(e) => (e.target.type = "date")}
                 onBlur={(e) => {
                   if (!e.target.value) e.target.type = "text";
@@ -57,19 +80,19 @@ export function BookingBar() {
 
         <div className="mb-6.5 grid grid-cols-2 gap-4 sm:gap-8">
           <div>
-            <label htmlFor="adultos" className="mb-3 block text-[17px] text-[#5b7d99]">
-              ADULTOS
+            <label htmlFor="adultos" className="mb-3 block text-[17px] uppercase text-[#5b7d99]">
+              {t("Adultos", "Adults")}
             </label>
             <div className="flex items-center justify-between border-b border-[#777] pb-2">
               <select
                 id="adultos"
                 name="adultos"
+                value={adults}
+                onChange={(e) => setAdults(e.target.value)}
                 className="w-full cursor-pointer appearance-none border-0 bg-transparent text-center text-[17px] text-[#444] outline-none"
               >
                 <option value="1">01</option>
-                <option value="2" selected>
-                  02
-                </option>
+                <option value="2">02</option>
                 <option value="3">03</option>
                 <option value="4">04</option>
                 <option value="5">05</option>
@@ -80,18 +103,18 @@ export function BookingBar() {
           </div>
 
           <div>
-            <label htmlFor="ninos" className="mb-3 block text-[17px] text-[#5b7d99]">
-              NIÑOS*
+            <label htmlFor="ninos" className="mb-3 block text-[17px] uppercase text-[#5b7d99]">
+              {t("Niños*", "Children*")}
             </label>
             <div className="flex items-center justify-between border-b border-[#777] pb-2">
               <select
                 id="ninos"
                 name="ninos"
+                value={children}
+                onChange={(e) => setChildren(e.target.value)}
                 className="w-full cursor-pointer appearance-none border-0 bg-transparent text-center text-[17px] text-[#444] outline-none"
               >
-                <option value="0" selected>
-                  00
-                </option>
+                <option value="0">00</option>
                 <option value="1">01</option>
                 <option value="2">02</option>
                 <option value="3">03</option>
@@ -102,12 +125,21 @@ export function BookingBar() {
           </div>
         </div>
 
-        <button
-          type="submit"
-          className="mx-auto mt-1.5 block w-[68%] bg-[#55748f] px-5 py-4 text-[18px] tracking-[3px] text-white transition-colors hover:bg-[#46647c]"
+        <a
+          href={reservationHref}
+          className="mx-auto mt-1.5 block w-[68%] bg-[#55748f] px-5 py-4 text-center text-[18px] tracking-[3px] text-white transition-colors hover:bg-[#46647c]"
         >
-          RESERVAR
-        </button>
+          {t("Reservar", "Book now")}
+        </a>
+        <p className="mt-5 text-center text-sm text-[#555]">
+          {t("¿Prefiere llamar?", "Prefer to call?")}
+          <a
+            href={hotel.phoneHref}
+            className="font-medium text-[#3d5a73] underline underline-offset-4"
+          >
+            {hotel.phone}
+          </a>
+        </p>
       </div>
     </div>
   );

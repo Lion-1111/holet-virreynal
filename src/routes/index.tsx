@@ -1,12 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { type ReactNode } from "react";
-import { Coffee, Landmark, MapPin, Users, Utensils } from "lucide-react";
-import { hotel } from "@/lib/hotel";
-import { media } from "@/lib/media";
+import { createFileRoute } from "@tanstack/react-router";
 import { ChristmasScene } from "@/components/site/christmas-scene";
+import { ExperiencesCarousel } from "@/components/site/experiences-carousel";
 import { HeroCarousel } from "@/components/site/hero-carousel";
 import { HotelHistory } from "@/components/site/hotel-history";
-import { Reveal } from "@/components/site/reveal";
+import { LocationSection } from "@/components/site/location-section";
 import { BookingBar } from "@/components/site/booking-bar";
 import { RoomsCarousel } from "@/components/site/rooms-carousel";
 import { RoomsCarouselV2 } from "@/components/site/rooms-carousel-v2";
@@ -43,109 +40,9 @@ function Index() {
 
       <RoomsCarouselV2 />
 
-      <section className="mx-auto max-w-7xl px-6 py-28">
-        <Reveal className="text-center">
-          <p className="eyebrow text-terracotta">Experiencias</p>
-          <h2 className="mx-auto mt-4 max-w-3xl text-5xl md:text-6xl">
-            Sabores, patios y celebraciones
-          </h2>
-        </Reveal>
-        <div className="mt-16 grid gap-6 md:grid-cols-12">
-          <Feature
-            className="md:col-span-7"
-            img={media.mesaTalavera}
-            icon={<Utensils className="size-4" />}
-            title="Restaurante"
-            text="Mesas vestidas con talavera poblana para desayunos, comidas y sobremesas largas."
-          />
-          <Feature
-            className="md:col-span-5"
-            delay={100}
-            img={media.cafeManana}
-            icon={<Coffee className="size-4" />}
-            title="Desayuno y café"
-            text="Empiece el día con un buen café bajo el tragaluz del patio."
-          />
-          <Feature
-            className="md:col-span-5"
-            img={media.salonCantera}
-            icon={<Landmark className="size-4" />}
-            title="Salones coloniales"
-            text="Chimeneas de cantera tallada y arte que cuenta la historia de la casa."
-          />
-          <Feature
-            className="md:col-span-7"
-            delay={100}
-            img={media.patioEvento}
-            icon={<Users className="size-4" />}
-            title="Eventos"
-            text="Cumpleaños, comuniones y reuniones en un patio con columnas salomónicas."
-          />
-        </div>
-      </section>
+      <ExperiencesCarousel />
 
-      <section className="relative overflow-hidden bg-terracotta py-24 text-accent-foreground">
-        <Reveal className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-6 md:flex-row md:items-center">
-          <div>
-            <p className="eyebrow flex items-center gap-2">
-              <MapPin className="size-4" />
-              {hotel.address}
-            </p>
-            <h2 className="mt-4 text-5xl">Le esperamos en Teziutlán</h2>
-          </div>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href={hotel.phoneHref}
-              className="eyebrow bg-navy px-8 py-4 text-primary-foreground transition-colors duration-300 hover:bg-gold hover:text-navy"
-            >
-              Llamar {hotel.phone}
-            </a>
-            <Link
-              to="/contacto"
-              className="eyebrow border border-accent-foreground px-8 py-4 transition-colors duration-300 hover:bg-accent-foreground hover:text-terracotta"
-            >
-              Cómo llegar
-            </Link>
-          </div>
-        </Reveal>
-      </section>
+      <LocationSection />
     </>
-  );
-}
-
-function Feature({
-  img,
-  title,
-  text,
-  icon,
-  className,
-  delay = 0,
-}: {
-  img: string;
-  title: string;
-  text: string;
-  icon: ReactNode;
-  className: string;
-  delay?: number;
-}) {
-  return (
-    <Reveal className={`h-[460px] ${className}`} delay={delay} variant="media">
-      <article className="group relative size-full overflow-hidden">
-        <img
-          src={img}
-          alt={title}
-          loading="lazy"
-          className="absolute inset-0 size-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.035]"
-        />
-        <div className="absolute inset-0 bg-linear-to-t from-navy/90 via-navy/20 to-transparent" />
-        <div className="absolute bottom-0 p-8 text-primary-foreground transition-transform duration-500 ease-out group-hover:-translate-y-1">
-          <p className="eyebrow flex items-center gap-2 text-gold">
-            {icon}
-            {title}
-          </p>
-          <p className="mt-3 max-w-md font-display text-2xl leading-snug">{text}</p>
-        </div>
-      </article>
-    </Reveal>
   );
 }

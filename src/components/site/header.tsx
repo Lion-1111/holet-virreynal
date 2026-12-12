@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Globe, MapPin, Menu, Phone, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, ChevronDown, Globe, MapPin, Menu, Phone, X } from "lucide-react";
 import { hotel } from "@/lib/hotel";
 import { useSiteLanguage } from "@/lib/site-language";
 
@@ -14,14 +14,17 @@ const navItems = [
 export function Header() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isHome = pathname === "/";
-  const { language, setLanguage } = useSiteLanguage();
+  const { language, setLanguage, t } = useSiteLanguage();
   const isEnglish = language === "en";
   const nav = navItems.map((item) => ({
     to: item.to,
     label: isEnglish ? item.en : item.es,
   }));
   const [open, setOpen] = useState(false);
+  const [languageOpen, setLanguageOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const languageMenuRef = useRef<HTMLDivElement>(null);
+  const languageTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
@@ -30,7 +33,33 @@ export function Header() {
     return () => window.removeEventListener("scroll", on);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setLanguageOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!languageOpen) return;
+
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (!languageMenuRef.current?.contains(event.target as Node)) {
+        setLanguageOpen(false);
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setLanguageOpen(false);
+        languageTriggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [languageOpen]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -67,52 +96,69 @@ export function Header() {
           </span>
         </Link>
 
-        <div className="flex items-center gap-2 sm:gap-4">
-          <div
-            className="flex items-center gap-1 text-xs"
-            role="group"
-            aria-label={isEnglish ? "Choose language" : "Elegir idioma"}
-          >
-            <Globe
-              className={`mr-1 size-4 ${isHome ? "text-navy/80" : "text-primary-foreground/80"}`}
-              aria-hidden="true"
-            />
+        <div className="flex items-center gap-1 sm:gap-4">
+          <div className="relative" ref={languageMenuRef}>
             <button
+              ref={languageTriggerRef}
               type="button"
-              onClick={() => setLanguage("es")}
-              aria-pressed={!isEnglish}
-              className={`flex min-h-10 min-w-9 items-center justify-center px-1.5 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
-                !isEnglish
-                  ? isHome
-                    ? "text-terracotta"
-                    : "text-gold"
-                  : isHome
-                    ? "text-navy/65 hover:text-navy"
-                    : "text-primary-foreground/70 hover:text-primary-foreground"
+              onClick={() => setLanguageOpen((current) => !current)}
+              aria-label={isEnglish ? "Choose language" : "Elegir idioma"}
+              aria-expanded={languageOpen}
+              aria-controls={languageOpen ? "language-menu" : undefined}
+              className={`inline-flex min-h-11 items-center gap-1.5 px-2 text-xs font-semibold tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                isHome
+                  ? "text-navy hover:text-terracotta"
+                  : "text-primary-foreground hover:text-gold"
               }`}
             >
-              ES
+              <Globe className="size-4" aria-hidden="true" />
+              <span>{isEnglish ? "EN" : "ES"}</span>
+              <ChevronDown
+                className={`size-3.5 transition-transform duration-200 ${languageOpen ? "rotate-180" : ""}`}
+                aria-hidden="true"
+              />
             </button>
-            <span
-              className={`h-3 w-px ${isHome ? "bg-navy/25" : "bg-primary-foreground/30"}`}
-              aria-hidden="true"
-            />
-            <button
-              type="button"
-              onClick={() => setLanguage("en")}
-              aria-pressed={isEnglish}
-              className={`flex min-h-10 min-w-9 items-center justify-center px-1.5 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
-                isEnglish
-                  ? isHome
-                    ? "text-terracotta"
-                    : "text-gold"
-                  : isHome
-                    ? "text-navy/65 hover:text-navy"
-                    : "text-primary-foreground/70 hover:text-primary-foreground"
-              }`}
-            >
-              EN
-            </button>
+            {languageOpen && (
+              <div
+                id="language-menu"
+                role="group"
+                aria-label={isEnglish ? "Choose language" : "Elegir idioma"}
+                className="absolute right-0 top-full z-[60] mt-3 w-44 overflow-hidden border-t-2 border-terracotta bg-background py-2 text-navy shadow-xl"
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLanguage("es");
+                    setLanguageOpen(false);
+                    languageTriggerRef.current?.focus();
+                  }}
+                  aria-pressed={!isEnglish}
+                  className="flex min-h-10 w-full items-center gap-3 px-5 text-left text-sm font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-navy"
+                >
+                  <span
+                    className={`size-2 shrink-0 rounded-full ${!isEnglish ? "bg-gold" : "bg-transparent"}`}
+                    aria-hidden="true"
+                  />
+                  Español
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLanguage("en");
+                    setLanguageOpen(false);
+                    languageTriggerRef.current?.focus();
+                  }}
+                  aria-pressed={isEnglish}
+                  className="flex min-h-10 w-full items-center gap-3 px-5 text-left text-sm font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-navy"
+                >
+                  <span
+                    className={`size-2 shrink-0 rounded-full ${isEnglish ? "bg-gold" : "bg-transparent"}`}
+                    aria-hidden="true"
+                  />
+                  English
+                </button>
+              </div>
+            )}
           </div>
           <span className="hidden text-right text-[0.65rem] leading-relaxed text-muted-foreground md:block">
             {isEnglish ? "Heritage and comfort" : "Tradición y descanso"}
@@ -122,15 +168,13 @@ export function Header() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-label={t(open ? "Cerrar menú" : "Abrir menú", open ? "Close menu" : "Open menu")}
             aria-expanded={open}
-            className={`flex size-11 items-center justify-center transition-colors duration-300 ${
-              isHome
-                ? "border border-navy/20 text-navy hover:border-terracotta hover:text-terracotta"
-                : "border border-primary-foreground/25 text-primary-foreground hover:border-gold hover:text-gold"
+            className={`flex size-11 items-center justify-center transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+              isHome ? "text-navy hover:text-terracotta" : "text-primary-foreground hover:text-gold"
             }`}
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {open ? <X className="size-5" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
         </div>
       </div>

@@ -1,9 +1,14 @@
 import { media } from "@/lib/media";
+import { useSiteLanguage } from "@/lib/site-language";
 
 export function HeroCarousel() {
+  const { t } = useSiteLanguage();
   return (
     <section
-      aria-label="Presentación del Hotel & Suites Virreynal"
+      aria-label={t(
+        "Presentación del Hotel & Suites Virreynal",
+        "Hotel & Suites Virreynal introduction",
+      )}
       className="relative h-[clamp(240px,36svh,360px)] overflow-hidden bg-navy md:h-[min(70vh,680px)]"
     >
       <video
@@ -22,14 +27,19 @@ export function HeroCarousel() {
       <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-6 pr-16 text-primary-foreground sm:px-8 sm:pb-10 sm:pr-20 md:px-12 md:pb-14">
         <div className="max-w-2xl">
           <p className="eyebrow text-[0.62rem] tracking-[0.14em] text-gold sm:text-xs">
-            Teziutlán · Puebla · México
+            {t("Teziutlán · Puebla · México", "Teziutlán · Puebla · Mexico")}
           </p>
           <h1 className="hero-shadow mt-2 text-[1.7rem] leading-[1.04] sm:text-5xl md:text-6xl">
-            Siempre comprometidos con la calidad en el servicio
+            {t(
+              "Siempre comprometidos con la calidad en el servicio",
+              "Always committed to quality service",
+            )}
           </h1>
           <p className="mt-3 hidden max-w-xl text-sm leading-relaxed text-primary-foreground/90 md:block">
-            En el Hotel Virreynal de Teziutlán le ofrecemos la estancia placentera que requiere su
-            viaje de negocios, familiar o descanso.
+            {t(
+              "En el Hotel Virreynal de Teziutlán le ofrecemos la estancia placentera que requiere su viaje de negocios, familiar o descanso.",
+              "At Hotel Virreynal in Teziutlán, enjoy a pleasant stay for business, family travel, or a well-earned rest.",
+            )}
           </p>
         </div>
       </div>

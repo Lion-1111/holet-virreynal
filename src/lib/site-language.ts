@@ -16,5 +16,9 @@ export function useSiteLanguage() {
     throw new Error("useSiteLanguage must be used within SiteLanguageProvider");
   }
 
-  return context;
+  return {
+    ...context,
+    isEnglish: context.language === "en",
+    t: (spanish: string, english: string) => (context.language === "en" ? english : spanish),
+  };
 }

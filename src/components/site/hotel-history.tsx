@@ -1,58 +1,83 @@
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/site/reveal";
 import { media } from "@/lib/media";
+import { useSiteLanguage } from "@/lib/site-language";
 
 type HistorySlide = {
-  images: readonly { src: string; alt: string }[];
+  images: readonly { src: string; alt: string; altEn: string }[];
   eyebrow: string;
+  eyebrowEn: string;
   heading: string;
+  headingEn: string;
   text: string;
+  textEn: string;
 };
 
 const slides: HistorySlide[] = [
   {
     images: [
-      { src: media.edificioAngelita, alt: "Edificio Angelita, el origen del Hotel Virreynal" },
+      {
+        src: media.edificioAngelita,
+        alt: "Edificio Angelita, el origen del Hotel Virreynal",
+        altEn: "Angelita Building, the origin of Hotel Virreynal",
+      },
     ],
     eyebrow: "Los primeros años",
+    eyebrowEn: "The early years",
     heading: "El origen",
+    headingEn: "The beginning",
     text: "Todo comenzó con la idea del Sr. Tirso Agüero C. y la Sra. Adela Mirón de Agüero: construir el edificio ADELITA, llamado así en honor a su primogénita.",
+    textEn:
+      "It began with the idea of Mr. Tirso Agüero C. and Mrs. Adela Mirón de Agüero: to build the ADELITA building, named in honor of their firstborn.",
   },
   {
     images: [
       {
         src: media.esposos,
         alt: "Inauguración del edificio apadrinada por Don Manuel Ávila Camacho",
+        altEn: "Building inauguration sponsored by President Manuel Ávila Camacho",
       },
     ],
     eyebrow: "Nuestra historia",
+    eyebrowEn: "Our history",
     heading: "La inauguración",
+    headingEn: "The inauguration",
     text: "Su inauguración es apadrinada por el presidente de la república Don Manuel Ávila Camacho y su distinguida esposa.",
+    textEn:
+      "The building was inaugurated by President Manuel Ávila Camacho and his distinguished wife.",
   },
   {
     images: [
       {
         src: media.susInquilinos,
         alt: "Grupo de huéspedes reunidos alrededor de una mesa en el Hotel Virreynal",
+        altEn: "Guests gathered around a table at Hotel Virreynal",
       },
       {
         src: media.huespedes,
         alt: "Huéspedes ilustres reunidos en el Hotel Virreynal",
+        altEn: "Distinguished guests gathered at Hotel Virreynal",
       },
       {
         src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/noche-cantante-8gso4g8l360U4RzAyMUGDD1KCmBpmG.jpg",
         alt: "Cantante actuando durante una noche musical en el Hotel Virreynal",
+        altEn: "Singer performing during a musical evening at Hotel Virreynal",
       },
     ],
     eyebrow: "Nuestra historia",
+    eyebrowEn: "Our history",
     heading: "Huéspedes ilustres",
+    headingEn: "Distinguished guests",
     text: "En sus habitaciones han descansado personalidades del mundo, político, intelectual, cultural, deportivo y artístico.",
+    textEn:
+      "Its rooms have welcomed notable figures from political, intellectual, cultural, sporting, and artistic life.",
   },
 ];
 
 const SLIDE_TRANSITION = "transition-transform duration-1000 ease-in-out";
 
 export function HotelHistory() {
+  const { t } = useSiteLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
   const mobileContainerRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -132,7 +157,8 @@ export function HotelHistory() {
       >
         <div className="sticky top-0 h-[100svh] overflow-hidden bg-[oklch(0.16_0.05_270)]">
           <h2 className="absolute inset-x-4 top-3 z-20 mx-auto max-w-sm text-balance text-center font-display text-[clamp(1.8rem,8vw,2.4rem)] leading-[1.05] text-primary-foreground">
-            Conoce <span className="italic text-gold">nuestra historia</span>
+            {t("Conoce", "Discover")}{" "}
+            <span className="italic text-gold">{t("nuestra historia", "our story")}</span>
           </h2>
           {slides.map((slide, index) => {
             const isActive = index === active;
@@ -149,7 +175,7 @@ export function HotelHistory() {
                     <img
                       key={image.src}
                       src={image.src}
-                      alt={image.alt}
+                      alt={t(image.alt, image.altEn)}
                       loading={index === 0 && imageIndex === 0 ? "eager" : "lazy"}
                       className={`h-full min-h-0 min-w-0 ${compactGallery && imageIndex === slide.images.length - 1 ? "col-span-2 mx-auto aspect-square w-auto" : multiple && !compactGallery ? "w-1/2" : "w-full"} object-contain`}
                     />
@@ -176,7 +202,8 @@ export function HotelHistory() {
       >
         <div className="sticky top-0 h-screen overflow-hidden bg-[oklch(0.16_0.05_270)]">
           <h2 className="absolute left-8 top-6 z-20 w-[calc(50%-4rem)] text-balance text-center font-display text-4xl leading-[1.05] text-primary-foreground xl:text-5xl">
-            Conoce <span className="italic text-gold">nuestra historia</span>
+            {t("Conoce", "Discover")}{" "}
+            <span className="italic text-gold">{t("nuestra historia", "our story")}</span>
           </h2>
           {slides.map((slide, index) => {
             const isActive = index === active;
@@ -193,7 +220,7 @@ export function HotelHistory() {
                     <img
                       key={image.src}
                       src={image.src}
-                      alt={image.alt}
+                      alt={t(image.alt, image.altEn)}
                       loading={index === 0 && imageIndex === 0 ? "eager" : "lazy"}
                       className={
                         compactGallery
@@ -238,11 +265,14 @@ export function HotelHistory() {
 }
 
 function HistoryCards() {
+  const { t } = useSiteLanguage();
+
   return (
     <div className="border-b border-gold/30 bg-[oklch(0.16_0.05_270)]">
       <header className="px-4 pt-10 pb-2 text-center md:pt-14">
         <h2 className="text-balance font-display text-3xl leading-tight text-primary-foreground md:text-5xl">
-          Conoce <span className="italic text-gold">nuestra historia</span>
+          {t("Conoce", "Discover")}{" "}
+          <span className="italic text-gold">{t("nuestra historia", "our story")}</span>
         </h2>
       </header>
       {slides.map((slide) => {
@@ -264,7 +294,7 @@ function HistoryCards() {
                   <img
                     key={image.src}
                     src={image.src}
-                    alt={image.alt}
+                    alt={t(image.alt, image.altEn)}
                     loading="lazy"
                     className={`size-full object-contain ${compactGallery && imageIndex === slide.images.length - 1 ? "col-span-2" : ""}`}
                   />
@@ -282,15 +312,17 @@ function HistoryCards() {
 }
 
 function SlideCopy({ slide }: { slide: HistorySlide }) {
+  const { t } = useSiteLanguage();
+
   return (
     <div>
-      <p className="eyebrow text-gold">{slide.eyebrow}</p>
+      <p className="eyebrow text-gold">{t(slide.eyebrow, slide.eyebrowEn)}</p>
       <h3 className="mt-3 font-display text-3xl leading-tight text-primary-foreground sm:mt-4 sm:text-4xl md:text-5xl">
-        {slide.heading}
+        {t(slide.heading, slide.headingEn)}
       </h3>
       <div className="mt-4 h-px w-16 bg-gold sm:mt-6" />
       <p className="mt-4 max-w-md text-base leading-relaxed text-primary-foreground/85 sm:mt-6 sm:text-base">
-        {slide.text}
+        {t(slide.text, slide.textEn)}
       </p>
     </div>
   );

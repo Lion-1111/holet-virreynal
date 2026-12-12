@@ -27,17 +27,18 @@ describe("Header", () => {
 
     expect(screen.getByText("Virreynal")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Abrir menú" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "ES" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Elegir idioma" })).toHaveTextContent("ES");
   });
 
-  it("switches the header language and removes the top call action", () => {
+  it("opens the language menu and switches the header to English", () => {
     renderHeader("/");
 
     expect(screen.queryByRole("link", { name: "Llamar" })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "EN" }));
+    fireEvent.click(screen.getByRole("button", { name: "Elegir idioma" }));
+    fireEvent.click(screen.getByRole("button", { name: "English" }));
 
     expect(screen.getByRole("link", { name: "Directions" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "EN" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Choose language" })).toHaveTextContent("EN");
   });
 
   it("keeps the navigation and reserve call to action on other pages", () => {
