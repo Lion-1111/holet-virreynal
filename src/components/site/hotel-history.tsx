@@ -115,13 +115,16 @@ export function HotelHistory() {
         style={{ height: `${total * 100}svh` }}
       >
         <div className="sticky top-0 h-[100svh] overflow-hidden bg-[oklch(0.16_0.05_270)]">
+          <h2 className="absolute inset-x-4 top-3 z-20 text-center font-display text-2xl leading-tight text-primary-foreground sm:text-3xl">
+            Conoce nuestra historia
+          </h2>
           {slides.map((slide, index) => {
             const isActive = index === active;
             const multiple = slide.images.length > 1;
             return (
               <article key={slide.heading} className="absolute inset-0" aria-hidden={!isActive}>
                 <div
-                  className={`absolute inset-x-4 top-4 flex h-[40svh] items-stretch ${multiple ? "gap-2" : ""} ${SLIDE_TRANSITION} ${
+                  className={`absolute inset-x-4 top-14 flex h-[34svh] items-stretch ${multiple ? "gap-2" : ""} ${SLIDE_TRANSITION} ${
                     isActive ? "translate-y-0" : "translate-y-[100svh]"
                   }`}
                 >
@@ -155,13 +158,16 @@ export function HotelHistory() {
         style={{ height: `${total * 100}vh` }}
       >
         <div className="sticky top-0 h-screen overflow-hidden bg-[oklch(0.16_0.05_270)]">
+          <h2 className="absolute left-8 top-6 z-20 w-[calc(50%-4rem)] text-center font-display text-3xl leading-tight text-primary-foreground md:text-4xl">
+            Conoce nuestra historia
+          </h2>
           {slides.map((slide, index) => {
             const isActive = index === active;
             const multiple = slide.images.length > 1;
             return (
               <article key={slide.heading} className="absolute inset-0" aria-hidden={!isActive}>
                 <div
-                  className={`absolute inset-y-0 left-0 flex w-1/2 flex-col items-stretch justify-center ${multiple ? "gap-2" : ""} ${SLIDE_TRANSITION} ${
+                  className={`absolute inset-x-0 top-24 bottom-0 flex w-1/2 flex-col items-stretch justify-center ${multiple ? "gap-2" : ""} ${SLIDE_TRANSITION} ${
                     isActive ? "translate-y-0" : "translate-y-full"
                   }`}
                 >
