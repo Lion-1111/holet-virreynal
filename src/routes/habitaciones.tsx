@@ -3,9 +3,8 @@ import { BedDouble, Maximize, Tv, Users, Wind, Bath } from "lucide-react";
 import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
 import { BookingBar } from "@/components/site/booking-bar";
-import { BookingSnapshot } from "@/components/site/booking-snapshot";
 import { GuestReviews } from "@/components/site/guest-reviews";
-import { extraRoomTypes, hotel, reservationMailto } from "@/lib/hotel";
+import { hotel, reservationMailto } from "@/lib/hotel";
 import { media } from "@/lib/media";
 
 export const Route = createFileRoute("/habitaciones")({
@@ -95,7 +94,6 @@ function Habitaciones() {
         eyebrow="Habitaciones & Suites"
         title="Su refugio colonial"
       />
-      <BookingSnapshot />
       <section className="mx-auto max-w-7xl px-6 py-20">
         <Reveal>
           <div className="grid gap-6 border-y border-border py-8 sm:grid-cols-2 md:grid-cols-4">
@@ -159,34 +157,6 @@ function Habitaciones() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24">
-        <Reveal>
-          <div className="border-t border-border pt-16">
-            <p className="eyebrow text-terracotta">Otras configuraciones</p>
-            <h2 className="mt-4 text-5xl">Más opciones al reservar</h2>
-            <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">
-              Además de las habitaciones anteriores, las plataformas muestran estas configuraciones.
-              La referencia de $969 MXN por noche corresponde a la Triple Básica para las fechas
-              consultadas el 9 de diciembre de 2026, antes de impuestos; no es una tarifa fija.
-              Revisa el comparativo de disponibilidad y condiciones antes de reservar.
-            </p>
-          </div>
-        </Reveal>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {extraRoomTypes.map((r, i) => (
-            <Reveal key={r.name} delay={(i % 3) * 90}>
-              <article className="h-full border border-border p-8">
-                <h3 className="text-2xl">{r.name}</h3>
-                <p className="mt-4 flex items-center gap-2 text-sm text-navy">
-                  <BedDouble className="size-4 shrink-0 text-gold" />
-                  {r.beds}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{r.features}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </section>
       <GuestReviews />
       <BookingBar />
     </>

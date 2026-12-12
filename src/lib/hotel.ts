@@ -78,39 +78,6 @@ export const hotelPolicies = [
   "Cancelación y prepago varían según la tarifa contratada",
 ];
 
-export const extraRoomTypes = [
-  {
-    name: "Habitación Individual",
-    beds: "1 cama individual",
-    features: "Baño privado · TV pantalla plana · WiFi gratis",
-  },
-  {
-    name: "Habitación Triple Básica",
-    beds: "1 cama matrimonial + 1 cama queen",
-    features: "50 m² · Hasta 3 adultos · Baño privado · TV · WiFi",
-  },
-  {
-    name: "Habitación Doble / Twin Deluxe",
-    beds: "1 cama matrimonial + 1 cama queen",
-    features: "Baño privado · TV pantalla plana · WiFi gratis",
-  },
-  {
-    name: "Habitación Triple Deluxe",
-    beds: "1 cama matrimonial + 1 cama queen",
-    features: "Balcón · Baño privado · TV · WiFi gratis",
-  },
-  {
-    name: "Habitación Cuádruple Deluxe",
-    beds: "1 cama matrimonial + 1 cama queen",
-    features: "Balcón y terraza · Baño privado · TV · WiFi gratis",
-  },
-  {
-    name: "Suite Doble Estándar",
-    beds: "2 camas dobles",
-    features: "Balcón · Aire acondicionado · Baño privado · TV · WiFi gratis",
-  },
-];
-
 export function reservationMailto(
   details?: string,
   subjectText = "Solicitud de reservación - Hotel Virreynal",
