@@ -19,6 +19,8 @@ export const media = {
   galeria12: "/images/galeria-12.jpg",
   galeria13: "/images/galeria-13.jpg",
   galeria14: "/images/galeria-14.jpg",
+  habitacionDobleArco: "/images/habitacion-doble-arco.png",
+  habitacionDobleCama: "/images/habitacion-doble-cama.png",
   habitacionDeluxe: "/images/habitacion-deluxe.png",
   habitacionKing: "/images/habitacion-king.jpg",
   huespedes: "/images/huespedes.jpeg",

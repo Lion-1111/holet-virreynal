@@ -113,19 +113,34 @@ function Habitaciones() {
               className={`grid gap-10 md:grid-cols-2 md:items-center ${i % 2 ? "md:[&>div:first-child]:order-2" : ""}`}
             >
               <Reveal variant="media">
-                <div className="overflow-hidden">
-                  <img
-                    src={r.img}
-                    alt={
-                      r.id === "suite-duplex"
-                        ? "Baño de la Suite Dúplex con lavabos y sanitario"
-                        : r.id === "habitacion-king"
-                          ? "Habitación con cama de colcha roja, cortinas rojizas y techo de madera"
-                          : r.name
-                    }
-                    loading={i === 0 ? "eager" : "lazy"}
-                    className="aspect-[4/3] w-full object-cover"
-                  />
+                <div
+                  className={
+                    r.id === "habitacion-doble" ? "grid gap-3 sm:grid-cols-2" : "overflow-hidden"
+                  }
+                >
+                  {(r.id === "habitacion-doble"
+                    ? [media.habitacionDobleArco, media.habitacionDobleCama]
+                    : [r.img]
+                  ).map((image, imageIndex) => (
+                    <div key={image} className="overflow-hidden">
+                      <img
+                        src={image}
+                        alt={
+                          r.id === "habitacion-doble"
+                            ? imageIndex === 0
+                              ? "Dormitorio con cama en un arco decorativo oscuro"
+                              : "Cama matrimonial con cabecera acolchada y cortinas claras"
+                            : r.id === "suite-duplex"
+                              ? "Baño de la Suite Dúplex con lavabos y sanitario"
+                              : r.id === "habitacion-king"
+                                ? "Habitación con cama de colcha roja, cortinas rojizas y techo de madera"
+                                : r.name
+                        }
+                        loading={i === 0 && imageIndex === 0 ? "eager" : "lazy"}
+                        className="aspect-[4/3] w-full object-cover"
+                      />
+                    </div>
+                  ))}
                 </div>
               </Reveal>
               <Reveal delay={140} className="md:px-8">
