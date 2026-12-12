@@ -69,42 +69,46 @@ export function Header() {
 
         <div className="flex items-center gap-2 sm:gap-4">
           <div
-            className="flex items-center gap-1.5 text-xs"
+            className="flex items-center gap-1 text-xs"
             role="group"
             aria-label={isEnglish ? "Choose language" : "Elegir idioma"}
           >
-            <Globe className={`size-4 ${isHome ? "text-navy" : "text-primary-foreground"}`} />
+            <Globe
+              className={`mr-1 size-4 ${isHome ? "text-navy/80" : "text-primary-foreground/80"}`}
+              aria-hidden="true"
+            />
             <button
               type="button"
               onClick={() => setLanguage("es")}
               aria-pressed={!isEnglish}
-              className={`px-1 py-2 font-semibold transition-colors ${
-                isHome
-                  ? isEnglish
-                    ? "text-navy/65 hover:text-navy"
-                    : "text-terracotta"
-                  : isEnglish
-                    ? "text-primary-foreground/65 hover:text-white"
+              className={`flex min-h-10 min-w-9 items-center justify-center px-1.5 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                !isEnglish
+                  ? isHome
+                    ? "text-terracotta"
                     : "text-gold"
+                  : isHome
+                    ? "text-navy/65 hover:text-navy"
+                    : "text-primary-foreground/70 hover:text-primary-foreground"
               }`}
             >
               ES
             </button>
-            <span className={`text-primary-foreground/50 ${isHome ? "text-navy/50" : ""}`} aria-hidden="true">
-              |
-            </span>
+            <span
+              className={`h-3 w-px ${isHome ? "bg-navy/25" : "bg-primary-foreground/30"}`}
+              aria-hidden="true"
+            />
             <button
               type="button"
               onClick={() => setLanguage("en")}
               aria-pressed={isEnglish}
-              className={`px-1 py-2 font-semibold transition-colors ${
-                isHome
-                  ? isEnglish
+              className={`flex min-h-10 min-w-9 items-center justify-center px-1.5 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                isEnglish
+                  ? isHome
                     ? "text-terracotta"
-                    : "text-navy/65 hover:text-navy"
-                  : isEnglish
-                    ? "text-gold"
-                    : "text-primary-foreground/65 hover:text-white"
+                    : "text-gold"
+                  : isHome
+                    ? "text-navy/65 hover:text-navy"
+                    : "text-primary-foreground/70 hover:text-primary-foreground"
               }`}
             >
               EN
@@ -166,6 +170,7 @@ export function Header() {
               </a>
               <a
                 href={hotel.maps}
+                aria-label={isEnglish ? "Directions" : "Cómo llegar"}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 hover:text-gold"
