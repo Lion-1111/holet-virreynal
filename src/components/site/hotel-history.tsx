@@ -115,21 +115,16 @@ export function HotelHistory() {
         style={{ height: `${total * 100}svh` }}
       >
         <div className="sticky top-0 h-[100svh] overflow-hidden bg-[oklch(0.16_0.05_270)]">
-          <header className="absolute inset-x-4 top-3 z-20 text-center">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold">
-              Historia del hotel
-            </p>
-            <h2 className="mx-auto mt-1 max-w-xs text-balance font-display text-[clamp(1.7rem,8vw,2.35rem)] leading-[1.02] text-primary-foreground">
-              De <span className="italic text-gold">ADELITA</span> al Virreynal
-            </h2>
-          </header>
+          <h2 className="absolute inset-x-4 top-3 z-20 mx-auto max-w-sm text-balance text-center font-display text-[clamp(1.8rem,8vw,2.4rem)] leading-[1.05] text-primary-foreground">
+            Conoce <span className="italic text-gold">nuestra historia</span>
+          </h2>
           {slides.map((slide, index) => {
             const isActive = index === active;
             const multiple = slide.images.length > 1;
             return (
               <article key={slide.heading} className="absolute inset-0" aria-hidden={!isActive}>
                 <div
-                  className={`absolute inset-x-4 top-24 flex h-[28svh] items-stretch ${multiple ? "gap-2" : ""} ${SLIDE_TRANSITION} ${
+                  className={`absolute inset-x-4 top-20 flex h-[40svh] items-stretch ${multiple ? "gap-2" : ""} ${SLIDE_TRANSITION} ${
                     isActive ? "translate-y-0" : "translate-y-[100svh]"
                   }`}
                 >
@@ -139,12 +134,12 @@ export function HotelHistory() {
                       src={src}
                       alt={slide.imageAlt}
                       loading={index === 0 && imageIndex === 0 ? "eager" : "lazy"}
-                      className={`h-full min-w-0 ${multiple ? "w-1/2" : "w-full"} object-cover`}
+                      className={`h-full min-w-0 ${multiple ? "w-1/2" : "w-full"} object-contain`}
                     />
                   ))}
                 </div>
                 <div
-                  className={`absolute inset-x-0 top-[45svh] bottom-0 flex items-start overflow-y-auto ${SLIDE_TRANSITION} ${
+                  className={`absolute inset-x-0 top-[55svh] bottom-0 flex items-start overflow-y-auto ${SLIDE_TRANSITION} ${
                     isActive ? "translate-y-0" : "-translate-y-[100svh]"
                   }`}
                 >
@@ -163,14 +158,9 @@ export function HotelHistory() {
         style={{ height: `${total * 100}vh` }}
       >
         <div className="sticky top-0 h-screen overflow-hidden bg-[oklch(0.16_0.05_270)]">
-          <header className="absolute left-8 top-6 z-20 w-[calc(50%-4rem)] text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
-              Historia del hotel
-            </p>
-            <h2 className="mt-2 text-balance font-display text-4xl leading-[1.02] text-primary-foreground xl:text-5xl">
-              De <span className="italic text-gold">ADELITA</span> al Virreynal
-            </h2>
-          </header>
+          <h2 className="absolute left-8 top-6 z-20 w-[calc(50%-4rem)] text-balance text-center font-display text-4xl leading-[1.05] text-primary-foreground xl:text-5xl">
+            Conoce <span className="italic text-gold">nuestra historia</span>
+          </h2>
           {slides.map((slide, index) => {
             const isActive = index === active;
             const multiple = slide.images.length > 1;
@@ -231,11 +221,8 @@ function HistoryCards() {
   return (
     <div className="border-b border-gold/30 bg-[oklch(0.16_0.05_270)]">
       <header className="px-4 pt-10 pb-2 text-center md:pt-14">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
-          Historia del hotel
-        </p>
-        <h2 className="mt-2 text-balance font-display text-3xl leading-tight text-primary-foreground md:text-5xl">
-          De <span className="italic text-gold">ADELITA</span> al Virreynal
+        <h2 className="text-balance font-display text-3xl leading-tight text-primary-foreground md:text-5xl">
+          Conoce <span className="italic text-gold">nuestra historia</span>
         </h2>
       </header>
       {slides.map((slide) => {
@@ -254,7 +241,7 @@ function HistoryCards() {
                     src={src}
                     alt={slide.imageAlt}
                     loading="lazy"
-                    className="size-full object-cover"
+                    className="size-full object-contain"
                   />
                 ))}
               </div>
