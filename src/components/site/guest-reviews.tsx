@@ -1,5 +1,6 @@
-import { Star } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { useSiteLanguage } from "@/lib/site-language";
+import { hotel } from "@/lib/hotel";
 
 export function GuestReviews() {
   const { t } = useSiteLanguage();
@@ -185,6 +186,22 @@ export function GuestReviews() {
             ))}
           </dl>
         </article>
+
+        <div className="mt-6 flex justify-start">
+          <a
+            href={hotel.maps}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t(
+              "Ver más reseñas en Google (se abre en una pestaña nueva)",
+              "See more reviews on Google (opens in a new tab)",
+            )}
+            className="inline-flex min-h-11 items-center gap-2 border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+          >
+            {t("Ver más reseñas en Google", "See more reviews on Google")}
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );
