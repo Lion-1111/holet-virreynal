@@ -302,6 +302,10 @@ html:has(.christmas-scene--intro) header {
   inset: 0;
 }
 
+html.christmas-intro-active .floating-call-button {
+  display: none;
+}
+
 .christmas-scene--leaving {
   animation: christmas-scene-exit 250ms ease both;
   pointer-events: none;
