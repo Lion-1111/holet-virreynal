@@ -12,7 +12,7 @@ export const hotel = {
   instagramHandle: "@hotelvirreynal_amaranto",
   facebook: "https://www.facebook.com/1962436987406198",
   tripadvisor: "https://www.tripadvisor.com/4398617",
-  maps: "https://www.google.com/maps/place/Hotel+%26+Suites+Virreynal/@19.8162114,-97.3604926,17z",
+  maps: "https://maps.app.goo.gl/zmz4Ctq3EAkpYUaT8",
   mapEmbed: "https://www.google.com/maps?q=19.81621768,-97.36053181&z=17&output=embed",
   rating: "4.1",
   reviews: 158,
