@@ -3,16 +3,17 @@ import { hotel } from "@/lib/hotel";
 
 export function FloatingCallButton() {
   return (
-    <a
-      href={hotel.phoneHref}
-      aria-label={`Llamar al ${hotel.phone}`}
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-3 rounded-full border border-navy/10 bg-gold px-5 py-3 text-navy shadow-lg transition-transform hover:scale-[1.03] hover:bg-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy sm:bottom-6 sm:right-6"
-    >
-      <Phone className="size-5 shrink-0" aria-hidden="true" />
-      <span className="flex flex-col text-left leading-tight">
-        <span className="text-xs font-semibold uppercase tracking-[0.12em]">Llamar</span>
-        <span className="mt-1 text-xs">{hotel.phone}</span>
+    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2 sm:bottom-6 sm:right-6">
+      <span className="rounded-full border border-gold/70 bg-navy px-4 py-2 text-xs font-semibold text-primary-foreground shadow-lg">
+        Llamar · {hotel.phone}
       </span>
-    </a>
+      <a
+        href={hotel.phoneHref}
+        aria-label={`Llamar al ${hotel.phone}`}
+        className="inline-flex size-16 items-center justify-center rounded-full border border-gold bg-navy text-gold shadow-xl transition-transform hover:scale-105 hover:bg-primary-foreground hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+      >
+        <Phone className="size-7" aria-hidden="true" />
+      </a>
+    </div>
   );
 }
