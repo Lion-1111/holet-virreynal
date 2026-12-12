@@ -9,6 +9,7 @@ export function HeroCarousel() {
         "Presentación del Hotel & Suites Virreynal",
         "Hotel & Suites Virreynal introduction",
       )}
+      data-hero-video
       className="relative h-[clamp(240px,36svh,360px)] overflow-hidden bg-navy md:h-[min(70vh,680px)]"
     >
       <video

@@ -23,15 +23,24 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const languageMenuRef = useRef<HTMLDivElement>(null);
   const languageTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 40);
+    const on = () => {
+      setScrolled(window.scrollY > 40);
+      const hero = document.querySelector<HTMLElement>("[data-hero-video]");
+      setPastHero(Boolean(hero && hero.getBoundingClientRect().bottom <= 0));
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     setOpen(false);
@@ -181,11 +190,11 @@ export function Header() {
         </div>
       </div>
 
-      {isHome && (
-        <div className="grid grid-cols-2 md:hidden">
+      {isHome && pastHero && (
+        <div className="absolute inset-x-0 top-full z-50 grid grid-cols-2 md:hidden">
           <Link
             to="/contacto"
-            className="flex min-h-10 items-center justify-center bg-navy/65 px-4 text-xs font-semibold tracking-[0.16em] text-primary-foreground transition-colors hover:bg-navy focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-gold"
+            className="flex min-h-10 items-center justify-center bg-navy px-4 text-xs font-semibold tracking-[0.16em] text-primary-foreground transition-colors hover:bg-navy focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-gold"
           >
             {t("CONTACTO", "CONTACT")}
           </Link>

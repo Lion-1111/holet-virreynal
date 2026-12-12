@@ -1,7 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Header } from "@/components/site/header";
 import { SiteLanguageProvider } from "@/lib/site-language-provider";
 import { routeTree } from "@/routeTree.gen";
@@ -29,11 +29,35 @@ describe("Header", () => {
     expect(screen.getByRole("button", { name: "Abrir menú" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Elegir idioma" })).toHaveTextContent("ES");
     expect(screen.getByRole("banner")).toHaveClass("sticky");
+    expect(screen.queryByRole("link", { name: "CONTACTO" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "RESERVAR" })).not.toBeInTheDocument();
+  });
+
+  it("shows the contact and reserve actions after scrolling past the video", () => {
+    const hero = document.createElement("section");
+    hero.dataset.heroVideo = "";
+    document.body.appendChild(hero);
+    let heroBottom = 320;
+    vi.spyOn(hero, "getBoundingClientRect").mockImplementation(
+      () => ({ bottom: heroBottom }) as DOMRect,
+    );
+
+    renderHeader("/");
+
+    expect(screen.queryByRole("link", { name: "CONTACTO" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "RESERVAR" })).not.toBeInTheDocument();
+
+    heroBottom = -1;
+    fireEvent.scroll(window);
+
     expect(screen.getByRole("link", { name: "CONTACTO" })).toHaveAttribute("href", "/contacto");
     expect(screen.getByRole("link", { name: "RESERVAR" })).toHaveAttribute(
       "href",
       expect.stringMatching(/^tel:/),
     );
+
+    hero.remove();
+    vi.restoreAllMocks();
   });
 
   it("opens the language menu and switches the header to English", () => {

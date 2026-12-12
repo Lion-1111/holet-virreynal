@@ -137,12 +137,10 @@ export function RoomsCarouselV2() {
       <div className="mx-auto max-w-7xl px-5">
         <div className="text-center">
           <p className="mb-4 text-[13px] font-bold tracking-[4px] text-[#d8c08a]">
-            {t("HABITACIONES & SUITES", "ROOMS & SUITES")}
+            {t("HABITACIONES", "ROOMS")}
           </p>
-          <h2 className="mb-9 font-serif text-[36px] font-normal leading-[1.15] md:text-[42px]">
-            {t("Descanse con estilo", "Rest in colonial style")}
-            <br />
-            {t("colonial", "comfort")}
+          <h2 className="mx-auto mb-9 max-w-2xl font-serif text-[36px] font-normal leading-[1.15] text-balance md:text-[42px]">
+            {t("Duerme en el centro de Teziutlán", "Stay in the heart of Teziutlán")}
           </h2>
         </div>
 
