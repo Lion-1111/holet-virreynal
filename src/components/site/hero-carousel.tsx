@@ -10,10 +10,10 @@ export function HeroCarousel() {
         "Hotel & Suites Virreynal introduction",
       )}
       data-hero-video
-      className="relative h-[min(76svh,640px)] overflow-hidden bg-navy md:h-[min(70vh,680px)]"
+      className="relative aspect-[9/11] overflow-hidden bg-navy md:aspect-auto md:h-[min(70vh,680px)]"
     >
       <video
-        src="/hotel-virreynal-fachada-restaurante-sin-castillo-celular.mp4"
+        src="/hotel-virreynal-fachada-restaurante-celular-limpio.mp4"
         poster={media.galeria14}
         autoPlay
         loop

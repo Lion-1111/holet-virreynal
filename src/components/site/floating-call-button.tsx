@@ -3,7 +3,7 @@ import { hotel } from "@/lib/hotel";
 
 export function FloatingCallButton() {
   return (
-    <div className="floating-call-button fixed bottom-5 right-5 z-40 flex flex-col items-end gap-1.5 sm:bottom-6 sm:right-6 sm:gap-2">
+    <div className="floating-call-button fixed bottom-3 right-3 z-40 flex flex-col items-end gap-1.5 sm:bottom-6 sm:right-6 sm:gap-2">
       <span className="origin-right scale-x-95 rounded-full border border-navy/10 bg-gold px-1.5 py-0.5 text-xs font-semibold text-navy shadow-lg">
         ¡Atención inmediata!
       </span>

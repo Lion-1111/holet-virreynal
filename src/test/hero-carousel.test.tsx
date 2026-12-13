@@ -23,10 +23,7 @@ describe("HeroCarousel", () => {
     const video = container.querySelector("video.hero-reel-video");
 
     expect(video).toBeInTheDocument();
-    expect(video).toHaveAttribute(
-      "src",
-      "/hotel-virreynal-fachada-restaurante-sin-castillo-celular.mp4",
-    );
+    expect(video).toHaveAttribute("src", "/hotel-virreynal-fachada-restaurante-celular-limpio.mp4");
     expect(video).toHaveAttribute("autoplay");
     expect(video).toHaveAttribute("playsinline");
     expect(video).toHaveProperty("muted", true);
