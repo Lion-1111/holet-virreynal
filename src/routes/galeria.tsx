@@ -11,7 +11,11 @@ export const Route = createFileRoute("/galeria")({
   head: () => ({
     meta: [
       { title: "Galería · Hotel & Suites Virreynal" },
-      { name: "description", content: "Recorra en fotos el patio, las habitaciones, el restaurante y los eventos del Hotel Virreynal en Teziutlán." },
+      {
+        name: "description",
+        content:
+          "Recorra en fotos el patio, las habitaciones, el restaurante y los eventos del Hotel Virreynal en Teziutlán.",
+      },
       { property: "og:title", content: "Galería · Hotel Virreynal" },
       { property: "og:description", content: "Fotos del hotel colonial en Teziutlán, Puebla." },
       { property: "og:type", content: "website" },
@@ -54,11 +58,15 @@ function Galeria() {
   return (
     <>
       <PageHero image={media.galeria12} eyebrow="Galería" title="Historia en cada rincón" />
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-20">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
         <Reveal>
           <div className="flex flex-wrap justify-center gap-3">
             {cats.map((c) => (
-              <button key={c} onClick={() => setCat(c)} className={`eyebrow border px-5 py-3 transition-colors ${cat === c ? "border-navy bg-navy text-primary-foreground" : "border-border hover:border-gold"}`}>
+              <button
+                key={c}
+                onClick={() => setCat(c)}
+                className={`eyebrow border px-5 py-3 transition-colors ${cat === c ? "border-navy bg-navy text-primary-foreground" : "border-border hover:border-gold"}`}
+              >
                 {c}
               </button>
             ))}
@@ -66,22 +74,38 @@ function Galeria() {
         </Reveal>
         <div className="mt-12 columns-1 gap-4 sm:columns-2 lg:columns-3">
           {list.map((p, i) => (
-            <Reveal key={p.src} delay={(i % 3) * 90} variant="media" className="mb-4 break-inside-avoid">
+            <Reveal
+              key={p.src}
+              delay={(i % 3) * 90}
+              variant="media"
+              className="mb-4 break-inside-avoid"
+            >
               <button onClick={() => setOpen(p.src)} className="block w-full overflow-hidden">
-                <img src={p.src} alt={p.alt} loading="lazy" className="w-full transition-transform duration-500 hover:scale-105" />
+                <img
+                  src={p.src}
+                  alt={p.alt}
+                  loading="lazy"
+                  className="w-full transition-transform duration-500 hover:scale-105"
+                />
               </button>
             </Reveal>
           ))}
         </div>
       </section>
       <BookingBar />
-      {open && createPortal(
-        <div className="lightbox-in fixed inset-0 z-[60] flex items-center justify-center bg-navy p-6" onClick={() => setOpen(null)}>
-          <button className="absolute right-6 top-6 z-10 text-gold" aria-label="Cerrar foto"><X className="size-8" /></button>
-          <img src={open} alt="" className="lightbox-img max-h-full max-w-full object-contain" />
-        </div>,
-        document.body,
-      )}
+      {open &&
+        createPortal(
+          <div
+            className="lightbox-in fixed inset-0 z-[60] flex items-center justify-center bg-navy p-6"
+            onClick={() => setOpen(null)}
+          >
+            <button className="absolute right-6 top-6 z-10 text-gold" aria-label="Cerrar foto">
+              <X className="size-8" />
+            </button>
+            <img src={open} alt="" className="lightbox-img max-h-full max-w-full object-contain" />
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
