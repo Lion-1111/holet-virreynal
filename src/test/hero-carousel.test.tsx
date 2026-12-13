@@ -28,6 +28,7 @@ describe("HeroCarousel", () => {
       "/hotel-virreynal-fachada-restaurante-sin-castillo-celular.mp4",
     );
     expect(video).toHaveAttribute("autoplay");
+    expect(video).toHaveAttribute("playsinline");
     expect(video).toHaveProperty("muted", true);
   });
 

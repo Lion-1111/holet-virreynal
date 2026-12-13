@@ -42,7 +42,12 @@ export const virreynalRooms: VirreynalRoom[] = [
     description:
       "Cama Queen, ropa de cama de algodón fresco y acabados tradicionales que invitan a un descanso tranquilo tras recorrer la ciudad.",
     img: media.galeria14,
-    amenities: ["Cama Queen", "Cafetera en habitación", "Escritorio colonial", "Amenidades de baño"],
+    amenities: [
+      "Cama Queen",
+      "Cafetera en habitación",
+      "Escritorio colonial",
+      "Amenidades de baño",
+    ],
   },
   {
     id: "king-tradicional",
@@ -286,4 +291,3 @@ export const barrioPlaces = [
     img: media.cafeManana,
   },
 ] as const;
-

@@ -35,7 +35,7 @@ describe("Header", () => {
 
   it("shows the contact and reserve actions after scrolling past the video", () => {
     const hero = document.createElement("section");
-    hero.dataset.heroVideo = "";
+    hero.dataset["heroVideo"] = "";
     document.body.appendChild(hero);
     let heroBottom = 320;
     vi.spyOn(hero, "getBoundingClientRect").mockImplementation(

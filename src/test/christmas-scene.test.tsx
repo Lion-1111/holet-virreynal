@@ -51,7 +51,7 @@ describe("ChristmasScene", () => {
     expect(screen.queryByRole("region", { name: /bienvenida navideña/i })).not.toBeInTheDocument();
   });
 
-  it("keeps the welcome intro visible longer on mobile", () => {
+  it("reveals the mobile video after a brief welcome intro", () => {
     vi.useFakeTimers();
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
     vi.spyOn(window, "matchMedia").mockImplementation((query) => ({
@@ -68,7 +68,7 @@ describe("ChristmasScene", () => {
     render(<ChristmasScene />);
 
     act(() => {
-      vi.advanceTimersByTime(3_049);
+      vi.advanceTimersByTime(1_149);
     });
     expect(screen.getByRole("region", { name: /bienvenida navideña/i })).toBeInTheDocument();
 
