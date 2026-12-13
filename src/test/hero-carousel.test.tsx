@@ -24,6 +24,7 @@ describe("HeroCarousel", () => {
 
     expect(video).toBeInTheDocument();
     expect(video).toHaveAttribute("src", "/hotel-virreynal-fachada-restaurante-celular-limpio.mp4");
+    expect(video).toHaveAttribute("poster", "/images/hero-video-poster.jpg");
     expect(video).toHaveAttribute("autoplay");
     expect(video).toHaveAttribute("playsinline");
     expect(video).toHaveProperty("muted", true);

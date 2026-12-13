@@ -14,7 +14,7 @@ export function HeroCarousel() {
     >
       <video
         src="/hotel-virreynal-fachada-restaurante-celular-limpio.mp4"
-        poster={media.galeria14}
+        poster="/images/hero-video-poster.jpg"
         autoPlay
         loop
         muted
