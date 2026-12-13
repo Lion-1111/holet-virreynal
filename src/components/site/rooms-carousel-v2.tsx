@@ -133,10 +133,10 @@ export function RoomsCarouselV2() {
   const hEn = habitacionesEn[actual] ?? habitacionesEn[0]!;
 
   return (
-    <section className="bg-[#0a1730] py-14 text-white md:py-10">
+    <section className="bg-navy py-14 text-primary-foreground md:py-16">
       <div className="mx-auto max-w-7xl px-5">
         <div className="text-center">
-          <p className="mb-4 text-[13px] font-bold tracking-[4px] text-[#d8c08a]">
+          <p className="mb-4 text-[13px] font-bold tracking-[4px] text-gold">
             {t("HABITACIONES", "ROOMS")}
           </p>
           <h2 className="mx-auto mb-9 max-w-2xl font-serif text-[36px] font-normal leading-[1.15] text-balance md:text-[42px]">
@@ -144,29 +144,33 @@ export function RoomsCarouselV2() {
           </h2>
         </div>
 
-        <div className="relative mx-auto max-w-[560px]">
+        <div className="relative mx-auto flex w-full max-w-[700px] items-center justify-center">
           <button
             onClick={() => mover(-1)}
-            className="absolute left-0 top-1/2 z-10 flex size-[52px] -translate-y-1/2 items-center justify-center border border-white/45 bg-[#0a1730]/82 text-[28px] text-white transition-all hover:bg-[#0a1730]/95 md:size-[44px]"
+            className="absolute left-0 top-1/2 z-10 flex size-[52px] -translate-y-1/2 items-center justify-center border border-primary-foreground/45 bg-navy/80 text-[28px] text-primary-foreground transition-colors hover:bg-navy md:size-[54px]"
             aria-label={t("Anterior", "Previous room")}
           >
             ‹
           </button>
 
-          <div className="relative mx-auto aspect-[4/5] w-[min(82vw,420px)] overflow-hidden bg-[#12244a]">
+          <div className="relative mx-auto aspect-[7/6] w-[min(82vw,525px)] overflow-hidden bg-navy">
             <img
               src={h.foto}
               alt={t(h.suite, hEn.suite)}
               className="block size-full object-cover"
             />
-            <div className="absolute inset-x-0 bottom-[26px] z-10 px-5">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy/85 via-navy/10 to-transparent"
+            />
+            <div className="absolute inset-x-0 bottom-7 z-10 px-6 text-left md:bottom-8 md:px-7">
               <h3
-                className="mb-3 font-serif text-[28px] font-normal leading-[1.2]"
+                className="mb-3 font-serif text-3xl font-normal leading-[1.12] text-primary-foreground drop-shadow-md md:text-4xl"
                 dangerouslySetInnerHTML={{ __html: t(h.nombre, hEn.nombre) }}
               />
-              <span className="mx-auto mb-3 block h-px w-[52px] bg-[#d8c08a]" />
+              <span className="mb-3 block h-px w-[52px] bg-gold" />
               <p
-                className="text-[13px] font-bold leading-[1.7] tracking-[4px] text-[#e6cf9a]"
+                className="text-[13px] font-bold leading-[1.7] tracking-[4px] text-gold md:text-sm"
                 dangerouslySetInnerHTML={{ __html: t(h.capacidad, hEn.capacidad) }}
               />
             </div>
@@ -174,7 +178,7 @@ export function RoomsCarouselV2() {
 
           <button
             onClick={() => mover(1)}
-            className="absolute right-0 top-1/2 z-10 flex size-[52px] -translate-y-1/2 items-center justify-center border border-white/45 bg-[#0a1730]/82 text-[28px] text-white transition-all hover:bg-[#0a1730]/95 md:size-[44px]"
+            className="absolute right-0 top-1/2 z-10 flex size-[52px] -translate-y-1/2 items-center justify-center border border-primary-foreground/45 bg-navy/80 text-[28px] text-primary-foreground transition-colors hover:bg-navy md:size-[54px]"
             aria-label={t("Siguiente", "Next room")}
           >
             ›
@@ -188,8 +192,8 @@ export function RoomsCarouselV2() {
               onClick={() => mostrar(i)}
               className={`border-0 border-b bg-transparent px-0 pb-2.5 text-[15px] tracking-[2px] transition-all ${
                 i === actual
-                  ? "border-b-2 border-[#e6cf9a] text-[#e6cf9a]"
-                  : "border-b border-[#435579] text-[#8fa0bd] hover:text-[#e6cf9a]"
+                  ? "border-b-2 border-gold text-gold"
+                  : "border-b border-primary-foreground/25 text-primary-foreground/50 hover:text-gold"
               }`}
             >
               {String(i + 1).padStart(2, "0")}
@@ -197,11 +201,11 @@ export function RoomsCarouselV2() {
           ))}
         </div>
 
-        <div className="mx-auto max-w-[560px] border-t border-white/18 pt-7">
-          <p className="mb-5.5 text-[14px] font-bold tracking-[4px] text-[#e6cf9a]">
+        <div className="mx-auto max-w-[700px] border-t border-primary-foreground/20 pt-7">
+          <p className="mb-5.5 text-[14px] font-bold tracking-[4px] text-gold">
             {t(h.suite, hEn.suite)}
           </p>
-          <div className="flex flex-wrap justify-center gap-8 text-[17px] text-[#dbe4f2]">
+          <div className="flex flex-wrap justify-center gap-8 text-[17px] text-primary-foreground/85">
             <span>
               <Users className="size-4 text-gold" aria-hidden="true" />{" "}
               <b className="font-normal">{t(h.personas, hEn.personas)}</b>
@@ -213,16 +217,16 @@ export function RoomsCarouselV2() {
               </span>
             )}
           </div>
-          <p className="mt-4 text-[17px] text-[#dbe4f2]">
+          <p className="mt-4 text-[17px] text-primary-foreground/85">
             <BedDouble className="size-4 text-gold" aria-hidden="true" />{" "}
             <span>{t(h.detalle, hEn.detalle)}</span>
           </p>
-          <p className="mt-5 text-[15px] text-[#e6cf9a]">
+          <p className="mt-5 text-[15px] text-gold">
             {t("Tarifa vigente: consultar al hotel", "Current rate: contact the hotel")}
           </p>
           <a
             href={h.link}
-            className="mt-6.5 block bg-[#e3cfa0] px-5 py-[19px] text-center text-[14px] font-bold tracking-[3px] text-[#0a1730] transition-colors hover:bg-[#d4bf90]"
+            className="mt-6.5 block bg-gold px-5 py-[19px] text-center text-[14px] font-bold tracking-[3px] text-navy transition-colors hover:bg-primary-foreground"
           >
             {t("VER ESTA HABITACIÓN", "VIEW THIS ROOM")}
           </a>

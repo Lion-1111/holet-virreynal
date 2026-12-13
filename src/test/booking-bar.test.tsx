@@ -35,6 +35,10 @@ describe("BookingBar", () => {
 
     const reservationLink = screen.getByRole("link", { name: "Reservar" });
     const reservationDetails = decodeURIComponent(reservationLink.getAttribute("href") ?? "");
+    expect(screen.getByRole("link", { name: "Ver habitaciones" })).toHaveAttribute(
+      "href",
+      "/habitaciones",
+    );
 
     expect(reservationDetails).toContain("Llegada: 2026-12-20");
     expect(reservationDetails).toContain("Salida: 2026-12-24");
@@ -53,6 +57,10 @@ describe("BookingBar", () => {
     expect(screen.getByLabelText("Arrival")).toBeInTheDocument();
     expect(screen.getByLabelText("Children*")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Book now" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "View rooms" })).toHaveAttribute(
+      "href",
+      "/habitaciones",
+    );
     expect(screen.getByText(/Prefer to call\?/)).toBeInTheDocument();
   });
 });

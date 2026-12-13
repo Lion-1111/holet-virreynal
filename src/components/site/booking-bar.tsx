@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { hotel, reservationMailto } from "@/lib/hotel";
 import { useSiteLanguage } from "@/lib/site-language";
 
@@ -125,12 +126,26 @@ export function BookingBar() {
           </div>
         </div>
 
-        <a
-          href={reservationHref}
-          className="mx-auto mt-1.5 block w-[68%] bg-[#55748f] px-5 py-4 text-center text-[18px] tracking-[3px] text-white transition-colors hover:bg-[#46647c]"
-        >
-          {t("Reservar", "Book now")}
-        </a>
+        <div className="mx-auto mt-1.5 grid w-full grid-cols-2 items-center gap-2 sm:grid-cols-[2.3fr_1fr] sm:gap-4">
+          <a
+            href={reservationHref}
+            className="block w-full bg-[#55748f] px-3 py-4 text-center text-[18px] tracking-[3px] text-white transition-colors hover:bg-[#46647c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55748f] sm:px-5"
+          >
+            {t("Reservar", "Book now")}
+          </a>
+          <Link
+            to="/habitaciones"
+            className="group flex min-h-12 flex-col items-start justify-center gap-2 py-1 text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
+          >
+            <span
+              aria-hidden="true"
+              className="h-px w-10 bg-gold transition-all duration-300 group-hover:w-full"
+            />
+            <span className="whitespace-nowrap text-sm font-semibold tracking-wide transition-colors duration-300 group-hover:text-navy">
+              {t("Ver habitaciones", "View rooms")}
+            </span>
+          </Link>
+        </div>
         <p className="mt-5 text-center text-sm text-[#555]">
           {t("¿Prefiere llamar?", "Prefer to call?")}
           <a
