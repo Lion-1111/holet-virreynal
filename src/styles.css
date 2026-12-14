@@ -183,6 +183,11 @@ html:has(.christmas-scene--intro) header {
   pointer-events: none;
 }
 
+html.christmas-intro-active .whatsapp-button,
+body:has(.christmas-scene--intro) .whatsapp-button {
+  display: none;
+}
+
 /* Quiet, editorial motion: one entrance per element, then a completely still page. */
 .hero-image {
   animation: hero-image-settle 1800ms cubic-bezier(0.22, 1, 0.36, 1) both;
