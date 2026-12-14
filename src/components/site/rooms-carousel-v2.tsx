@@ -2,6 +2,7 @@ import { useState } from "react";
 import { BedDouble, ChevronLeft, ChevronRight, Maximize, Users } from "lucide-react";
 import { media } from "@/lib/media";
 import { useSiteLanguage } from "@/lib/site-language";
+import { TiltedGridHero } from "@/components/site/tilted-grid-hero";
 
 const habitaciones = [
   {
@@ -144,6 +145,27 @@ export function RoomsCarouselV2() {
           </h2>
         </div>
 
+        <div className="-mx-5 mb-10 md:-mx-10">
+          <TiltedGridHero
+            className="h-[300px] md:h-[360px]"
+            tileHeight={62}
+            axis={50}
+            curve={70}
+            speed={4}
+            images={[
+              { src: media.fachada, alt: "Fachada del Hotel Virreynal" },
+              { src: media.galeria01, alt: "Hotel Virreynal" },
+              { src: media.patioTragaluz, alt: "Patio del Hotel Virreynal" },
+              { src: media.galeria05, alt: "Hotel Virreynal" },
+              { src: media.salonCantera, alt: "Salón del Hotel Virreynal" },
+              { src: media.galeria09, alt: "Hotel Virreynal" },
+              { src: media.mesaTalavera, alt: "Restaurante del Hotel Virreynal" },
+              { src: media.galeria13, alt: "Hotel Virreynal" },
+              { src: media.escalera, alt: "Escalera del Hotel Virreynal" },
+              { src: media.galeria03, alt: "Hotel Virreynal" },
+            ]}
+          />
+        </div>
         <div className="relative mx-auto flex w-full max-w-[700px] items-center justify-center">
           <button
             onClick={() => mover(-1)}
