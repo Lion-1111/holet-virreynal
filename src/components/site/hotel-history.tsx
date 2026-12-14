@@ -17,6 +17,11 @@ const slides: HistorySlide[] = [
   {
     images: [
       {
+        src: "/images/edificio-adelita-esquina.png",
+        alt: "Esquina del Edificio Adelita, el origen del Hotel Virreynal",
+        altEn: "Corner of the Adelita Building, the origin of Hotel Virreynal",
+      },
+      {
         src: media.edificioAngelita,
         alt: "Edificio Angelita, el origen del Hotel Virreynal",
         altEn: "Angelita Building, the origin of Hotel Virreynal",
@@ -167,7 +172,7 @@ export function HotelHistory() {
             return (
               <article key={slide.heading} className="absolute inset-0" aria-hidden={!isActive}>
                 <div
-                  className={`absolute inset-x-4 top-16 h-[40svh] ${compactGallery ? "grid grid-cols-2 grid-rows-2 gap-2" : `flex items-stretch ${multiple ? "gap-2" : ""}`} ${SLIDE_TRANSITION} ${
+                  className={`absolute inset-x-4 top-16 h-[40svh] ${compactGallery ? "grid grid-cols-2 grid-rows-2 gap-2" : `flex items-stretch ${multiple ? "flex-col gap-2" : ""}`} ${SLIDE_TRANSITION} ${
                     isActive ? "translate-y-0" : "translate-y-[100svh]"
                   }`}
                 >
@@ -226,7 +231,7 @@ export function HotelHistory() {
                         compactGallery
                           ? `min-h-0 w-full object-contain ${imageIndex === slide.images.length - 1 ? "col-span-2 mx-auto aspect-square h-full w-auto" : ""}`
                           : multiple
-                            ? "max-h-[45%] w-full object-contain"
+                            ? "min-h-0 w-full flex-1 border border-gold/40 object-cover"
                             : "min-h-0 w-full flex-1 object-contain"
                       }
                     />
