@@ -4,6 +4,8 @@ export const hotel = {
   address: "Av. Miguel Hidalgo 802, Centro, Teziutlán, Puebla, C.P. 73800",
   phone: "+52 231 312 0174",
   phoneHref: "tel:+522313120174",
+  reservationPhone: "+52 231 138 0551",
+  reservationPhoneHref: "tel:+522311380551",
   phone2: "(231) 312 24 84",
   phone2Href: "tel:+522313122484",
   email: "hotelsuitesvirreynal@hotmail.com",

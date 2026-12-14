@@ -25,25 +25,22 @@ function renderBookingComponents() {
 }
 
 describe("BookingBar", () => {
-  it("includes the selected stay details in the reservation email", () => {
+  it("uses the reservation number while keeping the existing call number", () => {
     renderBookingComponents();
 
-    fireEvent.change(screen.getByLabelText("Llegada"), { target: { value: "2026-12-20" } });
-    fireEvent.change(screen.getByLabelText("Salida"), { target: { value: "2026-12-24" } });
-    fireEvent.change(screen.getByLabelText("Adultos"), { target: { value: "3" } });
-    fireEvent.change(screen.getByLabelText("Niños*"), { target: { value: "1" } });
-
-    const reservationLink = screen.getByRole("link", { name: "Reservar" });
-    const reservationDetails = decodeURIComponent(reservationLink.getAttribute("href") ?? "");
+    expect(screen.getByRole("link", { name: "Reservar" })).toHaveAttribute(
+      "href",
+      "tel:+522311380551",
+    );
+    const callLinks = screen.getAllByRole("link", { name: "+52 231 312 0174" });
+    expect(callLinks.length).toBeGreaterThan(0);
+    for (const callLink of callLinks) {
+      expect(callLink).toHaveAttribute("href", "tel:+522313120174");
+    }
     expect(screen.getByRole("link", { name: "Ver habitaciones" })).toHaveAttribute(
       "href",
       "/habitaciones",
     );
-
-    expect(reservationDetails).toContain("Llegada: 2026-12-20");
-    expect(reservationDetails).toContain("Salida: 2026-12-24");
-    expect(reservationDetails).toContain("Adultos: 3");
-    expect(reservationDetails).toContain("Niños: 1");
   });
 
   it("translates the reservation form when English is selected", () => {

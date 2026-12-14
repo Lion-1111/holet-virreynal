@@ -235,7 +235,7 @@ export function Header() {
               </a>
             </div>
             <a
-              href={hotel.phoneHref}
+              href={hotel.reservationPhoneHref}
               className="eyebrow bg-gold px-7 py-3.5 text-center text-navy transition-colors duration-300 hover:bg-primary-foreground"
             >
               {isEnglish ? "Reserve your stay" : "Reservar ahora"}

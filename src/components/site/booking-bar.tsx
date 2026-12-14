@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { hotel, reservationMailto } from "@/lib/hotel";
+import { hotel } from "@/lib/hotel";
 import { useSiteLanguage } from "@/lib/site-language";
 
 export function BookingBar() {
@@ -9,17 +9,6 @@ export function BookingBar() {
   const [departure, setDeparture] = useState("");
   const [adults, setAdults] = useState("2");
   const [children, setChildren] = useState("0");
-
-  const reservationDetails = [
-    `${t("Llegada", "Arrival")}: ${arrival || t("Por confirmar", "To be confirmed")}`,
-    `${t("Salida", "Departure")}: ${departure || t("Por confirmar", "To be confirmed")}`,
-    `${t("Adultos", "Adults")}: ${adults}`,
-    `${t("Niños", "Children")}: ${children}`,
-  ].join("\n");
-  const reservationHref = reservationMailto(
-    reservationDetails,
-    t("Solicitud de reservación - Hotel Virreynal", "Reservation request - Hotel Virreynal"),
-  );
 
   return (
     <div className="bg-white shadow-2xl">
@@ -128,7 +117,7 @@ export function BookingBar() {
 
         <div className="mx-auto mt-1.5 grid w-full grid-cols-2 items-center gap-2 sm:grid-cols-[2.3fr_1fr] sm:gap-4">
           <a
-            href={reservationHref}
+            href={hotel.reservationPhoneHref}
             className="block w-full bg-[#55748f] px-3 py-4 text-center text-[18px] tracking-[3px] text-white transition-colors hover:bg-[#46647c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55748f] sm:px-5"
           >
             {t("Reservar", "Book now")}

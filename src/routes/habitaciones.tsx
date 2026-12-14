@@ -4,7 +4,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
 import { BookingBar } from "@/components/site/booking-bar";
 import { GuestReviews } from "@/components/site/guest-reviews";
-import { hotel, reservationMailto } from "@/lib/hotel";
+import { hotel } from "@/lib/hotel";
 import { media } from "@/lib/media";
 
 export const Route = createFileRoute("/habitaciones")({
@@ -206,9 +206,7 @@ function Habitaciones() {
                 </div>
                 <div className="mt-8 flex flex-wrap items-center gap-6">
                   <a
-                    href={reservationMailto(
-                      `Hola, me interesa la ${r.name}. ¿Me pueden compartir disponibilidad y tarifa?`,
-                    )}
+                    href={hotel.reservationPhoneHref}
                     className="eyebrow bg-navy px-7 py-4 text-primary-foreground hover:bg-gold hover:text-navy"
                   >
                     Solicitar tarifa
