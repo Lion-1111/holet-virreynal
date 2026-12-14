@@ -133,7 +133,7 @@ export function RoomsCarouselV2() {
   const hEn = habitacionesEn[actual] ?? habitacionesEn[0]!;
 
   return (
-    <section className="bg-navy py-14 text-primary-foreground md:py-16">
+    <section id="habitaciones" className="bg-navy py-14 text-primary-foreground md:py-16">
       <div className="mx-auto max-w-7xl px-5">
         <div className="text-center">
           <p className="mb-4 text-[13px] font-bold tracking-[4px] text-gold">
