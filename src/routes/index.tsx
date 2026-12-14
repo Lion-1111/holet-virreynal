@@ -48,15 +48,23 @@ function Index() {
           speed={4}
           images={[
             { src: media.fachada, alt: "Fachada del Hotel Virreynal" },
+            { src: media.galeria02, alt: "Hotel Virreynal" },
             { src: media.galeria01, alt: "Hotel Virreynal" },
             { src: media.patioTragaluz, alt: "Patio del Hotel Virreynal" },
+            { src: media.galeria04, alt: "Hotel Virreynal" },
             { src: media.galeria05, alt: "Hotel Virreynal" },
             { src: media.salonCantera, alt: "Salón del Hotel Virreynal" },
+            { src: media.galeria06, alt: "Hotel Virreynal" },
             { src: media.galeria09, alt: "Hotel Virreynal" },
             { src: media.mesaTalavera, alt: "Restaurante del Hotel Virreynal" },
+            { src: media.galeria08, alt: "Hotel Virreynal" },
             { src: media.galeria13, alt: "Hotel Virreynal" },
             { src: media.escalera, alt: "Escalera del Hotel Virreynal" },
+            { src: media.galeria10, alt: "Hotel Virreynal" },
             { src: media.galeria03, alt: "Hotel Virreynal" },
+            { src: media.galeria12, alt: "Hotel Virreynal" },
+            { src: media.cafeManana, alt: "Desayuno en el Hotel Virreynal" },
+            { src: media.galeria14, alt: "Hotel Virreynal" },
           ]}
         />
       </section>
