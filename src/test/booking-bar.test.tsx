@@ -41,6 +41,7 @@ describe("BookingBar", () => {
     }
 
     const bookingSection = screen.getByRole("region", { name: "Reserva tu estancia" });
+    expect(within(bookingSection).queryByText("+52 231 138 0551")).not.toBeInTheDocument();
     expect(
       within(bookingSection).queryByRole("link", { name: "+52 231 312 0174" }),
     ).not.toBeInTheDocument();

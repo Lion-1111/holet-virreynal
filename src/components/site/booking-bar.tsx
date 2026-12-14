@@ -127,7 +127,6 @@ export function BookingBar() {
               <span className="text-sm font-semibold tracking-wide">
                 {t("Reservar por teléfono", "Reserve by phone")}
               </span>
-              <span className="text-sm text-primary-foreground/80">{hotel.reservationPhone}</span>
             </span>
           </a>
           <Link
