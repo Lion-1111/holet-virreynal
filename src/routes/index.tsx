@@ -7,6 +7,8 @@ import { LocationSection } from "@/components/site/location-section";
 import { BookingBar } from "@/components/site/booking-bar";
 import { RoomsCarousel } from "@/components/site/rooms-carousel";
 import { RoomsCarouselV2 } from "@/components/site/rooms-carousel-v2";
+import { TiltedGridHero } from "@/components/site/tilted-grid-hero";
+import { media } from "@/lib/media";
 import { WelcomeToTeziutlan } from "@/components/site/welcome-to-teziutlan";
 
 export const Route = createFileRoute("/")({
@@ -37,6 +39,28 @@ function Index() {
       <WelcomeToTeziutlan />
 
       <HotelHistory />
+      <section className="bg-navy py-10 md:py-12">
+        <TiltedGridHero
+          className="h-[240px] md:h-[280px]"
+          tileHeight={48}
+          axis={50}
+          curve={55}
+          gap={10}
+          speed={5}
+          images={[
+            { src: media.fachada, alt: "Fachada del Hotel Virreynal" },
+            { src: media.galeria01, alt: "Hotel Virreynal" },
+            { src: media.patioTragaluz, alt: "Patio del Hotel Virreynal" },
+            { src: media.galeria05, alt: "Hotel Virreynal" },
+            { src: media.salonCantera, alt: "Salón del Hotel Virreynal" },
+            { src: media.galeria09, alt: "Hotel Virreynal" },
+            { src: media.mesaTalavera, alt: "Restaurante del Hotel Virreynal" },
+            { src: media.galeria13, alt: "Hotel Virreynal" },
+            { src: media.escalera, alt: "Escalera del Hotel Virreynal" },
+            { src: media.galeria03, alt: "Hotel Virreynal" },
+          ]}
+        />
+      </section>
 
       <RoomsCarouselV2 />
 
