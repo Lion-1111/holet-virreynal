@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const SLICES = 16;
-const CAMERA = 1.6;
+const CAMERA = 2.2;
 
 function arc(bend: number) {
   return (CAMERA - 1 + Math.cos(bend)) / (2 * CAMERA * Math.sin(bend));
@@ -66,7 +66,7 @@ export function TiltedGridHero({
   gap = 6,
   axis = 56,
   curve = 80,
-  fade = 12,
+  fade = 18,
   children,
   className,
   ...props
@@ -156,6 +156,8 @@ export function TiltedGridHero({
                 width: u(aspectRatio),
                 height: u(1),
                 transformStyle: "preserve-3d",
+                backfaceVisibility: "hidden",
+                willChange: "transform",
                 animation: `${orbit} ${duration}s linear ${-t * speed}s infinite`,
               }}
               onAnimationIteration={(e) => {
@@ -170,15 +172,17 @@ export function TiltedGridHero({
                 <div
                   key={k}
                   className={cn(
-                    "absolute top-0 overflow-hidden bg-muted",
+                    "absolute top-0 overflow-hidden bg-transparent",
                     k === 0 && "rounded-l-lg",
                     k === SLICES - 1 && "rounded-r-lg",
                   )}
                   style={{
                     left: u((aspectRatio - share) / 2),
-                    width: k === SLICES - 1 ? u(share) : `calc(${u(share)} + 1px)`,
+                    width: k === SLICES - 1 ? u(share) : `calc(${u(share)} + 2px)`,
                     height: u(1),
-                    transform: turn((aspectRatio / 2 - (k + 0.5) * share) * unit),
+                    transform: `${turn((aspectRatio / 2 - (k + 0.5) * share) * unit)} translateZ(0)`,
+                    backfaceVisibility: "hidden",
+                    willChange: "transform",
                   }}
                 >
                   {img ? (
