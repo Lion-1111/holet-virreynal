@@ -33,28 +33,19 @@ describe("Header", () => {
     expect(screen.queryByRole("link", { name: "RESERVAR" })).not.toBeInTheDocument();
   });
 
-  it("shows the contact and reserve actions after scrolling past the video", () => {
+  it("does not show floating contact and reserve actions after scrolling past the video", () => {
     const hero = document.createElement("section");
     hero.dataset["heroVideo"] = "";
     document.body.appendChild(hero);
-    let heroBottom = 320;
     vi.spyOn(hero, "getBoundingClientRect").mockImplementation(
-      () => ({ bottom: heroBottom }) as DOMRect,
+      () => ({ bottom: -1 }) as DOMRect,
     );
 
     renderHeader("/");
+    fireEvent.scroll(window);
 
     expect(screen.queryByRole("link", { name: "CONTACTO" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "RESERVAR" })).not.toBeInTheDocument();
-
-    heroBottom = -1;
-    fireEvent.scroll(window);
-
-    expect(screen.getByRole("link", { name: "CONTACTO" })).toHaveAttribute("href", "/contacto");
-    expect(screen.getByRole("link", { name: "RESERVAR" })).toHaveAttribute(
-      "href",
-      expect.stringMatching(/^tel:/),
-    );
 
     hero.remove();
     vi.restoreAllMocks();
