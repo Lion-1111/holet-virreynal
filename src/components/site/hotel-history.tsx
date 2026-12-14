@@ -231,7 +231,7 @@ export function HotelHistory() {
                         compactGallery
                           ? `min-h-0 w-full object-contain ${imageIndex === slide.images.length - 1 ? "col-span-2 mx-auto aspect-square h-full w-auto" : ""}`
                           : multiple
-                            ? "min-h-0 w-full flex-1 border border-gold/40 object-cover"
+                            ? `min-h-0 w-full flex-1 border border-gold/40 ${imageIndex === 1 ? "object-contain" : "object-cover"}`
                             : "min-h-0 w-full flex-1 object-contain"
                       }
                     />
