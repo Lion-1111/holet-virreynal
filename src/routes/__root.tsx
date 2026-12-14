@@ -14,6 +14,7 @@ import { type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
+import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { SiteLanguageProvider } from "@/lib/site-language-provider";
 
 const SITE_URL = "https://www.hotelsuitesvirreynal.com.mx";
@@ -154,6 +155,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <Footer />
+        <WhatsAppButton />
       </SiteLanguageProvider>
     </QueryClientProvider>
   );
