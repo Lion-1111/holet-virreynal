@@ -139,15 +139,6 @@ export function BookingBar() {
           </Link>
         </div>
 
-        <p className="mt-5 flex flex-col items-center gap-1 border-t border-border pt-4 text-center text-sm leading-relaxed text-muted-foreground sm:flex-row sm:justify-center sm:gap-1">
-          <span>{t("¿Prefiere llamar a recepción?", "Prefer to call the front desk?")}</span>
-          <a
-            href={hotel.phoneHref}
-            className="whitespace-nowrap font-semibold text-foreground underline decoration-gold underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            {hotel.phone}
-          </a>
-        </p>
       </div>
     </section>
   );
