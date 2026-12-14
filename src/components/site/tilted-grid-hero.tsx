@@ -87,8 +87,8 @@ export function TiltedGridHero({
       const next = measure(width, height, tileHeight, aspectRatio, gap, bend);
       setLayout((prev) =>
         prev?.columns === next.columns &&
-        prev.sweep === next.sweep &&
-        prev.unit === next.unit
+        Math.abs(prev.sweep - next.sweep) < 1 &&
+        Math.abs(prev.unit - next.unit) < 0.5
           ? prev
           : next,
       );
@@ -122,6 +122,7 @@ export function TiltedGridHero({
 
   const share = aspectRatio / SLICES;
   const duration = columns * speed;
+  React.useEffect(() => { setShown({}); }, [columns]);
   const mask = `linear-gradient(90deg,transparent,#000 ${fade}%,#000 ${100 - fade}%,transparent)`;
 
   return (
@@ -148,7 +149,7 @@ export function TiltedGridHero({
           const img = images[(shown[t] ?? first) % Math.max(images.length, 1)];
           return (
             <div
-              key={t}
+              key={`${columns}-${t}`}
               className={cn(tile, "absolute")}
               style={{
                 left: `calc(50% - ${u(aspectRatio / 2)})`,
