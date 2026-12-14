@@ -7,7 +7,7 @@ import { LocationSection } from "@/components/site/location-section";
 import { BookingBar } from "@/components/site/booking-bar";
 import { RoomsCarousel } from "@/components/site/rooms-carousel";
 import { RoomsCarouselV2 } from "@/components/site/rooms-carousel-v2";
-import { TiltedGridHero } from "@/components/site/tilted-grid-hero";import { ServicesSection } from "@/components/site/services-section";
+import { TiltedGridHero } from "@/components/site/tilted-grid-hero";import { ServicesSection } from "@/components/site/services-section";import { FaqSection } from "@/components/site/faq-section";
 import { media } from "@/lib/media";
 import { WelcomeToTeziutlan } from "@/components/site/welcome-to-teziutlan";
 
@@ -98,7 +98,7 @@ function Index() {
 
       <ExperiencesCarousel />
 
-      <LocationSection />
+      <FaqSection /><LocationSection />
     </>
   );
 }
