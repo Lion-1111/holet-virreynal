@@ -35,36 +35,33 @@ function Index() {
       <ChristmasScene />
       <HeroCarousel />
       <BookingBar />
-      <section className="relative">
+      <section className="relative h-[70vh] min-h-[480px] overflow-hidden md:h-[85vh]">
         <a
           href="#habitaciones"
           aria-label="Ver habitaciones"
-          className="group relative block h-[70vh] min-h-[480px] overflow-hidden md:h-[85vh]"
-          onClick={(e) => {
-            e.preventDefault();
-            document.getElementById("habitaciones")?.scrollIntoView({ behavior: "smooth" });
-          }}
+          className="group absolute inset-0 z-0 block"
+          
         >
           <img
             src="/images/habitacion-inicio.png"
             alt="Habitación de dos camas del Hotel Virreynal"
-            className="absolute inset-0 h-full w-full object-cover object-[50%_65%] transition duration-700 group-hover:scale-105"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_65%] transition duration-700 group-hover:scale-105" /></a><span className="hidden" data-foto="1"
           />
-          <div className="absolute inset-y-0 left-0 flex w-full items-center p-5 sm:w-[55%] md:w-[45%] md:p-10">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 flex w-full items-center p-5 sm:w-[55%] md:w-[45%] md:p-10">
             <div className="flex w-full flex-col items-center gap-4 bg-white/80 px-6 py-10 text-center md:px-10 md:py-14">
               <p className="font-display text-4xl text-black md:text-6xl">Habitaciones</p>
               <p className="text-sm text-black md:text-base">
                 Confort en cada una de nuestras habitaciones
               </p>
-              <span className="mt-2 bg-[#d40000] px-12 py-3 text-base font-medium text-white">
+              <a href="#habitaciones" className="pointer-events-auto relative z-20 mt-2 bg-[#d40000] px-12 py-3 text-base font-medium text-white">
                 Explora
-              </span>
+              </a>
             </div>
           </div>
-        </a>
-      </section>
+        
 
-      <WelcomeToTeziutlan />
+
+      </section><WelcomeToTeziutlan />
 
       <HotelHistory />
       <section className="bg-[#f5efe3] py-12 md:py-16 border-y border-[#c9a84c]/40">
