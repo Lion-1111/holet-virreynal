@@ -50,14 +50,16 @@ function Index() {
             alt="Habitación del Hotel Virreynal"
             className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-5 px-5 pb-14 text-center">
-            <p className="font-display text-3xl text-white md:text-5xl">
-              Confort en cada una de nuestras habitaciones
-            </p>
-            <span className="bg-gold px-10 py-3 text-sm font-semibold tracking-[0.2em] text-navy uppercase">
-              Explora
-            </span>
+          <div className="absolute inset-y-0 left-0 flex w-full items-center p-5 sm:w-[55%] md:w-[45%] md:p-10">
+            <div className="flex w-full flex-col items-center gap-4 bg-white/80 px-6 py-10 text-center md:px-10 md:py-14">
+              <p className="font-display text-4xl text-black md:text-6xl">Habitaciones</p>
+              <p className="text-sm text-black md:text-base">
+                Confort en cada una de nuestras habitaciones
+              </p>
+              <span className="mt-2 bg-[#d40000] px-12 py-3 text-base font-medium text-white">
+                Explora
+              </span>
+            </div>
           </div>
         </a>
       </section>
