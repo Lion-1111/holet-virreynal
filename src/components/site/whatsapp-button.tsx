@@ -15,9 +15,9 @@ export function WhatsAppButton(): ReactElement {
       target="_blank"
       rel="noreferrer"
       aria-label={isEnglish ? "Reserve via WhatsApp" : "Reservar por WhatsApp"}
-      className="whatsapp-button fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-[#25d366] py-2.5 pl-3 pr-5 text-white shadow-xl transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+      className="whatsapp-button fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-navy py-2.5 pl-3 pr-5 text-white shadow-xl transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
     >
-      <span className="flex size-8 items-center justify-center rounded-full bg-white/25">
+      <span className="flex size-8 items-center justify-center rounded-full bg-[#25d366]">
         <MessageCircle className="size-4.5 text-white" aria-hidden="true" />
       </span>
       <span className="font-display text-lg italic leading-none">
