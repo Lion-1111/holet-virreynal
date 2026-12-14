@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ArrowUpRight, ChevronDown, PhoneCall } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { ChevronDown, PhoneCall } from "lucide-react";
+ 
 import { hotel } from "@/lib/hotel";
 import { useSiteLanguage } from "@/lib/site-language";
 
@@ -129,13 +129,7 @@ export function BookingBar() {
               </span>
             </span>
           </a>
-          <Link
-            to="/habitaciones"
-            className="flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            {t("Ver habitaciones", "View rooms")}
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Link>
+          {null}
         </div>
 
       </div>
