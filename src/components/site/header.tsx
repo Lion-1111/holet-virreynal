@@ -171,11 +171,6 @@ export function Header() {
               </div>
             )}
           </div>
-          <span className="hidden text-right text-[0.65rem] leading-relaxed text-muted-foreground md:block">
-            {isEnglish ? "Heritage and comfort" : "Tradición y descanso"}
-            <br />
-            {isEnglish ? "in the historic center" : "en el centro histórico"}
-          </span>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
