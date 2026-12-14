@@ -3,8 +3,8 @@ import { useEffect, useRef, useState, type ReactElement } from "react";
 const SCENE_BACKGROUND = "/images/christmas-2026/ornamental-background.webp";
 const HOTEL_LOGO = "/images/christmas-2026/virreynal-logo.png";
 const SANTA_HAT = "/images/christmas-2026/santa-hat-512.png";
-const INTRO_EXIT_DELAY_MS = 250;
-const MOBILE_INTRO_EXIT_DELAY_MS = 900;
+const INTRO_EXIT_DELAY_MS = 2800;
+const MOBILE_INTRO_EXIT_DELAY_MS = 2900;
 const INTRO_FADE_DURATION_MS = 250;
 
 function Snow({ paused, enabled }: { paused: boolean; enabled: boolean }): ReactElement {
