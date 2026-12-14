@@ -28,7 +28,7 @@ describe("BookingBar", () => {
   it("uses the reservation number while keeping the existing call number", () => {
     renderBookingComponents();
 
-    expect(screen.getByRole("link", { name: "Reservar" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Reservar por teléfono/ })).toHaveAttribute(
       "href",
       "tel:+522311380551",
     );
@@ -49,15 +49,18 @@ describe("BookingBar", () => {
     fireEvent.click(screen.getByRole("button", { name: "English" }));
 
     expect(
-      screen.getByRole("heading", { name: "Where would you like to go?" }),
+      screen.getByRole("heading", { name: "Reserve your stay" }),
     ).toBeInTheDocument();
     expect(screen.getByLabelText("Arrival")).toBeInTheDocument();
-    expect(screen.getByLabelText("Children*")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Book now" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Children")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Reserve by phone/ })).toHaveAttribute(
+      "href",
+      "tel:+522311380551",
+    );
     expect(screen.getByRole("link", { name: "View rooms" })).toHaveAttribute(
       "href",
       "/habitaciones",
     );
-    expect(screen.getByText(/Prefer to call\?/)).toBeInTheDocument();
+    expect(screen.getByText(/Prefer to call the front desk\?/)).toBeInTheDocument();
   });
 });
