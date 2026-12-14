@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { ArrowUpRight, ChevronDown, PhoneCall } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { hotel, reservationMailto } from "@/lib/hotel";
+import { hotel } from "@/lib/hotel";
 import { useSiteLanguage } from "@/lib/site-language";
 
 export function BookingBar() {
@@ -10,33 +11,27 @@ export function BookingBar() {
   const [adults, setAdults] = useState("2");
   const [children, setChildren] = useState("0");
 
-  const reservationDetails = [
-    `${t("Llegada", "Arrival")}: ${arrival || t("Por confirmar", "To be confirmed")}`,
-    `${t("Salida", "Departure")}: ${departure || t("Por confirmar", "To be confirmed")}`,
-    `${t("Adultos", "Adults")}: ${adults}`,
-    `${t("Niños", "Children")}: ${children}`,
-  ].join("\n");
-  const reservationHref = reservationMailto(
-    reservationDetails,
-    t("Solicitud de reservación - Hotel Virreynal", "Reservation request - Hotel Virreynal"),
-  );
-
   return (
-    <div className="bg-white shadow-2xl">
-      <div className="mx-auto max-w-[680px] px-4 py-7 sm:px-8">
-        <h2 className="mb-2.5 font-serif text-[22px] font-normal text-[#3d5a73]">
-          {t("Reserva tu estancia", "Where would you like to go?")}
-        </h2>
-        <p className="mb-6.5 border-b border-[#999] pb-3.5 text-[15px] text-[#555] whitespace-nowrap overflow-hidden text-ellipsis">
-          Hotel & Suites Virreynal Teziutlán...
-        </p>
+    <section aria-labelledby="booking-title" className="border-t-2 border-gold bg-card text-card-foreground shadow-xl">
+      <div className="mx-auto max-w-[680px] px-4 py-7 sm:px-8 sm:py-9">
+        <header className="mb-6 border-b border-border pb-5">
+          <h2 id="booking-title" className="font-serif text-3xl font-medium leading-tight text-foreground text-balance">
+            {t("Reserva tu estancia", "Reserve your stay")}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            {t(
+              "Elige tus fechas y huéspedes; confirma por teléfono.",
+              "Choose your dates and guests, then confirm by phone.",
+            )}
+          </p>
+        </header>
 
-        <div className="mb-6.5 grid grid-cols-2 gap-4 sm:gap-8">
-          <div>
-            <label htmlFor="llegada" className="mb-3 block text-[17px] uppercase text-[#5b7d99]">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-6">
+          <div className="min-w-0">
+            <label htmlFor="llegada" className="mb-2 block text-sm font-semibold tracking-wide text-muted-foreground">
               {t("Llegada", "Arrival")}
             </label>
-            <div className="flex items-center justify-between border-b border-[#777] pb-2">
+            <div className="flex min-h-12 items-center border-b border-border bg-background px-3 transition-colors focus-within:border-navy">
               <input
                 id="llegada"
                 name="llegada"
@@ -49,17 +44,16 @@ export function BookingBar() {
                   if (!e.target.value) e.target.type = "text";
                 }}
                 required
-                className="w-full border-0 bg-transparent text-[17px] text-[#444] outline-none"
+                className="w-full min-w-0 border-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
               />
-              <span className="pointer-events-none text-[20px] text-[#5b7d99]">▦</span>
             </div>
           </div>
 
-          <div>
-            <label htmlFor="salida" className="mb-3 block text-[17px] uppercase text-[#5b7d99]">
+          <div className="min-w-0">
+            <label htmlFor="salida" className="mb-2 block text-sm font-semibold tracking-wide text-muted-foreground">
               {t("Salida", "Departure")}
             </label>
-            <div className="flex items-center justify-between border-b border-[#777] pb-2">
+            <div className="flex min-h-12 items-center border-b border-border bg-background px-3 transition-colors focus-within:border-navy">
               <input
                 id="salida"
                 name="salida"
@@ -72,25 +66,22 @@ export function BookingBar() {
                   if (!e.target.value) e.target.type = "text";
                 }}
                 required
-                className="w-full border-0 bg-transparent text-[17px] text-[#444] outline-none"
+                className="w-full min-w-0 border-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
               />
-              <span className="pointer-events-none text-[20px] text-[#5b7d99]">▦</span>
             </div>
           </div>
-        </div>
 
-        <div className="mb-6.5 grid grid-cols-2 gap-4 sm:gap-8">
-          <div>
-            <label htmlFor="adultos" className="mb-3 block text-[17px] uppercase text-[#5b7d99]">
+          <div className="min-w-0">
+            <label htmlFor="adultos" className="mb-2 block text-sm font-semibold tracking-wide text-muted-foreground">
               {t("Adultos", "Adults")}
             </label>
-            <div className="flex items-center justify-between border-b border-[#777] pb-2">
+            <div className="flex min-h-12 items-center border-b border-border bg-background px-3 transition-colors focus-within:border-navy">
               <select
                 id="adultos"
                 name="adultos"
                 value={adults}
                 onChange={(e) => setAdults(e.target.value)}
-                className="w-full cursor-pointer appearance-none border-0 bg-transparent text-center text-[17px] text-[#444] outline-none"
+                className="w-full cursor-pointer appearance-none border-0 bg-transparent text-center text-base text-foreground outline-none"
               >
                 <option value="1">01</option>
                 <option value="2">02</option>
@@ -99,21 +90,21 @@ export function BookingBar() {
                 <option value="5">05</option>
                 <option value="6">06</option>
               </select>
-              <span className="pointer-events-none text-[20px] text-[#5b7d99]">⌄</span>
+              <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             </div>
           </div>
 
-          <div>
-            <label htmlFor="ninos" className="mb-3 block text-[17px] uppercase text-[#5b7d99]">
-              {t("Niños*", "Children*")}
+          <div className="min-w-0">
+            <label htmlFor="ninos" className="mb-2 block text-sm font-semibold tracking-wide text-muted-foreground">
+              {t("Niños", "Children")}
             </label>
-            <div className="flex items-center justify-between border-b border-[#777] pb-2">
+            <div className="flex min-h-12 items-center border-b border-border bg-background px-3 transition-colors focus-within:border-navy">
               <select
                 id="ninos"
                 name="ninos"
                 value={children}
                 onChange={(e) => setChildren(e.target.value)}
-                className="w-full cursor-pointer appearance-none border-0 bg-transparent text-center text-[17px] text-[#444] outline-none"
+                className="w-full cursor-pointer appearance-none border-0 bg-transparent text-center text-base text-foreground outline-none"
               >
                 <option value="0">00</option>
                 <option value="1">01</option>
@@ -121,41 +112,33 @@ export function BookingBar() {
                 <option value="3">03</option>
                 <option value="4">04</option>
               </select>
-              <span className="pointer-events-none text-[20px] text-[#5b7d99]">⌄</span>
+              <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             </div>
           </div>
         </div>
 
-        <div className="mx-auto mt-1.5 grid w-full grid-cols-2 items-center gap-2 sm:grid-cols-[2.3fr_1fr] sm:gap-4">
+        <div className="mt-6 flex flex-col gap-3">
           <a
-            href={reservationHref}
-            className="block w-full bg-[#55748f] px-3 py-4 text-center text-[18px] tracking-[3px] text-white transition-colors hover:bg-[#46647c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55748f] sm:px-5"
+            href={hotel.reservationPhoneHref}
+            className="flex min-h-16 items-center justify-center gap-3 bg-primary px-4 py-3 text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
-            {t("Reservar", "Book now")}
+            <PhoneCall className="size-4 shrink-0" aria-hidden="true" />
+            <span className="flex flex-col items-start leading-snug">
+              <span className="text-sm font-semibold tracking-wide">
+                {t("Reservar por teléfono", "Reserve by phone")}
+              </span>
+            </span>
           </a>
           <Link
             to="/habitaciones"
-            className="group flex min-h-12 flex-col items-start justify-center gap-2 py-1 text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
+            className="flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
-            <span
-              aria-hidden="true"
-              className="h-px w-10 bg-gold transition-all duration-300 group-hover:w-full"
-            />
-            <span className="whitespace-nowrap text-sm font-semibold tracking-wide transition-colors duration-300 group-hover:text-navy">
-              {t("Ver habitaciones", "View rooms")}
-            </span>
+            {t("Ver habitaciones", "View rooms")}
+            <ArrowUpRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
-        <p className="mt-5 text-center text-sm text-[#555]">
-          {t("¿Prefiere llamar?", "Prefer to call?")}
-          <a
-            href={hotel.phoneHref}
-            className="font-medium text-[#3d5a73] underline underline-offset-4"
-          >
-            {hotel.phone}
-          </a>
-        </p>
+
       </div>
-    </div>
+    </section>
   );
 }

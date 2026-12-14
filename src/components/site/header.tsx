@@ -190,23 +190,6 @@ export function Header() {
         </div>
       </div>
 
-      {isHome && pastHero && (
-        <div className="absolute inset-x-0 top-full z-50 grid grid-cols-2 md:hidden">
-          <Link
-            to="/contacto"
-            className="flex min-h-10 items-center justify-center bg-navy px-4 text-xs font-semibold tracking-[0.16em] text-primary-foreground transition-colors hover:bg-navy focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-gold"
-          >
-            {t("CONTACTO", "CONTACT")}
-          </Link>
-          <a
-            href={hotel.phoneHref}
-            className="flex min-h-10 items-center justify-center bg-gold px-4 text-xs font-semibold tracking-[0.16em] text-navy transition-colors hover:bg-primary-foreground focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-navy"
-          >
-            {t("RESERVAR", "BOOK")}
-          </a>
-        </div>
-      )}
-
       <div
         className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${
           open ? "max-h-[85vh] opacity-100" : "max-h-0 opacity-0"
@@ -252,7 +235,7 @@ export function Header() {
               </a>
             </div>
             <a
-              href={hotel.phoneHref}
+              href={hotel.reservationPhoneHref}
               className="eyebrow bg-gold px-7 py-3.5 text-center text-navy transition-colors duration-300 hover:bg-primary-foreground"
             >
               {isEnglish ? "Reserve your stay" : "Reservar ahora"}
