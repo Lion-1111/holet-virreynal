@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BedDouble, Maximize, Users } from "lucide-react";
+import { BedDouble, ChevronLeft, ChevronRight, Maximize, Users } from "lucide-react";
 import { media } from "@/lib/media";
 import { useSiteLanguage } from "@/lib/site-language";
 
@@ -147,21 +147,21 @@ export function RoomsCarouselV2() {
         <div className="relative mx-auto flex w-full max-w-[700px] items-center justify-center">
           <button
             onClick={() => mover(-1)}
-            className="absolute left-0 top-1/2 z-10 flex size-[52px] -translate-y-1/2 items-center justify-center border border-primary-foreground/45 bg-navy/80 text-[28px] text-primary-foreground transition-colors hover:bg-navy md:size-[54px]"
+            className="absolute left-2 top-1/2 z-10 flex size-7 -translate-y-1/2 items-center justify-center rounded-full border border-primary-foreground/25 bg-navy/30 text-primary-foreground shadow-sm backdrop-blur-sm transition-colors hover:bg-navy/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold md:size-9"
             aria-label={t("Anterior", "Previous room")}
           >
-            ‹
+            <ChevronLeft className="size-3.5 md:size-4" strokeWidth={1.35} aria-hidden="true" />
           </button>
 
           <div className="relative mx-auto aspect-[7/6] w-[min(82vw,525px)] overflow-hidden bg-navy">
             <img
               src={h.foto}
               alt={t(h.suite, hEn.suite)}
-              className="block size-full object-cover"
+              className="block size-full object-cover brightness-110"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy/85 via-navy/10 to-transparent"
+              className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy/60 via-navy/5 to-transparent"
             />
             <div className="absolute inset-x-0 bottom-7 z-10 px-6 text-left md:bottom-8 md:px-7">
               <h3
@@ -178,10 +178,10 @@ export function RoomsCarouselV2() {
 
           <button
             onClick={() => mover(1)}
-            className="absolute right-0 top-1/2 z-10 flex size-[52px] -translate-y-1/2 items-center justify-center border border-primary-foreground/45 bg-navy/80 text-[28px] text-primary-foreground transition-colors hover:bg-navy md:size-[54px]"
+            className="absolute right-2 top-1/2 z-10 flex size-7 -translate-y-1/2 items-center justify-center rounded-full border border-primary-foreground/25 bg-navy/30 text-primary-foreground shadow-sm backdrop-blur-sm transition-colors hover:bg-navy/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold md:size-9"
             aria-label={t("Siguiente", "Next room")}
           >
-            ›
+            <ChevronRight className="size-3.5 md:size-4" strokeWidth={1.35} aria-hidden="true" />
           </button>
         </div>
 
