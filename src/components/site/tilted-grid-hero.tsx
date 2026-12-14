@@ -101,7 +101,7 @@ export function TiltedGridHero({
     for (const { src } of images) new Image().src = src;
   }, [images]);
 
-  const { columns, sweep, unit, limit } =
+  const { columns, sweep, unit } =
     layout ?? measure(1200, 560, tileHeight, aspectRatio, gap, bend);
 
   const u = (n: number) =>
@@ -112,12 +112,12 @@ export function TiltedGridHero({
   const turn = (deg: number) =>
     `translateZ(${radius}) rotateY(${+deg.toFixed(4)}deg) translateZ(-${radius})`;
 
-  const hide = +(((sweep - limit) / (2 * sweep || 1)) * 100).toFixed(4);
+  // el tile sale de pantalla antes de repetir; sin ocultamiento
   const css =
     `@keyframes ${orbit}{` +
     `from{transform:${turn(-sweep)}}to{transform:${turn(sweep)}}` +
-    `0%,${hide}%,${100 - hide}%,100%{visibility:hidden}` +
-    `${hide + 0.001}%,${100 - hide - 0.001}%{visibility:visible}}` +
+    `` +
+    `}` +
     `@media(prefers-reduced-motion:reduce){.${tile}{animation-play-state:paused}}`;
 
   const share = aspectRatio / SLICES;
@@ -161,10 +161,10 @@ export function TiltedGridHero({
                 animation: `${orbit} ${duration}s linear ${-t * speed}s infinite`,
               }}
               onAnimationIteration={(e) => {
-                const lap = Math.round(e.elapsedTime / duration);
+                void e;
                 setShown((prev) => {
-                  const next = lap * columns + first;
-                  return prev[t] === next ? prev : { ...prev, [t]: next };
+                  const next = (prev[t] ?? first) + columns;
+                  return { ...prev, [t]: next };
                 });
               }}
             >
