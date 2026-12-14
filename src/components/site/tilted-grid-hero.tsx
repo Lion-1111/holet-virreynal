@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-const SLICES = 16;
+const SLICES = 8;
 const CAMERA = 2.2;
 
 function arc(bend: number) {
@@ -98,7 +98,7 @@ export function TiltedGridHero({
   }, [tileHeight, aspectRatio, gap, bend]);
 
   React.useEffect(() => {
-    for (const { src } of images) new Image().src = src;
+    for (const { src } of images) { const im = new Image(); im.src = src; im.decode?.().catch(() => {}); }
   }, [images]);
 
   const { columns, sweep, unit } =
@@ -157,7 +157,7 @@ export function TiltedGridHero({
                 height: u(1),
                 transformStyle: "preserve-3d",
                 backfaceVisibility: "hidden",
-                willChange: "transform",
+                willChange: "auto",
                 animation: `${orbit} ${duration}s linear ${-t * speed}s infinite`,
               }}
               onAnimationIteration={(e) => {
@@ -182,7 +182,7 @@ export function TiltedGridHero({
                     height: u(1),
                     transform: `${turn((aspectRatio / 2 - (k + 0.5) * share) * unit)} translateZ(0)`,
                     backfaceVisibility: "hidden",
-                    willChange: "transform",
+                    willChange: "auto",
                   }}
                 >
                   {img ? (
