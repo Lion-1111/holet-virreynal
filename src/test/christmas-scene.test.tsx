@@ -17,7 +17,11 @@ describe("ChristmasScene", () => {
     expect(screen.queryByText(/navidad 2026/i)).not.toBeInTheDocument();
     expect(container.querySelector(".scene-background")).toHaveAttribute(
       "src",
-      "/images/christmas-2026/ornamental-background.png",
+      "/images/christmas-2026/ornamental-background.webp",
+    );
+    expect(container.querySelector(".santa-hat")).toHaveAttribute(
+      "src",
+      "/images/christmas-2026/santa-hat-512.png",
     );
     expect(screen.getByRole("img", { name: /Virreynal Hotel & Suites/i })).toHaveAttribute(
       "src",
@@ -68,7 +72,7 @@ describe("ChristmasScene", () => {
     render(<ChristmasScene />);
 
     act(() => {
-      vi.advanceTimersByTime(1_149);
+      vi.advanceTimersByTime(499);
     });
     expect(screen.getByRole("region", { name: /bienvenida navideña/i })).toBeInTheDocument();
 
