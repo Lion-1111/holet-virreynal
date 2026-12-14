@@ -46,9 +46,9 @@ function Index() {
           }}
         >
           <img
-            src={media.galeria09}
-            alt="Habitación del Hotel Virreynal"
-            className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+            src="/images/habitacion-inicio.png"
+            alt="Habitación de dos camas del Hotel Virreynal"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_65%] transition duration-700 group-hover:scale-105"
           />
           <div className="absolute inset-y-0 left-0 flex w-full items-center p-5 sm:w-[55%] md:w-[45%] md:p-10">
             <div className="flex w-full flex-col items-center gap-4 bg-white/80 px-6 py-10 text-center md:px-10 md:py-14">
