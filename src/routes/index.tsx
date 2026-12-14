@@ -39,14 +39,13 @@ function Index() {
       <WelcomeToTeziutlan />
 
       <HotelHistory />
-      <section className="bg-navy py-10 md:py-12">
+      <section className="bg-[#f5efe3] py-12 md:py-16 border-y border-[#c9a84c]/40">
         <TiltedGridHero
-          className="h-[240px] md:h-[280px]"
-          tileHeight={48}
+          className="h-[300px] md:h-[360px]"
+          tileHeight={62}
           axis={50}
-          curve={55}
-          gap={10}
-          speed={5}
+          curve={70}
+          speed={4}
           images={[
             { src: media.fachada, alt: "Fachada del Hotel Virreynal" },
             { src: media.galeria01, alt: "Hotel Virreynal" },
