@@ -35,6 +35,32 @@ function Index() {
       <ChristmasScene />
       <HeroCarousel />
       <BookingBar />
+      <section className="relative">
+        <a
+          href="#habitaciones"
+          aria-label="Ver habitaciones"
+          className="group relative block h-[70vh] min-h-[480px] overflow-hidden md:h-[85vh]"
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById("habitaciones")?.scrollIntoView({ behavior: "smooth" });
+          }}
+        >
+          <img
+            src={media.galeria09}
+            alt="Habitación del Hotel Virreynal"
+            className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-5 px-5 pb-14 text-center">
+            <p className="font-display text-3xl text-white md:text-5xl">
+              Confort en cada una de nuestras habitaciones
+            </p>
+            <span className="bg-gold px-10 py-3 text-sm font-semibold tracking-[0.2em] text-navy uppercase">
+              Explora
+            </span>
+          </div>
+        </a>
+      </section>
 
       <WelcomeToTeziutlan />
 
