@@ -54,7 +54,7 @@ export function RoomsCarouselV2() {
         </div>
       </div>
       {room ? (
-        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/70 p-3 sm:items-center sm:p-6" onClick={() => setSelected(null)} role="dialog" aria-modal="true" aria-label={room.nombre}>
+        <div className="fixed inset-0 z-[120] flex items-end justify-center bg-black/70 p-3 sm:items-center sm:p-6" onClick={() => setSelected(null)} role="dialog" aria-modal="true" aria-label={room.nombre}>
           <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white text-left shadow-2xl" onClick={(event) => event.stopPropagation()}>
             <div className="relative">
               <img src={room.foto} alt={room.nombre + " del Hotel Virreynal"} className="h-64 w-full object-cover sm:h-72" />
