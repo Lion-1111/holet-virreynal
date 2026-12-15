@@ -61,7 +61,7 @@ const faqs: Faq[] = [
     answerEn: "Check-in is from 15:00 and check-out is until 13:00.",
   },
   {
-    question: "¿Cómo reservo?",
+    question: "¿Pueden venir niños?", questionEn: "Can children stay?", answer: "Sí, los niños de cualquier edad pueden alojarse. No hay cunas ni camas supletorias disponibles.", answerEn: "Yes, children of any age can stay. Cribs and extra beds are not available." }, { question: "¿Aceptan mascotas?", questionEn: "Are pets allowed?", answer: "No se admiten mascotas.", answerEn: "Pets are not allowed." }, { question: "¿Qué formas de pago aceptan?", questionEn: "What payment methods do you accept?", answer: "American Express, Visa, Mastercard y efectivo.", answerEn: "American Express, Visa, Mastercard and cash." }, { question: "¿Cómo reservo?",
     questionEn: "How do I book?",
     answer:
       "Reserve en línea en Booking (con cancelación gratuita en las tarifas que lo indican), por WhatsApp al +52 231 138 0551 o llamando al hotel al +52 231 312 0174.",
