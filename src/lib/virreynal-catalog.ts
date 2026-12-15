@@ -9,7 +9,7 @@ export interface VirreynalRoom {
   bedType: string;
   shortNote: string;
   description: string;
-  img: string | null;
+  img: string | null; gallery?: string[];
   amenities: string[];
 }
 
