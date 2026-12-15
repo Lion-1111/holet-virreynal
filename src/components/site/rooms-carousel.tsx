@@ -93,7 +93,7 @@ export function RoomsCarousel() {
           {virreynalRooms.map((room, index) => (
             <img
               key={`amb-${room.id}`}
-              src={room.img}
+              src={room.img ?? undefined}
               alt=""
               loading="lazy"
               className={`absolute inset-0 size-full scale-110 object-cover blur-3xl transition-opacity duration-1000 ${
@@ -169,10 +169,10 @@ export function RoomsCarousel() {
               aria-hidden={!isCenter}
             >
               <img
-                src={room.img}
+                src={room.img ?? undefined}
                 alt={room.name}
                 loading={index === 0 ? "eager" : "lazy"}
-                className="absolute inset-0 size-full object-cover"
+                className="absolute inset-0 size-full object-cover" />{room.img ? null : <div className="absolute inset-0 flex items-center justify-center bg-navy font-serif text-2xl text-gold">Sin foto</div>}<span className="hidden"
               />
               <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy/95 via-navy/25 to-transparent" />
 
