@@ -1,0 +1,73 @@
+import { useState } from "react";
+import { BedDouble, Maximize, Users, X } from "lucide-react";
+import { virreynalRooms, type VirreynalRoom } from "@/lib/virreynal-catalog";
+
+export const bookingUrl = "https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html?sb_price_type=total#availability";
+export const waUrl = (name: string) => `https://wa.me/522311380551?text=${encodeURIComponent(`Hola, quiero reservar la ${name}.`)}`;
+
+export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClose: () => void }) {
+  return (
+    <div className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-navy/80 px-4 pb-6 pt-24" onClick={onClose} role="dialog" aria-modal="true" aria-label={room.name}>
+      <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white text-ink shadow-2xl" onClick={(e) => e.stopPropagation()}>
+        <div className="relative">
+          <img src={room.img} alt={room.name} className="h-64 w-full object-cover md:h-80" />
+          <button type="button" onClick={onClose} aria-label="Cerrar" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-navy/80 text-white"><X className="h-5 w-5" /></button>
+        </div>
+        <div className="p-5 md:p-7">
+          <p className="eyebrow text-gold">{room.number} · {room.surfaceM2} m²</p>
+          <h3 className="mt-1 font-serif text-3xl">{room.name}</h3>
+          <p className="mt-3 text-sm leading-relaxed text-ink/75">{room.description}</p>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <span className="inline-flex items-center gap-2"><Users className="h-4 w-4 text-gold" />{room.guests} {room.guests === 1 ? "persona" : "personas"}</span>
+            <span className="inline-flex items-center gap-2"><BedDouble className="h-4 w-4 text-gold" />{room.bedType}</span>
+            <span className="inline-flex items-center gap-2"><Maximize className="h-4 w-4 text-gold" />{room.surfaceM2} m²</span>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {room.amenities.map((a) => (<span key={a} className="rounded-full border border-gold/50 px-3 py-1 text-xs">{a}</span>))}
+          </div>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href={waUrl(room.name)} target="_blank" rel="noreferrer" className="eyebrow bg-gold px-6 py-3.5 text-center text-navy">Reservar por WhatsApp</a>
+            <a href={bookingUrl} target="_blank" rel="noreferrer" className="eyebrow border border-navy/40 px-6 py-3.5 text-center text-navy">Reservar en línea</a>
+            <button type="button" onClick={onClose} className="eyebrow px-6 py-3.5 text-center text-ink/70">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function RoomsBookingList() {
+  const [selected, setSelected] = useState<VirreynalRoom | null>(null);
+  return (
+    <section className="bg-navy px-5 py-14 text-primary-foreground md:px-10 md:py-20">
+      <div className="mx-auto max-w-5xl">
+        <p className="eyebrow text-center text-gold">Habitaciones</p>
+        <h2 className="mt-2 text-center font-serif text-4xl md:text-5xl">Duerme en el centro de Teziutlán</h2>
+        <div className="mt-10 flex flex-col gap-8">
+          {virreynalRooms.map((room) => (
+            <article key={room.id} className="overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10 md:grid md:grid-cols-2">
+              <img src={room.img} alt={room.name} className="h-64 w-full object-cover md:h-full md:min-h-[320px]" loading="lazy" />
+              <div className="p-6 md:p-8">
+                <p className="eyebrow text-gold">{room.number}</p>
+                <h3 className="mt-1 font-serif text-3xl">{room.name}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-primary-foreground/75">{room.shortNote}</p>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                  <span className="inline-flex items-center gap-2"><Users className="h-4 w-4 text-gold" />{room.guests} {room.guests === 1 ? "persona" : "personas"}</span>
+                  <span className="inline-flex items-center gap-2"><BedDouble className="h-4 w-4 text-gold" />{room.bedType}</span>
+                  <span className="inline-flex items-center gap-2"><Maximize className="h-4 w-4 text-gold" />{room.surfaceM2} m²</span>
+                </div>
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <button type="button" onClick={() => setSelected(room)} className="eyebrow bg-gold px-6 py-3.5 text-center text-navy">Ver detalles</button>
+                  <a href={waUrl(room.name)} target="_blank" rel="noreferrer" className="eyebrow border border-gold/60 px-6 py-3.5 text-center text-gold">Reservar</a>
+                  <a href={bookingUrl} target="_blank" rel="noreferrer" className="eyebrow border border-gold/60 px-6 py-3.5 text-center text-gold">Reservar en línea</a>
+                  <a href="tel:+522313120174" className="eyebrow px-2 py-3.5 text-center text-primary-foreground/80">O llámenos</a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+      {selected ? <RoomDetailsModal room={selected} onClose={() => setSelected(null)} /> : null}
+    </section>
+  );
+}
