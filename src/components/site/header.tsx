@@ -6,7 +6,7 @@ import { useSiteLanguage } from "@/lib/site-language";
 
 const navItems = [
   { to: "/", es: "Inicio", en: "Home" },
-  { to: "/", hash: "habitaciones", es: "Habitaciones", en: "Rooms" },
+  { to: "/habitaciones", es: "Habitaciones", en: "Rooms" },
   { to: "/galeria", es: "Galería", en: "Gallery" },
   { to: "/contacto", es: "Contacto", en: "Contact" },
 ] as const;
