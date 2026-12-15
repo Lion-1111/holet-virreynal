@@ -20,7 +20,7 @@ export function BookingBar() {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {t(
-              "Elige tus fechas y huéspedes; confirma por teléfono.",
+              "Elige tus fechas y huéspedes; reserva por teléfono o en línea.",
               "Choose your dates and guests, then confirm by phone.",
             )}
           </p>
@@ -117,7 +117,7 @@ export function BookingBar() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-3">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <a
             href={hotel.reservationPhoneHref}
             className="flex min-h-16 items-center justify-center gap-3 bg-primary px-4 py-3 text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -129,7 +129,7 @@ export function BookingBar() {
               </span>
             </span>
           </a>
-          {null}
+          <a href={"https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html" + (arrival && departure ? "?checkin=" + arrival + "&checkout=" + departure + "&group_adults=" + adults + "&group_children=" + children + "&no_rooms=1" : "")} target="_blank" rel="noreferrer" className="flex min-h-16 w-full items-center justify-center gap-3 bg-[#c9a84c] px-5 py-3 text-center font-semibold text-[#101c3d] shadow-lg transition hover:bg-[#b8973f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#101c3d] focus-visible:ring-offset-2"><span>{t("Reservar en línea", "Book online")}</span><span className="text-sm font-medium opacity-80">Booking.com</span></a>{null}
         </div>
 
       </div>
