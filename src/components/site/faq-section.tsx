@@ -71,7 +71,7 @@ const faqs: Faq[] = [
       {
         label: "Reservar ahora",
         labelEn: "Book now",
-        href: "https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html#availability",
+        href: "https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html?sb_price_type=total#availability",
         external: true,
       },
       {
