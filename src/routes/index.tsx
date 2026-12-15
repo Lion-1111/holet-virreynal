@@ -34,10 +34,10 @@ function Index() {
     <>
       <ChristmasScene />
       <HeroCarousel />
-      <BookingBar /><section id="habitaciones" className="scroll-mt-24 bg-navy pb-14 pt-2"><RoomsCarousel /></section>
+      <BookingBar />
       <section className="relative h-[70vh] min-h-[480px] overflow-hidden md:h-[85vh]">
         <a
-          href="#habitaciones"
+          href="/habitaciones"
           aria-label="Ver habitaciones"
           className="group absolute inset-0 z-0 block"
           
@@ -53,7 +53,7 @@ function Index() {
               <p className="text-sm text-black md:text-base">
                 Confort en cada una de nuestras habitaciones
               </p>
-              <a href="#habitaciones" className="pointer-events-auto relative z-20 mt-2 bg-[#d40000] px-12 py-3 text-base font-medium text-white">
+              <a href="/habitaciones" className="pointer-events-auto relative z-20 mt-2 bg-[#d40000] px-12 py-3 text-base font-medium text-white">
                 Explora
               </a>
             </div>
@@ -96,7 +96,7 @@ function Index() {
 
       <ServicesSection />      
 
-      <ExperiencesCarousel />
+      <section id="habitaciones" className="scroll-mt-24 bg-navy pb-14 pt-2"><RoomsCarousel /></section><ExperiencesCarousel />
 
       <FaqSection /><LocationSection />
     </>
