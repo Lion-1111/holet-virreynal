@@ -1,237 +1,86 @@
 import { useState } from "react";
-import { BedDouble, ChevronLeft, ChevronRight, Maximize, Users } from "lucide-react";
+import { BedDouble, Maximize, Users, X } from "lucide-react";
 import { media } from "@/lib/media";
 import { useSiteLanguage } from "@/lib/site-language";
 
 const habitaciones = [
-  {
-    foto: media.habitacionDobleDosCamas,
-    nombre: "Habitación<br>Doble",
-    capacidad: "HASTA 2<br>PERSONAS",
-    suite: "HABITACIÓN DOBLE",
-    personas: "Hasta 2 personas",
-    metros: null,
-    detalle: "2 camas individuales",
-    link: "/habitaciones#habitacion-doble",
-  },
-  {
-    foto: media.habitacionQueen,
-    nombre: "Habitación<br>Queen",
-    capacidad: "HASTA 2<br>PERSONAS",
-    suite: "HABITACIÓN QUEEN",
-    personas: "Hasta 2 personas",
-    metros: "25 m²",
-    detalle: "1 cama Queen",
-    link: "/habitaciones#habitacion-queen",
-  },
-  {
-    foto: media.habitacionKing,
-    nombre: "Habitación<br>King",
-    capacidad: "HASTA 2<br>PERSONAS",
-    suite: "HABITACIÓN KING",
-    personas: "Hasta 2 personas",
-    metros: "30 m²",
-    detalle: "1 cama King",
-    link: "/habitaciones#habitacion-king",
-  },
-  {
-    foto: media.habitacionDeluxe,
-    nombre: "Habitación<br>Deluxe",
-    capacidad: "HASTA 2<br>PERSONAS",
-    suite: "HABITACIÓN DELUXE",
-    personas: "Hasta 2 personas",
-    metros: "60 m²",
-    detalle: "La habitación más amplia",
-    link: "/habitaciones#habitacion-deluxe",
-  },
-  {
-    foto: media.suiteEstandarDosCamas,
-    nombre: "Suite<br>Estándar",
-    capacidad: "HASTA 3<br>PERSONAS",
-    suite: "SUITE ESTÁNDAR",
-    personas: "Hasta 3 personas",
-    metros: null,
-    detalle: "Espacio de estar independiente",
-    link: "/habitaciones#suite-estandar",
-  },
-  {
-    foto: media.habitacionDobleArco,
-    nombre: "Suite Dúplex<br>Familiar",
-    capacidad: "HASTA 5<br>PERSONAS",
-    suite: "SUITE DÚPLEX",
-    personas: "Hasta 5 personas",
-    metros: null,
-    detalle: "Dos niveles",
-    link: "/habitaciones#suite-duplex",
-  },
+  { foto: media.habitacionDobleDosCamas, nombre: "Habitación Doble", personas: "Hasta 2 personas", metros: null as string | null, detalle: "2 camas individuales" },
+  { foto: media.habitacionQueen, nombre: "Habitación Queen", personas: "Hasta 2 personas", metros: "25 m²" as string | null, detalle: "1 cama Queen" },
+  { foto: media.habitacionKing, nombre: "Habitación King", personas: "Hasta 2 personas", metros: "30 m²" as string | null, detalle: "1 cama King" },
+  { foto: media.habitacionDeluxe, nombre: "Habitación Deluxe", personas: "Hasta 2 personas", metros: "60 m²" as string | null, detalle: "1 cama King" },
+  { foto: media.habitacionTriple, nombre: "Habitación Triple", personas: "Hasta 3 personas", metros: "30 m²" as string | null, detalle: "1 cama matrimonial y 1 individual" },
+  { foto: media.habitacionDuplex, nombre: "Suite Dúplex Familiar", personas: "Hasta 5 personas", metros: null as string | null, detalle: "Dos niveles" },
 ];
 
-const habitacionesEn = [
-  {
-    nombre: "Double<br>Room",
-    capacidad: "UP TO 2<br>GUESTS",
-    suite: "DOUBLE ROOM",
-    personas: "Up to 2 guests",
-    metros: null,
-    detalle: "2 single beds",
-  },
-  {
-    nombre: "Queen<br>Room",
-    capacidad: "UP TO 2<br>GUESTS",
-    suite: "QUEEN ROOM",
-    personas: "Up to 2 guests",
-    metros: "25 m²",
-    detalle: "1 Queen bed",
-  },
-  {
-    nombre: "King<br>Room",
-    capacidad: "UP TO 2<br>GUESTS",
-    suite: "KING ROOM",
-    personas: "Up to 2 guests",
-    metros: "30 m²",
-    detalle: "1 King bed",
-  },
-  {
-    nombre: "Deluxe<br>Room",
-    capacidad: "UP TO 2<br>GUESTS",
-    suite: "DELUXE ROOM",
-    personas: "Up to 2 guests",
-    metros: "60 m²",
-    detalle: "The hotel's largest room",
-  },
-  {
-    nombre: "Standard<br>Suite",
-    capacidad: "UP TO 3<br>GUESTS",
-    suite: "STANDARD SUITE",
-    personas: "Up to 3 guests",
-    metros: null,
-    detalle: "Separate sitting area",
-  },
-  {
-    nombre: "Family Duplex<br>Suite",
-    capacidad: "UP TO 5<br>GUESTS",
-    suite: "DUPLEX SUITE",
-    personas: "Up to 5 guests",
-    metros: null,
-    detalle: "Two levels",
-  },
-];
+const amenidades = ["Wi-Fi gratis", "TV de pantalla plana", "Desayuno gratuito", "Estacionamiento gratuito"];
+const bookingUrl = "https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html";
+
+function whatsappUrl(nombre: string) {
+  return "https://wa.me/522311380551?text=" + encodeURIComponent("Hola, quiero reservar la " + nombre + " en el Hotel Virreynal");
+}
 
 export function RoomsCarouselV2() {
   const { t } = useSiteLanguage();
-  const [actual, setActual] = useState(5);
-
-  const mostrar = (i: number) => {
-    setActual((i + habitaciones.length) % habitaciones.length);
-  };
-
-  const mover = (dir: number) => {
-    mostrar(actual + dir);
-  };
-
-  const h = habitaciones[actual] ?? habitaciones[0]!;
-  const hEn = habitacionesEn[actual] ?? habitacionesEn[0]!;
-
+  const [selected, setSelected] = useState<number | null>(null);
+  const room = selected === null ? null : habitaciones[selected];
   return (
-    <section id="habitaciones" className="scroll-mt-24 bg-navy py-14 text-primary-foreground md:py-16">
-      <div className="mx-auto max-w-7xl px-5">
-        <div className="text-center">
-          <p className="mb-4 text-[13px] font-bold tracking-[4px] text-gold">
-            {t("HABITACIONES", "ROOMS")}
-          </p>
-          <h2 className="mx-auto mb-9 max-w-2xl font-serif text-[36px] font-normal leading-[1.15] text-balance md:text-[42px]">
-            {t("Duerme en el centro de Teziutlán", "Stay in the heart of Teziutlán")}
-          </h2>
-        </div>
-
-        <div className="relative mx-auto flex w-full max-w-[700px] items-center justify-center">
-          <button
-            onClick={() => mover(-1)}
-            className="absolute left-2 top-1/2 z-10 flex size-7 -translate-y-1/2 items-center justify-center rounded-full border border-primary-foreground/25 bg-navy/30 text-primary-foreground shadow-sm backdrop-blur-sm transition-colors hover:bg-navy/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold md:size-9"
-            aria-label={t("Anterior", "Previous room")}
-          >
-            <ChevronLeft className="size-3.5 md:size-4" strokeWidth={1.35} aria-hidden="true" />
-          </button>
-
-          <div className="relative mx-auto aspect-[7/6] w-[min(82vw,525px)] overflow-hidden bg-navy">
-            <img
-              src={h.foto}
-              alt={t(h.suite, hEn.suite)}
-              className="block size-full object-cover brightness-110"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy/60 via-navy/5 to-transparent"
-            />
-            <div className="absolute inset-x-0 bottom-7 z-10 px-6 text-left md:bottom-8 md:px-7">
-              <h3
-                className="mb-3 font-serif text-3xl font-normal leading-[1.12] text-primary-foreground drop-shadow-md md:text-4xl"
-                dangerouslySetInnerHTML={{ __html: t(h.nombre, hEn.nombre) }}
-              />
-              <span className="mb-3 block h-px w-[52px] bg-gold" />
-              <p
-                className="text-[13px] font-bold leading-[1.7] tracking-[4px] text-gold md:text-sm"
-                dangerouslySetInnerHTML={{ __html: t(h.capacidad, hEn.capacidad) }}
-              />
-            </div>
-          </div>
-
-          <button
-            onClick={() => mover(1)}
-            className="absolute right-2 top-1/2 z-10 flex size-7 -translate-y-1/2 items-center justify-center rounded-full border border-primary-foreground/25 bg-navy/30 text-primary-foreground shadow-sm backdrop-blur-sm transition-colors hover:bg-navy/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold md:size-9"
-            aria-label={t("Siguiente", "Next room")}
-          >
-            <ChevronRight className="size-3.5 md:size-4" strokeWidth={1.35} aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="my-8 flex justify-center gap-7 md:gap-[18px]">
-          {habitaciones.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => mostrar(i)}
-              className={`border-0 border-b bg-transparent px-0 pb-2.5 text-[15px] tracking-[2px] transition-all ${
-                i === actual
-                  ? "border-b-2 border-gold text-gold"
-                  : "border-b border-primary-foreground/25 text-primary-foreground/50 hover:text-gold"
-              }`}
-            >
-              {String(i + 1).padStart(2, "0")}
-            </button>
+    <section id="habitaciones" className="scroll-mt-24 bg-navy px-5 py-14 text-primary-foreground md:px-10 md:py-20">
+      <div className="mx-auto max-w-6xl">
+        <p className="text-center text-xs font-semibold uppercase tracking-[0.35em] text-[#c9a84c]">{t("Habitaciones", "Rooms")}</p>
+        <h2 className="mt-3 text-center font-display text-4xl text-white md:text-5xl">{t("Duerme en el centro de Teziutlán", "Sleep in the center of Teziutlán")}</h2>
+        <div className="mt-12 space-y-6">
+          {habitaciones.map((habitacion, index) => (
+            <article key={habitacion.nombre} className="overflow-hidden rounded-2xl bg-white text-left shadow-[0_18px_50px_rgba(0,0,0,0.28)] md:flex">
+              <img src={habitacion.foto} alt={habitacion.nombre + " del Hotel Virreynal"} className="h-64 w-full object-cover md:h-auto md:min-h-[320px] md:w-[45%]" />
+              <div className="flex flex-1 flex-col p-6 md:p-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c9a84c]">{String(index + 1).padStart(2, "0")}</p>
+                <h3 className="mt-2 font-display text-3xl text-[#101c3d] md:text-4xl">{habitacion.nombre}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-neutral-600 md:text-base">{habitacion.detalle}. {habitacion.personas}.</p>
+                <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-[#101c3d]">
+                  <span className="inline-flex items-center gap-2"><Users className="h-5 w-5 text-[#c9a84c]" />{habitacion.personas}</span>
+                  <span className="inline-flex items-center gap-2"><BedDouble className="h-5 w-5 text-[#c9a84c]" />{habitacion.detalle}</span>
+                  {habitacion.metros ? (<span className="inline-flex items-center gap-2"><Maximize className="h-5 w-5 text-[#c9a84c]" />{habitacion.metros}</span>) : null}
+                </div>
+                <p className="mt-6 text-lg font-semibold text-[#101c3d]">{t("Solicitar tarifa", "Request rate")}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <button type="button" onClick={() => setSelected(index)} className="bg-[#101c3d] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1a2a57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c]">{t("Ver detalles", "View details")}</button>
+                  <a href={whatsappUrl(habitacion.nombre)} target="_blank" rel="noreferrer" className="bg-[#c9a84c] px-6 py-3 text-sm font-semibold text-[#101c3d] transition hover:bg-[#b8973f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">{t("Reservar", "Book")}</a>
+                  <a href={bookingUrl} target="_blank" rel="noreferrer" className="border border-[#101c3d] px-6 py-3 text-sm font-semibold text-[#101c3d] transition hover:bg-[#f5efe3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c]">{t("Reservar en línea", "Book online")}</a>
+                  <a href="tel:+522313120174" className="px-4 py-3 text-sm font-semibold uppercase tracking-wide text-[#101c3d] underline decoration-[#c9a84c] decoration-2 underline-offset-4">{t("O llámenos", "Or call us")}</a>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
-
-        <div className="mx-auto max-w-[700px] border-t border-primary-foreground/20 pt-7">
-          <p className="mb-5.5 text-[14px] font-bold tracking-[4px] text-gold">
-            {t(h.suite, hEn.suite)}
-          </p>
-          <div className="flex flex-wrap justify-center gap-8 text-[17px] text-primary-foreground/85">
-            <span>
-              <Users className="size-4 text-gold" aria-hidden="true" />{" "}
-              <b className="font-normal">{t(h.personas, hEn.personas)}</b>
-            </span>
-            {h.metros && (
-              <span>
-                <Maximize className="size-4 text-gold" aria-hidden="true" />{" "}
-                <b className="font-normal">{h.metros}</b>
-              </span>
-            )}
-          </div>
-          <p className="mt-4 text-[17px] text-primary-foreground/85">
-            <BedDouble className="size-4 text-gold" aria-hidden="true" />{" "}
-            <span>{t(h.detalle, hEn.detalle)}</span>
-          </p>
-          <p className="mt-5 text-[15px] text-gold">
-            {t("Tarifa vigente: consultar al hotel", "Current rate: contact the hotel")}
-          </p>
-          <a
-            href={h.link}
-            className="mt-6.5 block bg-gold px-5 py-[19px] text-center text-[14px] font-bold tracking-[3px] text-navy transition-colors hover:bg-primary-foreground"
-          >
-            {t("VER ESTA HABITACIÓN", "VIEW THIS ROOM")}
-          </a>
-        </div>
       </div>
+      {room ? (
+        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/70 p-3 sm:items-center sm:p-6" onClick={() => setSelected(null)} role="dialog" aria-modal="true" aria-label={room.nombre}>
+          <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white text-left shadow-2xl" onClick={(event) => event.stopPropagation()}>
+            <div className="relative">
+              <img src={room.foto} alt={room.nombre + " del Hotel Virreynal"} className="h-64 w-full object-cover sm:h-72" />
+              <button type="button" aria-label={t("Cerrar", "Close")} onClick={() => setSelected(null)} className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#101c3d] shadow-lg transition hover:bg-[#f5efe3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c]"><X className="h-6 w-6" /></button>
+            </div>
+            <div className="p-6 md:p-8">
+              <h3 className="font-display text-3xl text-[#101c3d] md:text-4xl">{room.nombre}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-neutral-600 md:text-base">{room.detalle}. {room.personas}.</p>
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-[#101c3d]">
+                <span className="inline-flex items-center gap-2"><Users className="h-5 w-5 text-[#c9a84c]" />{room.personas}</span>
+                <span className="inline-flex items-center gap-2"><BedDouble className="h-5 w-5 text-[#c9a84c]" />{room.detalle}</span>
+                {room.metros ? (<span className="inline-flex items-center gap-2"><Maximize className="h-5 w-5 text-[#c9a84c]" />{room.metros}</span>) : null}
+              </div>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {amenidades.map((amenidad) => (<span key={amenidad} className="rounded-full border border-[#c9a84c]/60 bg-[#f5efe3] px-3 py-1.5 text-xs font-semibold text-[#101c3d]">{amenidad}</span>))}
+              </div>
+              <p className="mt-6 text-lg font-semibold text-[#101c3d]">{t("Solicitar tarifa", "Request rate")}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <a href={whatsappUrl(room.nombre)} target="_blank" rel="noreferrer" className="bg-[#d97706] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#b45309] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#101c3d]">{t("Reservar", "Book")}</a>
+                <a href={bookingUrl} target="_blank" rel="noreferrer" className="bg-[#101c3d] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#1a2a57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c]">{t("Reservar en línea", "Book online")}</a>
+                <button type="button" onClick={() => setSelected(null)} className="border border-[#101c3d] px-7 py-3 text-sm font-semibold text-[#101c3d] transition hover:bg-[#f5efe3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c]">{t("Cerrar", "Close")}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }
