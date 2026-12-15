@@ -6,7 +6,7 @@ import { useSiteLanguage } from "@/lib/site-language";
 
 const navItems = [
   { to: "/", es: "Inicio", en: "Home" },
-  { to: "/habitaciones", es: "Habitaciones", en: "Rooms" },
+  { to: "/", hash: "habitaciones", es: "Habitaciones", en: "Rooms" },
   { to: "/galeria", es: "Galería", en: "Gallery" },
   { to: "/contacto", es: "Contacto", en: "Contact" },
 ] as const;
@@ -17,7 +17,7 @@ export function Header() {
   const { language, setLanguage, t } = useSiteLanguage();
   const isEnglish = language === "en";
   const nav = navItems.map((item) => ({
-    to: item.to,
+    to: item.to, hash: "hash" in item ? item.hash : undefined,
     label: isEnglish ? item.en : item.es,
   }));
   const [open, setOpen] = useState(false);
@@ -193,9 +193,9 @@ export function Header() {
         <nav className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-10">
           <ul className="border-t border-primary-foreground/15">
             {nav.map((n, i) => (
-              <li key={n.to}>
+              <li key={n.label}>
                 <Link
-                  to={n.to}
+                  to={n.to} hash={n.hash}
                   activeOptions={{ exact: true }}
                   tabIndex={open ? 0 : -1}
                   style={{ transitionDelay: open ? `${60 + i * 50}ms` : "0ms" }}
