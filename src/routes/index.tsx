@@ -5,7 +5,7 @@ import { HeroCarousel } from "@/components/site/hero-carousel";
 import { HotelHistory } from "@/components/site/hotel-history";
 import { LocationSection } from "@/components/site/location-section";
 import { BookingBar } from "@/components/site/booking-bar";
-import { RoomsCarousel } from "@/components/site/rooms-carousel";
+
 import { RoomsCarouselV2 } from "@/components/site/rooms-carousel-v2";
 import { TiltedGridHero } from "@/components/site/tilted-grid-hero";import { ServicesSection } from "@/components/site/services-section";import { FaqSection } from "@/components/site/faq-section";
 import { media } from "@/lib/media";
@@ -34,7 +34,7 @@ function Index() {
     <>
       <ChristmasScene />
       <HeroCarousel />
-      <BookingBar /><RoomsCarousel />
+      <BookingBar />
       <section className="relative h-[70vh] min-h-[480px] overflow-hidden md:h-[85vh]">
         <a
           href="#habitaciones"
