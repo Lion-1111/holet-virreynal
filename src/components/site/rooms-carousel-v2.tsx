@@ -13,7 +13,7 @@ const habitaciones = [
 ];
 
 const amenidades = ["Wi-Fi gratis", "TV de pantalla plana", "Desayuno gratuito", "Estacionamiento gratuito"];
-const bookingUrl = "https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html";
+const bookingUrl = "https://secure.booking.com/book.html?hotel_id=11157711";
 
 function whatsappUrl(nombre: string) {
   return "https://wa.me/522311380551?text=" + encodeURIComponent("Hola, quiero reservar la " + nombre + " en el Hotel Virreynal");
