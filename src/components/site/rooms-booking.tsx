@@ -1,19 +1,19 @@
-import { useState } from "react";
-import { BedDouble, Maximize, Users, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BedDouble, ChevronLeft, ChevronRight, Maximize, Users, X } from "lucide-react";
 import { virreynalRooms, type VirreynalRoom } from "@/lib/virreynal-catalog";
 
 export const bookingUrl = "https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html?sb_price_type=total#availability";
 export const waUrl = (name: string) => `https://wa.me/522311380551?text=${encodeURIComponent(`Hola, quiero reservar la ${name}.`)}`;
 
-export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClose: () => void }) {
+export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClose: () => void }) { const [photo, setPhoto] = useState(0); const photos = [room.img, ...(room.gallery ?? [])].filter((src): src is string => Boolean(src)); useEffect(() => setPhoto(0), [room.id]); const active = Math.min(photo, Math.max(photos.length - 1, 0)); const current = photos[active];
   return (
     <div className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-navy/80 px-4 pb-6 pt-24" onClick={onClose} role="dialog" aria-modal="true" aria-label={room.name}>
       <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white text-[#1d2733] shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="relative">
-          {room.img ? <img src={room.img} alt={room.name} className="h-64 w-full object-cover md:h-80" /> : <div className="flex h-64 w-full items-center justify-center bg-navy font-serif text-2xl text-gold md:h-80">Sin foto</div>}
+          {current ? <img src={current} alt={room.name} className="h-64 w-full object-cover md:h-80" /> : <div className="flex h-64 w-full items-center justify-center bg-navy font-serif text-2xl text-gold md:h-80">Sin foto</div>}
           <button type="button" onClick={onClose} aria-label="Cerrar" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-navy/80 text-white"><X className="h-5 w-5" /></button>
         </div>
-        <div className="p-5 md:p-7">
+        {photos.length > 1 && (<div className="flex items-center gap-2 bg-navy px-4 py-3"><button type="button" aria-label="Foto anterior" onClick={() => setPhoto((active - 1 + photos.length) % photos.length)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white"><ChevronLeft className="h-5 w-5" /></button>{photos.map((src, i) => (<button key={src} type="button" aria-label={i === 0 ? "Foto de las camas" : "Foto extra " + i} onClick={() => setPhoto(i)} className={"overflow-hidden rounded-lg border-2 " + (i === active ? "border-gold" : "border-transparent opacity-70")}><img src={src} alt="" className="h-14 w-20 object-cover" /></button>))}<button type="button" aria-label="Foto siguiente" onClick={() => setPhoto((active + 1) % photos.length)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white"><ChevronRight className="h-5 w-5" /></button><span className="ml-auto text-xs text-white/80">{active + 1} / {photos.length}</span></div>)}<div className="p-5 md:p-7">
           <p className="eyebrow text-gold">{room.number} · {room.surfaceM2} m²</p>
           <h3 className="mt-1 font-serif text-3xl">{room.name}</h3>
           <p className="mt-3 text-sm leading-relaxed text-[#1d2733]/75">{room.description}</p>
