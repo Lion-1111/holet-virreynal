@@ -44,7 +44,7 @@ export function BookingBar() {
       "&group_children=" +
       children +
       "&no_rooms=" +
-      rooms;
+      rooms + "&sb_price_type=total#availability";
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
