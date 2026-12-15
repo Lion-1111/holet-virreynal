@@ -28,7 +28,7 @@ export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClo
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={waUrl(room.name)} target="_blank" rel="noreferrer" className="eyebrow bg-gold px-6 py-3.5 text-center text-navy">Reservar por WhatsApp</a>
             <a href={bookingUrl} target="_blank" rel="noreferrer" className="eyebrow border border-navy/40 px-6 py-3.5 text-center text-navy">Reservar en línea</a>
-            <button type="button" onClick={onClose} className="eyebrow px-6 py-3.5 text-center text-[#1d2733]/70">Cerrar</button>
+            <a href="tel:+522313120174" className="eyebrow px-6 py-3.5 text-center text-[#1d2733]/70">O LLÁMENOS +52 231 312 0174</a><button type="button" onClick={onClose} className="eyebrow px-6 py-3.5 text-center text-[#1d2733]/70">Cerrar</button>
           </div>
         </div>
       </div>
@@ -60,7 +60,7 @@ export function RoomsBookingList() {
                   <button type="button" onClick={() => setSelected(room)} className="eyebrow bg-gold px-6 py-3.5 text-center text-navy">Ver detalles</button>
                   <a href={waUrl(room.name)} target="_blank" rel="noreferrer" className="eyebrow border border-gold/60 px-6 py-3.5 text-center text-gold">Reservar</a>
                   <a href={bookingUrl} target="_blank" rel="noreferrer" className="eyebrow border border-gold/60 px-6 py-3.5 text-center text-gold">Reservar en línea</a>
-                  <a href="tel:+522313120174" className="eyebrow px-2 py-3.5 text-center text-primary-foreground/80">O llámenos</a>
+                  <a href="tel:+522313120174" className="eyebrow px-2 py-3.5 text-center text-primary-foreground/80">O LLÁMENOS +52 231 312 0174</a>
                 </div>
               </div>
             </article>
