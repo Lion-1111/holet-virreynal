@@ -7,7 +7,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type TouchEvent as ReactTouchEvent,
 } from "react";
-import { Link } from "@tanstack/react-router";
+
 import { BedDouble, ChevronLeft, ChevronRight, Maximize, Users } from "lucide-react";
 import { virreynalRooms } from "@/lib/virreynal-catalog";
 
@@ -270,18 +270,18 @@ export function RoomsCarousel() {
         </div>
 
         <div className="mt-7 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center md:mt-9 md:gap-4">
-          <Link
-            to="/habitaciones"
-            className="eyebrow bg-gold px-8 py-3.5 text-center text-navy transition-colors duration-300 hover:bg-primary-foreground md:py-4"
+          <a
+            
+            href={`https://wa.me/522311380551?text=${encodeURIComponent(`Hola, quiero reservar la ${active.name}.`)}`} target="_blank" rel="noreferrer" className="eyebrow bg-gold px-8 py-3.5 text-center text-navy transition-colors duration-300 hover:bg-primary-foreground md:py-4"
           >
-            Ver esta habitación
-          </Link>
-          <Link
-            to="/habitaciones"
-            className="eyebrow border border-gold/50 px-8 py-3.5 text-center text-gold transition-colors duration-300 hover:border-gold hover:bg-gold/10 md:py-4"
+            Reservar por WhatsApp
+          </a>
+          <a
+            
+            href="https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html?sb_price_type=total#availability" target="_blank" rel="noreferrer" className="eyebrow border border-gold/50 px-8 py-3.5 text-center text-gold transition-colors duration-300 hover:border-gold hover:bg-gold/10 md:py-4"
           >
-            Ver todas las habitaciones
-          </Link>
+            Reservar en línea</a><a href="tel:+522313120174" className="eyebrow border border-gold/50 px-8 py-3.5 text-center text-gold transition-colors duration-300 hover:border-gold hover:bg-gold/10 md:py-4">O llámenos
+          </a>
         </div>
       </div>
     </div>
