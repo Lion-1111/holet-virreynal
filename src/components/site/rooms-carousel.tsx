@@ -9,7 +9,7 @@ import {
 } from "react";
 
 import { BedDouble, ChevronLeft, ChevronRight, Maximize, Users } from "lucide-react";
-import { virreynalRooms, type VirreynalRoom } from "@/lib/virreynal-catalog"; import { RoomDetailsModal } from "@/components/site/rooms-booking";
+import { roomPriceLabel, virreynalRooms, type VirreynalRoom } from "@/lib/virreynal-catalog"; import { RoomDetailsModal } from "@/components/site/rooms-booking";
 
 const AUTOPLAY_MS = 6000;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -189,6 +189,9 @@ export function RoomsCarousel() {
                 <span className="mx-auto mt-2 block h-px w-9 bg-gold md:mt-3" />
                 <p className="eyebrow mt-2 text-gold md:mt-3">
                   Hasta {room.guests} {room.guests === 1 ? "persona" : "personas"}
+                    </p>
+                    <p className="mt-2 font-display text-base leading-snug text-gold md:mt-3 md:text-xl">
+                      {roomPriceLabel(room)}
                 </p>
               </div>
             </div>
