@@ -4,9 +4,9 @@ import { useSiteLanguage } from "@/lib/site-language";
 const services = [
   {
     icon: Coffee,
-    title: "Desayuno americano",
+    title: "Desayuno gratuito",
     titleEn: "American breakfast",
-    text: "Empiece el día con un buen café bajo el tragaluz del patio.",
+    text: "Desayuno americano gratuito con café bajo el tragaluz del patio.",
     textEn: "Start the day with a good coffee under the patio skylight.",
   },
   {
@@ -49,7 +49,7 @@ const services = [
 export function ServicesSection() {
   const { t } = useSiteLanguage();
   return (
-    <section className="bg-white px-5 py-14 md:px-10 md:py-20">
+    <section id="servicios" className="scroll-mt-24 bg-white px-5 py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-6xl">
         <p className="text-center text-xs font-semibold uppercase tracking-[0.35em] text-[#c9a84c]">
           {t("Servicios", "Services")}
