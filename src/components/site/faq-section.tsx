@@ -2,14 +2,14 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { useSiteLanguage } from "@/lib/site-language";
 
-const faqs = [
+type FaqAction = { label: string; labelEn: string; href: string; external?: boolean }; type Faq = { question: string; questionEn: string; answer: string; answerEn: string; actions?: FaqAction[] }; const faqs: Faq[] = [
   {
     question: "¿Dónde está el hotel?",
     questionEn: "Where is the hotel?",
     answer:
       "Estamos en Av. Miguel Hidalgo 802, Centro, Teziutlán, Puebla, C.P. 73800, a 1 minuto a pie de la Catedral de Teziutlán.",
     answerEn:
-      "We are at Av. Miguel Hidalgo 802, Centro, Teziutlán, Puebla, C.P. 73800, a 1-minute walk from Teziutlán Cathedral.",
+      "We are at Av. Miguel Hidalgo 802, Centro, Teziutlán, Puebla, C.P. 73800, a 1-minute walk from Teziutlán Cathedral.", actions: [{ label: "Ir", labelEn: "Directions", href: "https://www.google.com/maps/dir/?api=1&destination=Av.+Miguel+Hidalgo+802,+Centro,+Teziutl%C3%A1n,+Puebla+73800", external: true }],
   },
   {
     question: "¿Tiene estacionamiento?",
@@ -43,7 +43,7 @@ const faqs = [
     answer:
       "Puede reservar por WhatsApp al +52 231 138 0551 o llamando al hotel al +52 231 312 0174.",
     answerEn:
-      "You can book by WhatsApp at +52 231 138 0551 or by calling the hotel at +52 231 312 0174.",
+      "You can book by WhatsApp at +52 231 138 0551 or by calling the hotel at +52 231 312 0174.", actions: [{ label: "Reservar ahora", labelEn: "Book now", href: "https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html", external: true }, { label: "WhatsApp", labelEn: "WhatsApp", href: "https://wa.me/522311380551?text=Hola%2C%20quiero%20reservar%20una%20habitaci%C3%B3n%20en%20el%20Hotel%20Virreynal", external: true }, { label: "Llamar", labelEn: "Call", href: "tel:+522313120174" }],
   },
 ];
 
@@ -82,8 +82,8 @@ export function FaqSection() {
                   />
                 </button>
                 {isOpen ? (
-                  <p className="px-5 pb-5 text-sm leading-relaxed text-neutral-600 md:px-6 md:text-base">
-                    {t(faq.answer, faq.answerEn)}
+                  <div className="px-5 pb-5 md:px-6"><p className="text-sm leading-relaxed text-neutral-600 md:text-base">
+                    {t(faq.answer, faq.answerEn)}</p>{faq.actions ? (<div className="mt-4 flex flex-wrap gap-2">{faq.actions.map((action, actionIndex) => (<a key={action.label} href={action.href} {...(action.external ? { target: "_blank", rel: "noreferrer" } : {})} className={actionIndex === 0 ? "bg-[#101c3d] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1a2a57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c]" : "border border-[#c9a84c] bg-white px-5 py-2.5 text-sm font-semibold text-[#101c3d] transition hover:bg-[#f5efe3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c]"}>{t(action.label, action.labelEn)}</a>))}</div>) : null}</div><p className="hidden">
                   </p>
                 ) : null}
               </article>
