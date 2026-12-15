@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ChevronDown, PhoneCall } from "lucide-react";
-import { hotel } from "@/lib/hotel";
+import { ChevronDown, MessageCircle } from "lucide-react";
+
 import { useSiteLanguage } from "@/lib/site-language";
 
 export function BookingBar() {
@@ -11,31 +11,31 @@ export function BookingBar() {
   const [adults, setAdults] = useState("2");
   const [children, setChildren] = useState("0");
   const [error, setError] = useState("");
-  const [errorField, setErrorField] = useState("");
+  const [errorField, setErrorField] = useState(""); const today = new Date().toLocaleDateString("en-CA"); function addDays(value: string, days: number) { const date = new Date(value + "T12:00:00"); date.setDate(date.getDate() + days); return date.toLocaleDateString("en-CA"); } const departureMin = arrival ? addDays(arrival, 1) : addDays(today, 1); function handleArrival(value: string) { setArrival(value); if (value) { setDeparture(addDays(value, 1)); } if (errorField === "llegada") { setError(""); setErrorField(""); } }
 
-  function reserveOnline() {
+  function validateDates() {
     if (!arrival) {
       setError(t("Por favor rellena el campo Llegada.", "Please fill in the Arrival field."));
       setErrorField("llegada");
       document.getElementById("llegada")?.focus();
-      return;
+      return false;
     }
-    if (!departure) {
+    if (arrival < today) { setError(t("La llegada no puede ser una fecha pasada. Por favor corrige el campo Llegada.", "Arrival cannot be a past date. Please correct the Arrival field.")); setErrorField("llegada"); document.getElementById("llegada")?.focus(); return false; } if (!departure) {
       setError(t("Por favor rellena el campo Salida.", "Please fill in the Departure field."));
       setErrorField("salida");
       document.getElementById("salida")?.focus();
-      return;
+      return false;
     }
     if (departure <= arrival) {
       setError(t("La salida debe ser después de la llegada. Por favor corrige el campo Salida.", "Departure must be after arrival. Please correct the Departure field."));
       setErrorField("salida");
       document.getElementById("salida")?.focus();
-      return;
+      return false;
     }
     setError("");
     setErrorField("");
-    const url =
-      "https://secure.booking.com/book.html?hotel_id=11157711&checkin=" +
+    return true; } function reserveOnline() { if (!validateDates()) return; const url =
+      "https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html?checkin=" +
       arrival +
       "&checkout=" +
       departure +
@@ -48,7 +48,7 @@ export function BookingBar() {
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
-  const labelClass = "mb-2 block text-sm font-semibold tracking-wide text-muted-foreground";
+  function reserveWhatsApp() { if (!validateDates()) return; const message = "Hola, quiero reservar. Llegada: " + arrival + ", Salida: " + departure + ", Habitaciones: " + rooms + ", Adultos: " + adults + ", Niños: " + children + "."; window.open("https://wa.me/522311380551?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer"); } const labelClass = "mb-2 block text-sm font-semibold tracking-wide text-muted-foreground";
   const fieldClass = "flex min-h-12 items-center border-b border-border bg-background px-3 transition-colors focus-within:border-gold";
   const inputClass = "h-12 w-full min-w-0 bg-transparent text-base text-foreground outline-none";
   const selectClass = "h-12 w-full min-w-0 appearance-none bg-transparent pr-8 text-base text-foreground outline-none";
@@ -61,21 +61,21 @@ export function BookingBar() {
             {t("Reserva tu estancia", "Reserve your stay")}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            {t("Elige tus fechas y huéspedes; reserva por teléfono o en línea.", "Choose your dates and guests; book by phone or online.")}
+            {t("Elige tus fechas y huéspedes; reserva por WhatsApp o en línea.", "Choose your dates and guests; book by phone or online.")}
           </p>
         </header>
         <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-6">
           <div className="min-w-0">
             <label htmlFor="llegada" className={labelClass}>{t("Llegada", "Arrival")}</label>
             <div className={fieldClass + (errorField === "llegada" ? " border-red-600" : "")}>
-              <input id="llegada" type="date" required value={arrival} onChange={(event) => setArrival(event.target.value)} className={inputClass} />
+              <input id="llegada" type="date" required value={arrival} min={today} onClick={(event) => event.currentTarget.showPicker?.()} onChange={(event) => handleArrival(event.target.value)} className={inputClass} />
             </div>
             {errorField === "llegada" ? <p className="mt-2 text-sm font-medium text-red-700">{error}</p> : null}
           </div>
           <div className="min-w-0">
             <label htmlFor="salida" className={labelClass}>{t("Salida", "Departure")}</label>
             <div className={fieldClass + (errorField === "salida" ? " border-red-600" : "")}>
-              <input id="salida" type="date" required min={arrival || undefined} value={departure} onChange={(event) => setDeparture(event.target.value)} className={inputClass} />
+              <input id="salida" type="date" required min={departureMin} onClick={(event) => event.currentTarget.showPicker?.()} value={departure} onChange={(event) => setDeparture(event.target.value)} className={inputClass} />
             </div>
             {errorField === "salida" ? <p className="mt-2 text-sm font-medium text-red-700">{error}</p> : null}
           </div>
@@ -114,11 +114,11 @@ export function BookingBar() {
           </div>
         </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <a href={hotel.phoneHref} className="flex min-h-16 w-full items-center justify-center gap-3 bg-[#101c3d] px-5 py-3 text-center font-semibold text-white shadow-lg transition hover:bg-[#1a2a57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2">
-            <PhoneCall className="h-5 w-5 shrink-0" />
-            <span>{t("Reservar por teléfono", "Book by phone")}</span>
-            <span className="text-sm font-medium opacity-80">{hotel.phone}</span>
-          </a>
+          <button type="button" onClick={reserveWhatsApp} className="flex min-h-16 w-full items-center justify-center gap-3 bg-[#101c3d] px-5 py-3 text-center font-semibold text-white shadow-lg transition hover:bg-[#1a2a57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2">
+            <MessageCircle className="h-5 w-5 shrink-0" />
+            <span>{t("Reservar por WhatsApp", "Book by WhatsApp")}</span>
+            <span className="text-sm font-medium opacity-80">+52 231 138 0551</span>
+          </button>
           <button type="button" onClick={reserveOnline} className="flex min-h-16 w-full items-center justify-center gap-3 bg-[#c9a84c] px-5 py-3 text-center font-semibold text-[#101c3d] shadow-lg transition hover:bg-[#b8973f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#101c3d] focus-visible:ring-offset-2">
             <span>{t("Reservar en línea", "Book online")}</span>
             <span className="text-sm font-medium opacity-80">Booking.com</span>
