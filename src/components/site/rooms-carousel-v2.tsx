@@ -8,8 +8,8 @@ const habitaciones = [
   { foto: media.habitacionQueen, nombre: "Habitación Queen", personas: "Hasta 2 personas", metros: "25 m²" as string | null, detalle: "1 cama Queen" },
   { foto: media.habitacionKing, nombre: "Habitación King", personas: "Hasta 2 personas", metros: "30 m²" as string | null, detalle: "1 cama King" },
   { foto: media.habitacionDeluxe, nombre: "Habitación Deluxe", personas: "Hasta 2 personas", metros: "60 m²" as string | null, detalle: "1 cama King" },
-  { foto: media.habitacionTriple, nombre: "Habitación Triple", personas: "Hasta 3 personas", metros: "30 m²" as string | null, detalle: "1 cama matrimonial y 1 individual" },
-  { foto: media.habitacionDuplex, nombre: "Suite Dúplex Familiar", personas: "Hasta 5 personas", metros: null as string | null, detalle: "Dos niveles" },
+  { foto: media.galeria11, nombre: "Habitación Triple", personas: "Hasta 3 personas", metros: "30 m²" as string | null, detalle: "1 cama matrimonial y 1 individual" },
+  { foto: media.suiteEstandarDosCamas, nombre: "Suite Dúplex Familiar", personas: "Hasta 5 personas", metros: null as string | null, detalle: "Dos niveles" },
 ];
 
 const amenidades = ["Wi-Fi gratis", "TV de pantalla plana", "Desayuno gratuito", "Estacionamiento gratuito"];
