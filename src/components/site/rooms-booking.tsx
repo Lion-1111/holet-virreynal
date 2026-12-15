@@ -10,7 +10,7 @@ export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClo
     <div className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-navy/80 px-4 pb-6 pt-24" onClick={onClose} role="dialog" aria-modal="true" aria-label={room.name}>
       <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white text-[#1d2733] shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="relative">
-          <img src={room.img} alt={room.name} className="h-64 w-full object-cover md:h-80" />
+          {room.img ? <img src={room.img} alt={room.name} className="h-64 w-full object-cover md:h-80" /> : <div className="flex h-64 w-full items-center justify-center bg-navy font-serif text-2xl text-gold md:h-80">Sin foto</div>}
           <button type="button" onClick={onClose} aria-label="Cerrar" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-navy/80 text-white"><X className="h-5 w-5" /></button>
         </div>
         <div className="p-5 md:p-7">
@@ -46,7 +46,7 @@ export function RoomsBookingList() {
         <div className="mt-10 flex flex-col gap-8">
           {virreynalRooms.map((room) => (
             <article key={room.id} className="overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10 md:grid md:grid-cols-2">
-              <img src={room.img} alt={room.name} className="h-64 w-full object-cover md:h-full md:min-h-[320px]" loading="lazy" />
+              {room.img ? <img src={room.img} alt={room.name} className="h-64 w-full object-cover md:h-full md:min-h-[320px]" loading="lazy" /> : <div className="flex h-64 w-full items-center justify-center bg-white/10 font-serif text-2xl text-gold md:h-full md:min-h-[320px]">Sin foto</div>}
               <div className="p-6 md:p-8">
                 <p className="eyebrow text-gold">{room.number}</p>
                 <h3 className="mt-1 font-serif text-3xl">{room.name}</h3>
