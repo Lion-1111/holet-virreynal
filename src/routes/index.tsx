@@ -6,7 +6,7 @@ import { HotelHistory } from "@/components/site/hotel-history";
 import { LocationSection } from "@/components/site/location-section";
 import { BookingBar } from "@/components/site/booking-bar";
 
-import { RoomsCarouselV2 } from "@/components/site/rooms-carousel-v2";
+import { RoomsCarousel } from "@/components/site/rooms-carousel";
 import { TiltedGridHero } from "@/components/site/tilted-grid-hero";import { ServicesSection } from "@/components/site/services-section";import { FaqSection } from "@/components/site/faq-section";
 import { media } from "@/lib/media";
 import { WelcomeToTeziutlan } from "@/components/site/welcome-to-teziutlan";
@@ -34,7 +34,7 @@ function Index() {
     <>
       <ChristmasScene />
       <HeroCarousel />
-      <BookingBar />
+      <BookingBar /><section id="habitaciones" className="scroll-mt-24"><RoomsCarousel /></section>
       <section className="relative h-[70vh] min-h-[480px] overflow-hidden md:h-[85vh]">
         <a
           href="#habitaciones"
@@ -94,7 +94,7 @@ function Index() {
         />
       </section>
 
-      <ServicesSection />      <RoomsCarouselV2 />
+      <ServicesSection />      
 
       <ExperiencesCarousel />
 
