@@ -8,7 +8,7 @@ export const waUrl = (name: string) => `https://wa.me/522311380551?text=${encode
 export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-navy/80 px-4 pb-6 pt-24" onClick={onClose} role="dialog" aria-modal="true" aria-label={room.name}>
-      <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white text-ink shadow-2xl" onClick={(e) => e.stopPropagation()}>
+      <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white text-[#1d2733] shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="relative">
           <img src={room.img} alt={room.name} className="h-64 w-full object-cover md:h-80" />
           <button type="button" onClick={onClose} aria-label="Cerrar" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-navy/80 text-white"><X className="h-5 w-5" /></button>
@@ -16,7 +16,7 @@ export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClo
         <div className="p-5 md:p-7">
           <p className="eyebrow text-gold">{room.number} · {room.surfaceM2} m²</p>
           <h3 className="mt-1 font-serif text-3xl">{room.name}</h3>
-          <p className="mt-3 text-sm leading-relaxed text-ink/75">{room.description}</p>
+          <p className="mt-3 text-sm leading-relaxed text-[#1d2733]/75">{room.description}</p>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             <span className="inline-flex items-center gap-2"><Users className="h-4 w-4 text-gold" />{room.guests} {room.guests === 1 ? "persona" : "personas"}</span>
             <span className="inline-flex items-center gap-2"><BedDouble className="h-4 w-4 text-gold" />{room.bedType}</span>
@@ -28,7 +28,7 @@ export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClo
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={waUrl(room.name)} target="_blank" rel="noreferrer" className="eyebrow bg-gold px-6 py-3.5 text-center text-navy">Reservar por WhatsApp</a>
             <a href={bookingUrl} target="_blank" rel="noreferrer" className="eyebrow border border-navy/40 px-6 py-3.5 text-center text-navy">Reservar en línea</a>
-            <button type="button" onClick={onClose} className="eyebrow px-6 py-3.5 text-center text-ink/70">Cerrar</button>
+            <button type="button" onClick={onClose} className="eyebrow px-6 py-3.5 text-center text-[#1d2733]/70">Cerrar</button>
           </div>
         </div>
       </div>
