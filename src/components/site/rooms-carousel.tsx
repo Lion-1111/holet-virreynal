@@ -280,7 +280,7 @@ export function RoomsCarousel() {
             
             href="https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html?sb_price_type=total#availability" target="_blank" rel="noreferrer" className="eyebrow border border-gold/50 px-8 py-3.5 text-center text-gold transition-colors duration-300 hover:border-gold hover:bg-gold/10 md:py-4"
           >
-            Reservar en línea</a><button type="button" onClick={() => setDetails(active)} className="eyebrow border border-gold/50 px-8 py-3.5 text-center text-gold transition-colors duration-300 hover:border-gold hover:bg-gold/10 md:py-4">Ver detalles</button><a href="tel:+522313120174" className="eyebrow border border-gold/50 px-8 py-3.5 text-center text-gold transition-colors duration-300 hover:border-gold hover:bg-gold/10 md:py-4">O llámenos</a>{details ? <RoomDetailsModal room={details} onClose={() => setDetails(null)} /> : null}<a className="hidden">
+            Reservar en línea</a><button type="button" onClick={() => setDetails(active)} className="eyebrow border border-gold/50 px-8 py-3.5 text-center text-gold transition-colors duration-300 hover:border-gold hover:bg-gold/10 md:py-4">Ver detalles</button><a href="tel:+522313120174" className="eyebrow border border-gold/50 px-8 py-3.5 text-center text-gold transition-colors duration-300 hover:border-gold hover:bg-gold/10 md:py-4">O LLÁMENOS +52 231 312 0174</a>{details ? <RoomDetailsModal room={details} onClose={() => setDetails(null)} /> : null}<a className="hidden">
           </a>
         </div>
       </div>
