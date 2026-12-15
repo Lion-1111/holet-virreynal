@@ -34,7 +34,7 @@ function Index() {
     <>
       <ChristmasScene />
       <HeroCarousel />
-      <BookingBar />
+      <BookingBar /><RoomsCarousel />
       <section className="relative h-[70vh] min-h-[480px] overflow-hidden md:h-[85vh]">
         <a
           href="#habitaciones"
