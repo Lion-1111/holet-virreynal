@@ -9,7 +9,7 @@ import {
 } from "react";
 
 import { BedDouble, ChevronLeft, ChevronRight, Maximize, Users } from "lucide-react";
-import { virreynalRooms } from "@/lib/virreynal-catalog";
+import { virreynalRooms, type VirreynalRoom } from "@/lib/virreynal-catalog"; import { RoomDetailsModal } from "@/components/site/rooms-booking";
 
 const AUTOPLAY_MS = 6000;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -30,7 +30,7 @@ const cardBase: CSSProperties = {
 };
 
 export function RoomsCarousel() {
-  const [current, setCurrent] = useState(0);
+  const [current, setCurrent] = useState(0); const [details, setDetails] = useState<VirreynalRoom | null>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const touchStartX = useRef(0);
