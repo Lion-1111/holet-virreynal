@@ -27,7 +27,7 @@ type FaqAction = { label: string; labelEn: string; href: string; external?: bool
     question: "¿Tiene restaurante y desayuno?",
     questionEn: "Is there a restaurant and breakfast?",
     answer:
-      "Sí, contamos con restaurante y bar, y desayuno americano con café bajo el tragaluz del patio.",
+      "Sí, contamos con restaurante y bar, y desayuno americano gratuito con café bajo el tragaluz del patio.",
     answerEn:
       "Yes, we have a restaurant and bar, and an American breakfast with coffee under the patio skylight.",
   },
@@ -41,7 +41,7 @@ type FaqAction = { label: string; labelEn: string; href: string; external?: bool
     question: "¿Cómo reservo?",
     questionEn: "How do I book?",
     answer:
-      "Puede reservar por WhatsApp al +52 231 138 0551 o llamando al hotel al +52 231 312 0174.",
+      "Reserve en línea en Booking (con cancelación gratuita en las tarifas que lo indican), por WhatsApp al +52 231 138 0551 o llamando al hotel al +52 231 312 0174.",
     answerEn:
       "You can book by WhatsApp at +52 231 138 0551 or by calling the hotel at +52 231 312 0174.", actions: [{ label: "Reservar ahora", labelEn: "Book now", href: "https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html", external: true }, { label: "WhatsApp", labelEn: "WhatsApp", href: "https://wa.me/522311380551?text=Hola%2C%20quiero%20reservar%20una%20habitaci%C3%B3n%20en%20el%20Hotel%20Virreynal", external: true }, { label: "Llamar", labelEn: "Call", href: "tel:+522313120174" }],
   },
@@ -51,7 +51,7 @@ export function FaqSection() {
   const { t } = useSiteLanguage();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   return (
-    <section className="border-y border-[#c9a84c]/40 bg-[#f5efe3] px-5 py-14 md:px-10 md:py-20">
+    <section id="preguntas" className="scroll-mt-24 border-y border-[#c9a84c]/40 bg-[#f5efe3] px-5 py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-3xl">
         <p className="text-center text-xs font-semibold uppercase tracking-[0.35em] text-[#c9a84c]">
           {t("Preguntas frecuentes", "Frequently asked questions")}
