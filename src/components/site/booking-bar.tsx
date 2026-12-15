@@ -117,7 +117,7 @@ export function BookingBar() {
           <button type="button" onClick={reserveWhatsApp} className="flex min-h-16 w-full items-center justify-center gap-3 bg-[#101c3d] px-5 py-3 text-center font-semibold text-white shadow-lg transition hover:bg-[#1a2a57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2">
             <MessageCircle className="h-5 w-5 shrink-0" />
             <span>{t("Reservar por WhatsApp", "Book by WhatsApp")}</span>
-            <span className="text-sm font-medium opacity-80">+52 231 138 0551</span>
+            
           </button>
           <button type="button" onClick={reserveOnline} className="flex min-h-16 w-full items-center justify-center gap-3 bg-[#c9a84c] px-5 py-3 text-center font-semibold text-[#101c3d] shadow-lg transition hover:bg-[#b8973f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#101c3d] focus-visible:ring-offset-2">
             <span>{t("Reservar en línea", "Book online")}</span>
