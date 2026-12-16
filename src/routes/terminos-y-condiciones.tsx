@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage, type LegalSection } from "@/components/site/legal-page";
-import { hotel } from "@/lib/media";
+import { media } from "@/lib/media";
 
 const sections: LegalSection[] = [
   {
@@ -148,8 +148,8 @@ function TerminosYCondicionesPage() {
       eyebrow="Información legal"
       title="Términos y condiciones"
       lead="Condiciones de reserva y estancia en Hotel Suites Virreynal, en Teziutlán, Puebla."
-      image={hotel.lobby}
-      imageAlt="Recepción y vestíbulo de Hotel Suites Virreynal"
+      image={media.fachada}
+      imageAlt="Fachada de Hotel Suites Virreynal"
       sections={sections}
       relatedHref="/aviso-de-privacidad"
       relatedLabel="Ver aviso de privacidad"

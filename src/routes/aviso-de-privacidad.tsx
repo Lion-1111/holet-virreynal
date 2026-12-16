@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage, type LegalSection } from "@/components/site/legal-page";
-import { hotel } from "@/lib/media";
+import { media } from "@/lib/media";
 
 const sections: LegalSection[] = [
   {
@@ -139,8 +139,8 @@ function AvisoDePrivacidadPage() {
       eyebrow="Privacidad"
       title="Aviso de privacidad"
       lead="Cómo tratamos y protegemos sus datos personales en Hotel Suites Virreynal, conforme a la LFPDPPP."
-      image={hotel.lobby}
-      imageAlt="Recepción y vestíbulo de Hotel Suites Virreynal"
+      image={media.fachada}
+      imageAlt="Fachada de Hotel Suites Virreynal"
       sections={sections}
       relatedHref="/terminos-y-condiciones"
       relatedLabel="Ver términos y condiciones"
