@@ -9,7 +9,7 @@ import {
 } from "react";
 
 import { BedDouble, ChevronLeft, ChevronRight, Maximize, Users } from "lucide-react";
-import { roomPriceLabel, virreynalRooms, type VirreynalRoom } from "@/lib/virreynal-catalog"; import { RoomDetailsModal } from "@/components/site/rooms-booking";
+import { roomPriceLabel, virreynalRooms, type VirreynalRoom } from "@/lib/virreynal-catalog"; import { LegalAcceptance } from "@/components/site/legal-acceptance"; import { RoomDetailsModal, waUrl } from "@/components/site/rooms-booking";
 
 const AUTOPLAY_MS = 6000;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -30,7 +30,7 @@ const cardBase: CSSProperties = {
 };
 
 export function RoomsCarousel() {
-  const [current, setCurrent] = useState(0); const [details, setDetails] = useState<VirreynalRoom | null>(null);
+  const [current, setCurrent] = useState(0); const [details, setDetails] = useState<VirreynalRoom | null>(null); const [legalAccepted, setLegalAccepted] = useState(false); const [legalError, setLegalError] = useState(false); const guardLegal = (event: { preventDefault: () => void }) => { if (!legalAccepted) { event.preventDefault(); setLegalError(true); } };
   const [isHovered, setIsHovered] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const touchStartX = useRef(0);
@@ -272,16 +272,16 @@ export function RoomsCarousel() {
           </span>
         </div>
 
-        <div className="mt-7 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center md:mt-9 md:gap-4">
+        <LegalAcceptance id="legal-carousel" dark checked={legalAccepted} onChange={(value) => { setLegalAccepted(value); if (value) setLegalError(false); }} error={legalError} className="mt-7 w-full max-w-xl" /><div className="mt-5 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center md:mt-9 md:gap-4">
           <a
             
-            href={`https://wa.me/522311380551?text=${encodeURIComponent(`Hola, quiero reservar la ${active.name}.`)}`} target="_blank" rel="noreferrer" className="eyebrow bg-gold px-8 py-3.5 text-center text-navy transition-colors duration-300 hover:bg-primary-foreground md:py-4"
+            href={waUrl(active)} onClick={guardLegal} target="_blank" rel="noreferrer" className="eyebrow bg-gold px-8 py-3.5 text-center text-navy transition-colors duration-300 hover:bg-primary-foreground md:py-4"
           >
             Reservar por WhatsApp
           </a>
           <a
             
-            href="https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html?sb_price_type=total#availability" target="_blank" rel="noreferrer" className="eyebrow border border-gold/50 px-8 py-3.5 text-center text-gold transition-colors duration-300 hover:border-gold hover:bg-gold/10 md:py-4"
+            href="https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html?sb_price_type=total#availability" onClick={guardLegal} target="_blank" rel="noreferrer" className="eyebrow border border-gold/50 px-8 py-3.5 text-center text-gold transition-colors duration-300 hover:border-gold hover:bg-gold/10 md:py-4"
           >
             Reservar en línea</a><button type="button" onClick={() => setDetails(active)} className="eyebrow border border-gold/50 px-8 py-3.5 text-center text-gold transition-colors duration-300 hover:border-gold hover:bg-gold/10 md:py-4">Ver detalles</button><a href="tel:+522313120174" className="eyebrow border border-gold/50 px-8 py-3.5 text-center text-gold transition-colors duration-300 hover:border-gold hover:bg-gold/10 md:py-4">O LLÁMENOS +52 231 312 0174</a>{details ? <RoomDetailsModal room={details} onClose={() => setDetails(null)} /> : null}<a className="hidden">
           </a>

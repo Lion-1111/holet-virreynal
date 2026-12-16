@@ -1,4 +1,4 @@
-import { useSiteLanguage } from "@/lib/language";
+import { useSiteLanguage } from "@/lib/site-language";
 
 type LegalAcceptanceProps = {
   id: string;

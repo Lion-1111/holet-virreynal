@@ -30,9 +30,9 @@ describe("BookingBar", () => {
   it("keeps reservation and front-desk calls clearly separated", () => {
     renderBookingComponents();
 
-    expect(screen.getByRole("link", { name: /Reservar por teléfono/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Reservar ahora/ })).toHaveAttribute(
       "href",
-      "tel:+522311380551",
+      "https://wa.me/522311380551?text=Hola%2C%20quiero%20reservar%20una%20habitaci%C3%B3n%20en%20Hotel%20%26%20Suites%20Virreynal.%20%C2%BFMe%20confirman%20disponibilidad%20y%20tarifa%3F",
     );
     const frontDeskLinks = screen.getAllByRole("link", { name: "+52 231 312 0174" });
     expect(frontDeskLinks.length).toBeGreaterThan(0);
@@ -61,9 +61,9 @@ describe("BookingBar", () => {
     ).toBeInTheDocument();
     expect(screen.getByLabelText("Arrival")).toBeInTheDocument();
     expect(screen.getByLabelText("Children")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Reserve by phone/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Reserve your stay/ })).toHaveAttribute(
       "href",
-      "tel:+522311380551",
+      "https://wa.me/522311380551?text=Hola%2C%20quiero%20reservar%20una%20habitaci%C3%B3n%20en%20Hotel%20%26%20Suites%20Virreynal.%20%C2%BFMe%20confirman%20disponibilidad%20y%20tarifa%3F",
     );
     expect(screen.getByRole("link", { name: "View rooms" })).toHaveAttribute(
       "href",

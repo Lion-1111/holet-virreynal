@@ -5,7 +5,7 @@ export const hotel = {
   phone: "+52 231 312 0174",
   phoneHref: "tel:+522313120174",
   reservationPhone: "+52 231 138 0551",
-  reservationPhoneHref: "tel:+522311380551",
+  reservationPhoneHref: "tel:+522311380551", reservationWhatsAppHref: "https://wa.me/522311380551?text=Hola%2C%20quiero%20reservar%20una%20habitaci%C3%B3n%20en%20Hotel%20%26%20Suites%20Virreynal.%20%C2%BFMe%20confirman%20disponibilidad%20y%20tarifa%3F",
   phone2: "(231) 312 24 84",
   phone2Href: "tel:+522313122484",
   email: "hotelsuitesvirreynal@hotmail.com",
