@@ -5,7 +5,7 @@ import { roomPriceLabel, virreynalRooms, type VirreynalRoom } from "@/lib/virrey
 export const bookingUrl = "https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html?sb_price_type=total#availability";
 export const waUrl = (room: VirreynalRoom) => `https://wa.me/522311380551?text=${encodeURIComponent(`Hola, quiero reservar la ${room.name} (${room.guests} ${room.guests === 1 ? "persona" : "personas"} · ${room.bedType}). ¿Me confirman disponibilidad y tarifa?`)}`;
 
-export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClose: () => void }) { const [photo, setPhoto] = useState(0); const [legalAccepted, setLegalAccepted] = useState(false); const [legalError, setLegalError] = useState(false); const guardLegal = (event: { preventDefault: () => void }) => { if (!legalAccepted) { event.preventDefault(); setLegalError(true); } }; const photos = [room.img, ...(room.gallery ?? [])].filter((src): src is string => Boolean(src)); useEffect(() => { setPhoto(0); setLegalAccepted(false); setLegalError(false); }, [room.id]); const active = Math.min(photo, Math.max(photos.length - 1, 0)); const current = photos[active];
+export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClose: () => void }) { const [photo, setPhoto] = useState(0); const [legalAccepted, setLegalAccepted] = useState(false); const [legalError, setLegalError] = useState(false); const guardLegal = (event: { preventDefault: () => void }, href: string) => { event.preventDefault(); if (!legalAccepted) { setLegalError(true); return; } window.open(href, "_blank", "noopener,noreferrer"); }; const photos = [room.img, ...(room.gallery ?? [])].filter((src): src is string => Boolean(src)); useEffect(() => { setPhoto(0); setLegalAccepted(false); setLegalError(false); }, [room.id]); const active = Math.min(photo, Math.max(photos.length - 1, 0)); const current = photos[active];
   return (
     <div className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-navy/80 px-4 pb-6 pt-24" onClick={onClose} role="dialog" aria-modal="true" aria-label={room.name}>
       <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white text-[#1d2733] shadow-2xl" onClick={(e) => e.stopPropagation()}>
@@ -27,8 +27,8 @@ export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClo
           </div>
           <p className="mt-5 border-t border-gold/50 pt-4 font-serif text-2xl text-navy">{roomPriceLabel(room)}</p><LegalAcceptance id={`legal-modal-${room.id}`} checked={legalAccepted} onChange={(value) => { setLegalAccepted(value); if (value) setLegalError(false); }} error={legalError} compact className="mt-5" />
                   <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a href={waUrl(room)} onClick={guardLegal} target="_blank" rel="noreferrer" className="eyebrow bg-gold px-6 py-3.5 text-center text-navy">Reservar por WhatsApp</a>
-            <a href={bookingUrl} onClick={guardLegal} target="_blank" rel="noreferrer" className="eyebrow border border-navy/40 px-6 py-3.5 text-center text-navy">Reservar en línea</a>
+            <a href={waUrl(room)} onClick={(event) => guardLegal(event, waUrl(room))} target="_blank" rel="noreferrer" className="eyebrow bg-gold px-6 py-3.5 text-center text-navy">Reservar por WhatsApp</a>
+            <a href={bookingUrl} onClick={(event) => guardLegal(event, bookingUrl)} target="_blank" rel="noreferrer" className="eyebrow border border-navy/40 px-6 py-3.5 text-center text-navy">Reservar en línea</a>
             <a href="tel:+522313120174" className="eyebrow px-6 py-3.5 text-center text-[#1d2733]/70">O LLÁMENOS +52 231 312 0174</a><button type="button" onClick={onClose} className="eyebrow px-6 py-3.5 text-center text-[#1d2733]/70">Cerrar</button>
           </div>
         </div>
