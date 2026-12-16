@@ -90,6 +90,14 @@ export function Footer() {
       </div>
       <div className="border-t border-primary-foreground/10 py-6 text-center text-xs text-primary-foreground/50">
         © {new Date().getFullYear()} {hotel.name} · {hotel.city}
+        <nav className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label={t("Información legal", "Legal information")}>
+          <Link to="/aviso-de-privacidad" className="hover:text-gold">
+            {t("Aviso de privacidad", "Privacy notice")}
+          </Link>
+          <Link to="/terminos-y-condiciones" className="hover:text-gold">
+            {t("Términos y condiciones", "Terms and conditions")}
+          </Link>
+        </nav>
       </div>
     </footer>
   );
