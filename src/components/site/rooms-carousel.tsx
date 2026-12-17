@@ -9,7 +9,7 @@ import {
 } from "react";
 
 import { BedDouble, ChevronLeft, ChevronRight, Maximize, Users } from "lucide-react";
-import { roomPriceLabel, virreynalRooms, type VirreynalRoom } from "@/lib/virreynal-catalog";
+import { virreynalRooms, type VirreynalRoom } from "@/lib/virreynal-catalog";
 import { LegalAcceptance } from "@/components/site/legal-acceptance";
 import { RoomDetailsModal, waUrl } from "@/components/site/rooms-booking";
 
@@ -183,7 +183,7 @@ export function RoomsCarousel() {
                 src={room.img ?? undefined}
                 alt={room.name}
                 loading={index === 0 ? "eager" : "lazy"}
-                className="absolute inset-x-0 top-0 h-[calc(100%-4rem)] w-full object-cover"
+                className="absolute inset-x-0 top-0 h-full w-full object-cover"
               />
               {room.img ? null : (
                 <div className="absolute inset-0 flex items-center justify-center bg-navy font-serif text-2xl text-gold">
@@ -191,13 +191,10 @@ export function RoomsCarousel() {
                 </div>
               )}
               <span className="hidden" />
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-[calc(100%-4rem)] bg-linear-to-t from-navy/95 via-navy/25 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-linear-to-t from-navy/95 via-navy/25 to-transparent" />
 
-              <div className="absolute inset-x-0 bottom-0 flex h-16 items-center justify-center bg-navy px-4 text-center">
-                <p className="text-base font-semibold text-gold-light">{roomPriceLabel(room)}</p>
-              </div>
               <div
-                className="absolute inset-x-0 bottom-16 p-4 text-center transition-all duration-500 md:p-5"
+                className="absolute inset-x-0 bottom-0 p-4 text-center transition-all duration-500 md:p-5"
                 style={{
                   opacity: isCenter ? 1 : 0,
                   transform: isCenter ? "translateY(0)" : "translateY(14px)",

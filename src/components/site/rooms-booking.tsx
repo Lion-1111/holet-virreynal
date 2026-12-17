@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { BedDouble, ChevronLeft, ChevronRight, Maximize, Users, X } from "lucide-react";
-import { roomPriceLabel, virreynalRooms, type VirreynalRoom } from "@/lib/virreynal-catalog"; import { LegalAcceptance } from "@/components/site/legal-acceptance";
+import { virreynalRooms, type VirreynalRoom } from "@/lib/virreynal-catalog"; import { LegalAcceptance } from "@/components/site/legal-acceptance";
 
 export const bookingUrl = "https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html?sb_price_type=total#availability";
 export const waUrl = (room: VirreynalRoom) => `https://wa.me/522311380551?text=${encodeURIComponent(`Hola, quiero reservar la ${room.name} (${room.guests} ${room.guests === 1 ? "persona" : "personas"} · ${room.bedType}). ¿Me confirman disponibilidad y tarifa?`)}`;
@@ -25,7 +25,7 @@ export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClo
           <div className="mt-5 flex flex-wrap gap-2">
             {room.amenities.map((a) => (<span key={a} className="rounded-full border border-gold/50 px-3 py-1 text-xs">{a}</span>))}
           </div>
-          <p className="mt-5 border-t border-gold/50 pt-4 font-serif text-2xl text-navy">{roomPriceLabel(room)}</p><LegalAcceptance id={`legal-modal-${room.id}`} checked={legalAccepted} onChange={(value) => { setLegalAccepted(value); if (value) setLegalError(false); }} error={legalError} compact className="mt-5" />
+          <LegalAcceptance id={`legal-modal-${room.id}`} checked={legalAccepted} onChange={(value) => { setLegalAccepted(value); if (value) setLegalError(false); }} error={legalError} compact className="mt-5" />
                   <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={waUrl(room)} onClick={(event) => guardLegal(event, waUrl(room))} target="_blank" rel="noreferrer" className="eyebrow bg-gold px-6 py-3.5 text-center text-navy">Reservar por WhatsApp</a>
             <a href={bookingUrl} onClick={(event) => guardLegal(event, bookingUrl)} target="_blank" rel="noreferrer" className="eyebrow border border-navy/40 px-6 py-3.5 text-center text-navy">Reservar en línea</a>
@@ -45,7 +45,7 @@ export function RoomsBookingList() {
         <p className="eyebrow text-center text-gold">Habitaciones</p>
         <h2 className="mt-2 text-center font-serif text-4xl md:text-5xl">Duerme en el centro de Teziutlán</h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-relaxed text-primary-foreground/75">
-            Precios de referencia por noche, sin impuestos (16% IVA + 3% impuesto municipal); pueden variar según fecha y ocupación. Desayuno americano incluido.
+            Desayuno americano incluido.
           </p>
           <div className="mt-10 flex flex-col gap-8">
           {virreynalRooms.map((room) => (
@@ -60,7 +60,7 @@ export function RoomsBookingList() {
                   <span className="inline-flex items-center gap-2"><BedDouble className="h-4 w-4 text-gold" />{room.bedType}</span>
                   <span className="inline-flex items-center gap-2"><Maximize className="h-4 w-4 text-gold" />{room.surfaceM2} m²</span>
                 </div>
-                <p className="mt-5 border-t border-gold/30 pt-4 font-serif text-2xl text-gold">{roomPriceLabel(room)}</p><LegalAcceptance id={`legal-room-${room.id}`} dark compact checked={legalAccepted} onChange={(value) => { setLegalAccepted(value); if (value) setLegalErrorRoom(null); }} error={legalErrorRoom === room.id} className="mt-5" />
+                <LegalAcceptance id={`legal-room-${room.id}`} dark compact checked={legalAccepted} onChange={(value) => { setLegalAccepted(value); if (value) setLegalErrorRoom(null); }} error={legalErrorRoom === room.id} className="mt-5" />
                   <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <button type="button" onClick={() => setSelected(room)} className="eyebrow bg-gold px-6 py-3.5 text-center text-navy">Ver detalles</button>
                   <a href={waUrl(room)} onClick={guardLegal(room.id)} target="_blank" rel="noreferrer" className="eyebrow border border-gold/60 px-6 py-3.5 text-center text-gold">Reservar por WhatsApp</a>
