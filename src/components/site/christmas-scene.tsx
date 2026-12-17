@@ -175,7 +175,7 @@ export function ChristmasScene(): ReactElement | null {
       <img src={SCENE_BACKGROUND} className="scene-background" alt="" aria-hidden="true" />
       <Snow paused={false} enabled />
       <div className="scene-header">
-        <span className="hotel-label">HOTEL &amp; SUITES</span>
+        <span className="hotel-label">HOTEL SUITES</span>
       </div>
       <div className="identity-stage">
         <div className="logo-stage">
