@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { BedDouble, ChevronLeft, ChevronRight, Maximize, Users, X } from "lucide-react";
-import { virreynalRooms, type VirreynalRoom } from "@/lib/virreynal-catalog"; import { LegalAcceptance } from "@/components/site/legal-acceptance";
+import { virreynalRooms, type VirreynalRoom } from "@/lib/virreynal-catalog";
 
 export const bookingUrl = "https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html?sb_price_type=total#availability";
 export const waUrl = (room: VirreynalRoom) => `https://wa.me/522311380551?text=${encodeURIComponent(`Hola, quiero reservar la ${room.name} (${room.guests} ${room.guests === 1 ? "persona" : "personas"} · ${room.bedType}). ¿Me confirman disponibilidad y tarifa?`)}`;
 
-export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClose: () => void }) { const [photo, setPhoto] = useState(0); const [legalAccepted, setLegalAccepted] = useState(false); const [legalError, setLegalError] = useState(false); const guardLegal = (event: { preventDefault: () => void }, href: string) => { event.preventDefault(); if (!legalAccepted) { setLegalError(true); return; } window.open(href, "_blank", "noopener,noreferrer"); }; const photos = [room.img, ...(room.gallery ?? [])].filter((src): src is string => Boolean(src)); useEffect(() => { setPhoto(0); setLegalAccepted(false); setLegalError(false); }, [room.id]); const active = Math.min(photo, Math.max(photos.length - 1, 0)); const current = photos[active];
+export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClose: () => void }) { const [photo, setPhoto] = useState(0); const photos = [room.img, ...(room.gallery ?? [])].filter((src): src is string => Boolean(src)); useEffect(() => { setPhoto(0); }, [room.id]); const active = Math.min(photo, Math.max(photos.length - 1, 0)); const current = photos[active];
   return (
     <div className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-navy/80 px-4 pb-6 pt-24" onClick={onClose} role="dialog" aria-modal="true" aria-label={room.name}>
       <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white text-[#1d2733] shadow-2xl" onClick={(e) => e.stopPropagation()}>
@@ -25,10 +25,9 @@ export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClo
           <div className="mt-5 flex flex-wrap gap-2">
             {room.amenities.map((a) => (<span key={a} className="rounded-full border border-gold/50 px-3 py-1 text-xs">{a}</span>))}
           </div>
-          <LegalAcceptance id={`legal-modal-${room.id}`} checked={legalAccepted} onChange={(value) => { setLegalAccepted(value); if (value) setLegalError(false); }} error={legalError} compact className="mt-5" />
                   <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a href={waUrl(room)} onClick={(event) => guardLegal(event, waUrl(room))} target="_blank" rel="noreferrer" className="eyebrow bg-gold px-6 py-3.5 text-center text-navy">Reservar por WhatsApp</a>
-            <a href={bookingUrl} onClick={(event) => guardLegal(event, bookingUrl)} target="_blank" rel="noreferrer" className="eyebrow border border-navy/40 px-6 py-3.5 text-center text-navy">Reservar en línea</a>
+            <a href={waUrl(room)} target="_blank" rel="noreferrer" className="eyebrow bg-gold px-6 py-3.5 text-center text-navy">Reservar por WhatsApp</a>
+            <a href={bookingUrl} target="_blank" rel="noreferrer" className="eyebrow border border-navy/40 px-6 py-3.5 text-center text-navy">Reservar en línea</a>
             <a href="tel:+522313120174" className="eyebrow px-6 py-3.5 text-center text-[#1d2733]/70">O LLÁMENOS +52 231 312 0174</a><button type="button" onClick={onClose} className="eyebrow px-6 py-3.5 text-center text-[#1d2733]/70">Cerrar</button>
           </div>
         </div>
@@ -38,7 +37,7 @@ export function RoomDetailsModal({ room, onClose }: { room: VirreynalRoom; onClo
 }
 
 export function RoomsBookingList() {
-  const [selected, setSelected] = useState<VirreynalRoom | null>(null); const [legalAccepted, setLegalAccepted] = useState(false); const [legalErrorRoom, setLegalErrorRoom] = useState<string | null>(null); const guardLegal = (roomId: string) => (event: { preventDefault: () => void }) => { if (!legalAccepted) { event.preventDefault(); setLegalErrorRoom(roomId); } };
+  const [selected, setSelected] = useState<VirreynalRoom | null>(null);
   return (
     <section className="bg-navy px-5 py-14 text-primary-foreground md:px-10 md:py-20">
       <div className="mx-auto max-w-5xl">
@@ -60,11 +59,10 @@ export function RoomsBookingList() {
                   <span className="inline-flex items-center gap-2"><BedDouble className="h-4 w-4 text-gold" />{room.bedType}</span>
                   <span className="inline-flex items-center gap-2"><Maximize className="h-4 w-4 text-gold" />{room.surfaceM2} m²</span>
                 </div>
-                <LegalAcceptance id={`legal-room-${room.id}`} dark compact checked={legalAccepted} onChange={(value) => { setLegalAccepted(value); if (value) setLegalErrorRoom(null); }} error={legalErrorRoom === room.id} className="mt-5" />
                   <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <button type="button" onClick={() => setSelected(room)} className="eyebrow bg-gold px-6 py-3.5 text-center text-navy">Ver detalles</button>
-                  <a href={waUrl(room)} onClick={guardLegal(room.id)} target="_blank" rel="noreferrer" className="eyebrow border border-gold/60 px-6 py-3.5 text-center text-gold">Reservar por WhatsApp</a>
-                  <a href={bookingUrl} onClick={guardLegal(room.id)} target="_blank" rel="noreferrer" className="eyebrow border border-gold/60 px-6 py-3.5 text-center text-gold">Reservar en línea</a>
+                  <a href={waUrl(room)} target="_blank" rel="noreferrer" className="eyebrow border border-gold/60 px-6 py-3.5 text-center text-gold">Reservar por WhatsApp</a>
+                  <a href={bookingUrl} target="_blank" rel="noreferrer" className="eyebrow border border-gold/60 px-6 py-3.5 text-center text-gold">Reservar en línea</a>
                   <a href="tel:+522313120174" className="eyebrow px-2 py-3.5 text-center text-primary-foreground/80">O LLÁMENOS +52 231 312 0174</a>
                 </div>
               </div>

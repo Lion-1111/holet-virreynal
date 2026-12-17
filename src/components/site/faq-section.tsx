@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown } from "lucide-react"; import { LegalAcceptance } from "@/components/site/legal-acceptance";
+import { ChevronDown } from "lucide-react";
 import { useSiteLanguage } from "@/lib/site-language";
 
 type FaqAction = {
@@ -87,7 +87,7 @@ const faqs: Faq[] = [
 
 export function FaqSection() {
   const { t } = useSiteLanguage();
-  const [openIndex, setOpenIndex] = useState<number | null>(0); const [legalAccepted, setLegalAccepted] = useState(false); const [legalError, setLegalError] = useState(false); const guardLegal = (action: FaqAction, event: { preventDefault: () => void }) => { if ((action.href.includes("wa.me") || action.href.includes("booking.com")) && !legalAccepted) { event.preventDefault(); setLegalError(true); } };
+  const [openIndex, setOpenIndex] = useState<number | null>(0)
   return (
     <section
       id="preguntas"
@@ -131,11 +131,11 @@ export function FaqSection() {
                       {t(faq.answer, faq.answerEn)}
                     </p>
                     {faq.actions ? (
-                      <div className="mt-4 flex flex-wrap gap-2">{faq.question === "¿Cómo reservo?" ? (<LegalAcceptance id="legal-faq" compact checked={legalAccepted} onChange={(value) => { setLegalAccepted(value); if (value) setLegalError(false); }} error={legalError} className="mb-2 w-full max-w-xl" />) : null}
+                      <div className="mt-4 flex flex-wrap gap-2">
                         {faq.actions.map((action, actionIndex) => (
                           <a
                             key={action.label}
-                            href={action.href} onClick={(event) => guardLegal(action, event)}
+                            href={action.href} 
                             target={action.external ? "_blank" : undefined}
                             rel={action.external ? "noreferrer" : undefined}
                             className={
