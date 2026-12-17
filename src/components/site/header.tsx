@@ -103,7 +103,7 @@ export function Header() {
               isHome ? "text-terracotta" : "text-gold"
             }`}
           >
-            HOTEL & SUITES
+            HOTEL SUITES
           </span>
         </Link>
 

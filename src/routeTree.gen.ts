@@ -10,13 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AvisoDePrivacidadRouteImport } from './routes/aviso-de-privacidad'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as GaleriaRouteImport } from './routes/galeria'
 import { Route as HabitacionesRouteImport } from './routes/habitaciones'
+import { Route as TerminosYCondicionesRouteImport } from './routes/terminos-y-condiciones'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AvisoDePrivacidadRoute = AvisoDePrivacidadRouteImport.update({
+  id: '/aviso-de-privacidad',
+  path: '/aviso-de-privacidad',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactoRoute = ContactoRouteImport.update({
@@ -34,39 +41,71 @@ const HabitacionesRoute = HabitacionesRouteImport.update({
   path: '/habitaciones',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TerminosYCondicionesRoute = TerminosYCondicionesRouteImport.update({
+  id: '/terminos-y-condiciones',
+  path: '/terminos-y-condiciones',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aviso-de-privacidad': typeof AvisoDePrivacidadRoute
   '/contacto': typeof ContactoRoute
   '/galeria': typeof GaleriaRoute
   '/habitaciones': typeof HabitacionesRoute
+  '/terminos-y-condiciones': typeof TerminosYCondicionesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aviso-de-privacidad': typeof AvisoDePrivacidadRoute
   '/contacto': typeof ContactoRoute
   '/galeria': typeof GaleriaRoute
   '/habitaciones': typeof HabitacionesRoute
+  '/terminos-y-condiciones': typeof TerminosYCondicionesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aviso-de-privacidad': typeof AvisoDePrivacidadRoute
   '/contacto': typeof ContactoRoute
   '/galeria': typeof GaleriaRoute
   '/habitaciones': typeof HabitacionesRoute
+  '/terminos-y-condiciones': typeof TerminosYCondicionesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contacto' | '/galeria' | '/habitaciones'
+  fullPaths:
+    | '/'
+    | '/aviso-de-privacidad'
+    | '/contacto'
+    | '/galeria'
+    | '/habitaciones'
+    | '/terminos-y-condiciones'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contacto' | '/galeria' | '/habitaciones'
-  id: '__root__' | '/' | '/contacto' | '/galeria' | '/habitaciones'
+  to:
+    | '/'
+    | '/aviso-de-privacidad'
+    | '/contacto'
+    | '/galeria'
+    | '/habitaciones'
+    | '/terminos-y-condiciones'
+  id:
+    | '__root__'
+    | '/'
+    | '/aviso-de-privacidad'
+    | '/contacto'
+    | '/galeria'
+    | '/habitaciones'
+    | '/terminos-y-condiciones'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AvisoDePrivacidadRoute: typeof AvisoDePrivacidadRoute
   ContactoRoute: typeof ContactoRoute
   GaleriaRoute: typeof GaleriaRoute
   HabitacionesRoute: typeof HabitacionesRoute
+  TerminosYCondicionesRoute: typeof TerminosYCondicionesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -76,6 +115,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aviso-de-privacidad': {
+      id: '/aviso-de-privacidad'
+      path: '/aviso-de-privacidad'
+      fullPath: '/aviso-de-privacidad'
+      preLoaderRoute: typeof AvisoDePrivacidadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contacto': {
@@ -99,14 +145,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HabitacionesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terminos-y-condiciones': {
+      id: '/terminos-y-condiciones'
+      path: '/terminos-y-condiciones'
+      fullPath: '/terminos-y-condiciones'
+      preLoaderRoute: typeof TerminosYCondicionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AvisoDePrivacidadRoute: AvisoDePrivacidadRoute,
   ContactoRoute: ContactoRoute,
   GaleriaRoute: GaleriaRoute,
   HabitacionesRoute: HabitacionesRoute,
+  TerminosYCondicionesRoute: TerminosYCondicionesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

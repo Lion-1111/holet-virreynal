@@ -45,7 +45,7 @@ export function RoomsBookingList() {
         <p className="eyebrow text-center text-gold">Habitaciones</p>
         <h2 className="mt-2 text-center font-serif text-4xl md:text-5xl">Duerme en el centro de Teziutlán</h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-relaxed text-primary-foreground/75">
-            Precios de referencia por noche, sin impuestos (16% IVA + 3% impuesto municipal); pueden variar según fecha y ocupación. Desayuno incluido.
+            Precios de referencia por noche, sin impuestos (16% IVA + 3% impuesto municipal); pueden variar según fecha y ocupación. Desayuno americano incluido.
           </p>
           <div className="mt-10 flex flex-col gap-8">
           {virreynalRooms.map((room) => (

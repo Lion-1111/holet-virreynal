@@ -1,7 +1,7 @@
 export const media = {
   cafeManana: "/images/cafe-manana.jpg",
   desayuno: "/images/desayuno.jpg",
-  edificioAngelita: "/images/Edificio Angelita historiadelhotel.webp",
+  edificioAdelita: "/images/Edificio Angelita historiadelhotel.webp",
   escalera: "/images/escalera.jpg",
   esposos: "/images/esposos.jpeg",
   fachada: "/images/fachada.jpg",

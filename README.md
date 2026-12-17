@@ -1,6 +1,6 @@
-# Hotel & Suites Virreynal
+# Hotel Suites Virreynal
 
-Sitio web oficial de **Hotel & Suites Virreynal** en Teziutlán, Puebla.
+Sitio web oficial de **Hotel Suites Virreynal** en Teziutlán, Puebla.
 
 ## Tecnologías
 

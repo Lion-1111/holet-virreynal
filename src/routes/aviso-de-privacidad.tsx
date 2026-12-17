@@ -18,6 +18,7 @@ const sections: LegalSection[] = [
     bullets: [
       "Datos de contacto e identificación: nombre, correo electrónico, teléfono y los datos de la identificación oficial que presente al registrarse.",
       "Datos de reserva y estancia: fechas de llegada y salida, tipo de habitación, número de huéspedes, solicitudes especiales y comunicaciones relacionadas con su reserva.",
+      "Datos de pago: los datos de su tarjeta de crédito o débito y de la operación que nos proporcione al registrarse, garantizar o pagar su reserva o estancia, tratados a través de los proveedores de pago correspondientes.",
       "Datos de facturación: los datos fiscales y de contacto que usted nos proporcione cuando solicite una factura.",
       "Preferencias: preferencias de estancia y de comunicación que usted nos indique voluntariamente.",
       "Datos de navegación necesarios: dirección IP, tipo de dispositivo y navegador, páginas visitadas en este sitio y la información técnica necesaria para su funcionamiento y seguridad.",
@@ -58,6 +59,8 @@ const sections: LegalSection[] = [
     bullets: [
       "Con Booking.com y otras plataformas de reserva que usted utilice para reservar con nosotros, en la medida necesaria para gestionar su reserva; dichas plataformas tratan sus datos también conforme a sus propios avisos de privacidad.",
       "Con proveedores que nos apoyan en la operación, como servicios tecnológicos, de pago, facturación o seguridad, obligados a proteger sus datos y a usarlos solo para el servicio que nos prestan.",
+      "Con WhatsApp (Meta), cuando usted elige contactarnos o reservar por ese canal: se comparten los datos que usted envíe en la conversación y los necesarios para atender su solicitud, conforme a las políticas de Meta.",
+      "Con Google Maps, cuando usted utiliza el mapa o la opción de cómo llegar: Google puede tratar datos como su ubicación, dirección IP y datos del dispositivo, conforme a sus propias políticas.",
       "Con autoridades competentes cuando una ley o un requerimiento válido así lo exija.",
     ],
   },
@@ -108,7 +111,7 @@ const sections: LegalSection[] = [
   {
     title: "Cambios a este aviso",
     paragraphs: [
-      "Podemos actualizar este aviso de privacidad cuando cambien nuestros servicios, nuestros procesos o la normativa aplicable. Publicaremos la versión vigente en esta misma página, indicando la fecha de última actualización, por lo que le recomendamos revisarla periódicamente.",
+      "Podemos actualizar este aviso de privacidad cuando cambien nuestros servicios, nuestros procesos o la normativa aplicable. Publicaremos la versión vigente en esta misma página, por lo que le recomendamos revisarla periódicamente.",
     ],
   },
 ];

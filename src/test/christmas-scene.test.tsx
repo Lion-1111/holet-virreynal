@@ -23,7 +23,7 @@ describe("ChristmasScene", () => {
       "src",
       "/images/christmas-2026/santa-hat-512.png",
     );
-    expect(screen.getByRole("img", { name: /Virreynal Hotel & Suites/i })).toHaveAttribute(
+    expect(screen.getByRole("img", { name: /Hotel Suites Virreynal/i })).toHaveAttribute(
       "src",
       "/images/christmas-2026/virreynal-logo.png",
     );

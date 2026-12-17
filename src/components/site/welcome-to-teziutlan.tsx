@@ -28,7 +28,7 @@ export function WelcomeToTeziutlan() {
       <div className="sticky top-0 flex h-svh items-center justify-center overflow-hidden bg-background px-4 py-6 sm:px-6">
         <div className="w-full max-w-7xl">
           <header className="mx-auto max-w-4xl text-center">
-            <p className="eyebrow text-terracotta">Hotel &amp; Suites Virreynal</p>
+            <p className="eyebrow text-terracotta">Hotel Suites Virreynal</p>
             <h2
               id="welcome-teziutlan-heading"
               className="mt-2 text-balance font-display text-[clamp(2rem,8vw,4.5rem)] leading-[0.98] text-foreground sm:mt-3 sm:text-5xl lg:text-7xl"
@@ -72,8 +72,8 @@ export function WelcomeToTeziutlan() {
               <img
                 src={media.fachada}
                 alt={t(
-                  "Entrada y fachada del Hotel Virreynal en Teziutlán",
-                  "The colonial entrance and facade of Hotel Virreynal in Teziutlán",
+                  "Entrada y fachada del Hotel Suites Virreynal en Teziutlán",
+                  "The colonial entrance and facade of Hotel Suites Virreynal in Teziutlán",
                 )}
                 loading="lazy"
                 decoding="async"

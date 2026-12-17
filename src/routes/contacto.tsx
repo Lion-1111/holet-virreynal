@@ -16,13 +16,13 @@ import { media } from "@/lib/media";
 export const Route = createFileRoute("/contacto")({
   head: () => ({
     meta: [
-      { title: "Contacto y ubicación · Hotel Virreynal Teziutlán" },
+      { title: "Contacto y ubicación · Hotel Suites Virreynal, Teziutlán" },
       {
         name: "description",
         content:
           "Av. Miguel Hidalgo 802, Centro, Teziutlán, Puebla. Teléfono +52 231 312 0174. Reservaciones y cómo llegar.",
       },
-      { property: "og:title", content: "Contacto · Hotel Virreynal" },
+      { property: "og:title", content: "Contacto · Hotel Suites Virreynal" },
       { property: "og:description", content: "Reserve o visítenos en el centro de Teziutlán." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -36,12 +36,12 @@ function Contacto() {
     { icon: MapPin, label: "Dirección", value: hotel.address, href: hotel.maps },
     {
       icon: Phone,
-      label: "Teléfonos",
-      value: `${hotel.phone} · ${hotel.phone2}`,
+      label: "Teléfono",
+      value: hotel.phone,
       href: hotel.phoneHref,
     },
     { icon: Mail, label: "Correo", value: hotel.email, href: `mailto:${hotel.email}` },
-    { icon: Clock, label: "Horario", value: hotel.hours, href: null },
+    { icon: Clock, label: "Recepción", value: hotel.hours, href: null },
   ];
   return (
     <>
@@ -115,7 +115,7 @@ function Contacto() {
           className="min-h-[460px] border-8 border-card shadow-xl"
         >
           <iframe
-            title="Mapa del Hotel Virreynal"
+            title="Mapa del Hotel Suites Virreynal"
             src={hotel.mapEmbed}
             className="size-full min-h-[460px]"
             loading="lazy"
@@ -177,8 +177,7 @@ function Contacto() {
               </ul>
               <p className="mt-6 flex gap-3 text-sm text-primary-foreground/60">
                 <Info className="mt-0.5 size-4 shrink-0 text-gold/80" />
-                Trip.com muestra check-in desde las 14:00 y check-out antes de las 12:00; el
-                contacto oficial indica 15:00 y 13:00. Confirme los horarios con el hotel.
+                Entrada de 15:00 a 16:00 y salida de 12:00 a 13:00. Recepción 24 horas.
               </p>
               <p className="mt-4 flex gap-3 text-sm text-primary-foreground/60">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-gold/80" />

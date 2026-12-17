@@ -16,7 +16,7 @@ const amenidades = ["Wi-Fi gratis", "TV de pantalla plana", "Desayuno gratuito",
 const bookingUrl = "https://www.booking.com/hotel/mx/virreynal-teziutlan.es.html?sb_price_type=total#availability";
 
 function whatsappUrl(nombre: string) {
-  return "https://wa.me/522311380551?text=" + encodeURIComponent("Hola, quiero reservar la " + nombre + " en el Hotel Virreynal");
+  return "https://wa.me/522311380551?text=" + encodeURIComponent("Hola, quiero reservar la " + nombre + " en el Hotel Suites Virreynal");
 }
 
 export function RoomsCarouselV2() {
@@ -31,7 +31,7 @@ export function RoomsCarouselV2() {
         <div className="mt-12 space-y-6">
           {habitaciones.map((habitacion, index) => (
             <article key={habitacion.nombre} className="overflow-hidden rounded-2xl bg-white text-left shadow-[0_18px_50px_rgba(0,0,0,0.28)] md:flex">
-              <img src={habitacion.foto} alt={habitacion.nombre + " del Hotel Virreynal"} className="h-64 w-full object-cover md:h-auto md:min-h-[320px] md:w-[45%]" />
+              <img src={habitacion.foto} alt={habitacion.nombre + " del Hotel Suites Virreynal"} className="h-64 w-full object-cover md:h-auto md:min-h-[320px] md:w-[45%]" />
               <div className="flex flex-1 flex-col p-6 md:p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c9a84c]">{String(index + 1).padStart(2, "0")}</p>
                 <h3 className="mt-2 font-display text-3xl text-[#101c3d] md:text-4xl">{habitacion.nombre}</h3>
@@ -57,7 +57,7 @@ export function RoomsCarouselV2() {
         <div className="fixed inset-0 z-[120] flex items-end justify-center bg-black/70 p-3 sm:items-center sm:p-6" onClick={() => setSelected(null)} role="dialog" aria-modal="true" aria-label={room.nombre}>
           <div className="max-h-[calc(100vh-7rem)] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white text-left shadow-2xl" onClick={(event) => event.stopPropagation()}>
             <div className="relative">
-              <img src={room.foto} alt={room.nombre + " del Hotel Virreynal"} className="h-64 w-full object-cover sm:h-72" />
+              <img src={room.foto} alt={room.nombre + " del Hotel Suites Virreynal"} className="h-64 w-full object-cover sm:h-72" />
               <button type="button" aria-label={t("Cerrar", "Close")} onClick={() => setSelected(null)} className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#101c3d] shadow-lg transition hover:bg-[#f5efe3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c]"><X className="h-6 w-6" /></button>
             </div>
             <div className="p-6 md:p-8">

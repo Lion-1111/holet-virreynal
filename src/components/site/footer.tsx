@@ -10,7 +10,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-4">
         <div className="md:col-span-2">
           <p className="font-display text-5xl italic">Virreynal</p>
-          <p className="eyebrow mt-2 text-gold">Hotel & Suites</p>
+          <p className="eyebrow mt-2 text-gold">Hotel Suites</p>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-primary-foreground/70">
             {t(
               "Un lugar donde el descanso, la tranquilidad y el servicio se funden para consentir sus sentidos.",

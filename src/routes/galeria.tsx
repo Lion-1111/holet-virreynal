@@ -10,13 +10,13 @@ import { media } from "@/lib/media";
 export const Route = createFileRoute("/galeria")({
   head: () => ({
     meta: [
-      { title: "Galería · Hotel & Suites Virreynal" },
+      { title: "Galería · Hotel Suites Virreynal" },
       {
         name: "description",
         content:
-          "Recorra en fotos el patio, las habitaciones, el restaurante y los eventos del Hotel Virreynal en Teziutlán.",
+          "Recorra en fotos el patio, las habitaciones, el restaurante y los eventos del Hotel Suites Virreynal en Teziutlán.",
       },
-      { property: "og:title", content: "Galería · Hotel Virreynal" },
+      { property: "og:title", content: "Galería · Hotel Suites Virreynal" },
       { property: "og:description", content: "Fotos del hotel colonial en Teziutlán, Puebla." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

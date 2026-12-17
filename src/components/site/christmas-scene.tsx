@@ -169,7 +169,7 @@ export function ChristmasScene(): ReactElement | null {
   return (
     <section
       className={`christmas-scene christmas-scene--intro${leaving ? " christmas-scene--leaving" : ""}`}
-      aria-label="Bienvenida navideña del Hotel Virreynal"
+      aria-label="Bienvenida navideña del Hotel Suites Virreynal"
       onClick={skipIntro}
     >
       <img src={SCENE_BACKGROUND} className="scene-background" alt="" aria-hidden="true" />
@@ -180,7 +180,7 @@ export function ChristmasScene(): ReactElement | null {
       <div className="identity-stage">
         <div className="logo-stage">
           <div className="lettering-reveal">
-            <img src={HOTEL_LOGO} className="hotel-logo" alt="Virreynal Hotel & Suites" />
+            <img src={HOTEL_LOGO} className="hotel-logo" alt="Hotel Suites Virreynal" />
             <img src={HOTEL_LOGO} className="lettering-sheen" alt="" aria-hidden="true" />
           </div>
           <button

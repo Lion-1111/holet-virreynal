@@ -113,6 +113,7 @@ export function BookingBar() {
             </div>
           </div>
         </div>
+        {Number(rooms) > 3 && (<p className="text-sm font-medium text-[#7a5a12]" role="note">{t("Para grupos de más de 3 habitaciones aplican condiciones especiales; consúltanos antes de reservar.", "Special conditions apply to groups of more than 3 rooms; please ask us before booking.")}</p>)}
         <LegalAcceptance id="booking-legal" checked={legalAccepted} onChange={(value) => { setLegalAccepted(value); if (value) setLegalError(false); }} error={legalError} className="mt-6" /><div className="mt-4 grid gap-3 sm:grid-cols-2">
           <button type="button" onClick={reserveWhatsApp} className="flex min-h-16 w-full items-center justify-center gap-3 bg-[#101c3d] px-5 py-3 text-center font-semibold text-white shadow-lg transition hover:bg-[#1a2a57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2">
             <MessageCircle className="h-5 w-5 shrink-0" />

@@ -6,8 +6,8 @@ export function HeroCarousel() {
   return (
     <section
       aria-label={t(
-        "Presentación del Hotel & Suites Virreynal",
-        "Hotel & Suites Virreynal introduction",
+        "Presentación del Hotel Suites Virreynal",
+        "Hotel Suites Virreynal introduction",
       )}
       data-hero-video
       className="relative aspect-[9/11] overflow-hidden bg-navy md:aspect-auto md:h-[min(70vh,680px)]"
@@ -38,8 +38,8 @@ export function HeroCarousel() {
           </h1>
           <p className="mt-3 hidden max-w-xl text-sm leading-relaxed text-primary-foreground/90 md:block">
             {t(
-              "En el Hotel Virreynal de Teziutlán le ofrecemos la estancia placentera que requiere su viaje de negocios, familiar o descanso.",
-              "At Hotel Virreynal in Teziutlán, enjoy a pleasant stay for business, family travel, or a well-earned rest.",
+              "En el Hotel Suites Virreynal de Teziutlán le ofrecemos la estancia placentera que requiere su viaje de negocios, familiar o descanso.",
+              "At Hotel Suites Virreynal in Teziutlán, enjoy a pleasant stay for business, family travel, or a well-earned rest.",
             )}
           </p>
         </div>

@@ -37,22 +37,22 @@ const faqs: Faq[] = [
   {
     question: "¿Tiene estacionamiento?",
     questionEn: "Is there parking?",
-    answer: "Sí, el hotel cuenta con parking privado gratuito.",
-    answerEn: "Yes, the hotel has free private parking.",
+    answer: "Sí, el hotel cuenta con estacionamiento privado gratuito, sin necesidad de reservar.",
+    answerEn: "Yes, the hotel has free private parking, with no need to book it.",
   },
   {
     question: "¿Tiene Wi-Fi?",
     questionEn: "Is there Wi-Fi?",
-    answer: "Sí, la conexión Wi-Fi es gratuita durante su estancia.",
-    answerEn: "Yes, Wi-Fi is free during your stay.",
+    answer: "Sí, el WiFi es gratuito en todo el hotel y en las habitaciones durante su estancia.",
+    answerEn: "Yes, WiFi is free throughout the hotel and in the rooms during your stay.",
   },
   {
     question: "¿Tiene restaurante y desayuno?",
     questionEn: "Is there a restaurant and breakfast?",
     answer:
-      "Sí, contamos con restaurante y bar, y desayuno americano gratuito con café bajo el tragaluz del patio.",
+      "Sí, contamos con restaurante y bar, y desayuno americano incluido, con café bajo el tragaluz del patio.",
     answerEn:
-      "Yes, we have a restaurant and bar, and a free American breakfast with coffee under the patio skylight.",
+      "Yes, we have a restaurant and bar, and an American breakfast included, with coffee under the patio skylight.",
   },
   {
     question: "¿Cuál es el horario de entrada, salida y recepción?",

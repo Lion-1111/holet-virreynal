@@ -18,13 +18,13 @@ const slides: HistorySlide[] = [
     images: [
       {
         src: "/images/edificio-adelita-esquina.png",
-        alt: "Esquina del Edificio Adelita, el origen del Hotel Virreynal",
-        altEn: "Corner of the Adelita Building, the origin of Hotel Virreynal",
+        alt: "Esquina del Edificio Adelita, el origen del Hotel Suites Virreynal",
+        altEn: "Corner of the Adelita Building, the origin of Hotel Suites Virreynal",
       },
       {
-        src: media.edificioAngelita,
-        alt: "Edificio Angelita, el origen del Hotel Virreynal",
-        altEn: "Angelita Building, the origin of Hotel Virreynal",
+        src: media.edificioAdelita,
+        alt: "Edificio Adelita, el origen del Hotel Suites Virreynal",
+        altEn: "Adelita Building, the origin of Hotel Suites Virreynal",
       },
     ],
     eyebrow: "Los primeros años",
@@ -55,18 +55,18 @@ const slides: HistorySlide[] = [
     images: [
       {
         src: media.susInquilinos,
-        alt: "Grupo de huéspedes reunidos alrededor de una mesa en el Hotel Virreynal",
-        altEn: "Guests gathered around a table at Hotel Virreynal",
+        alt: "Grupo de huéspedes reunidos alrededor de una mesa en el Hotel Suites Virreynal",
+        altEn: "Guests gathered around a table at Hotel Suites Virreynal",
       },
       {
         src: media.huespedes,
-        alt: "Huéspedes ilustres reunidos en el Hotel Virreynal",
-        altEn: "Distinguished guests gathered at Hotel Virreynal",
+        alt: "Huéspedes ilustres reunidos en el Hotel Suites Virreynal",
+        altEn: "Distinguished guests gathered at Hotel Suites Virreynal",
       },
       {
         src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/noche-cantante-8gso4g8l360U4RzAyMUGDD1KCmBpmG.jpg",
-        alt: "Cantante actuando durante una noche musical en el Hotel Virreynal",
-        altEn: "Singer performing during a musical evening at Hotel Virreynal",
+        alt: "Cantante actuando durante una noche musical en el Hotel Suites Virreynal",
+        altEn: "Singer performing during a musical evening at Hotel Suites Virreynal",
       },
     ],
     eyebrow: "Nuestra historia",

@@ -14,13 +14,13 @@ import { WelcomeToTeziutlan } from "@/components/site/welcome-to-teziutlan";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Hotel & Suites Virreynal · Hotel colonial en Teziutlán, Puebla" },
+      { title: "Hotel Suites Virreynal · Hotel colonial en Teziutlán, Puebla" },
       {
         name: "description",
         content:
           "Descanso, tranquilidad y servicio cálido en una casona colonial en el centro de Teziutlán. Habitaciones, suites, desayuno y eventos.",
       },
-      { property: "og:title", content: "Hotel & Suites Virreynal · Teziutlán" },
+      { property: "og:title", content: "Hotel Suites Virreynal · Teziutlán" },
       { property: "og:description", content: "Hotel colonial en el corazón de Teziutlán, Puebla." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -44,7 +44,7 @@ function Index() {
         >
           <img
             src="/images/habitacion-inicio.png"
-            alt="Habitación de dos camas del Hotel Virreynal"
+            alt="Habitación de dos camas del Hotel Suites Virreynal"
             className="absolute inset-0 h-full w-full object-cover object-[50%_65%] transition duration-700 group-hover:scale-105" /></a><span className="hidden" data-foto="1"
           />
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 flex w-full items-center p-5 sm:w-[55%] md:w-[45%] md:p-10">
@@ -72,24 +72,24 @@ function Index() {
           curve={70}
           speed={4}
           images={[
-            { src: media.fachada, alt: "Fachada del Hotel Virreynal" },
-            { src: media.galeria02, alt: "Hotel Virreynal" },
-            { src: media.galeria01, alt: "Hotel Virreynal" },
-            { src: media.patioTragaluz, alt: "Patio del Hotel Virreynal" },
-            { src: media.galeria04, alt: "Hotel Virreynal" },
-            { src: media.galeria05, alt: "Hotel Virreynal" },
-            { src: media.salonCantera, alt: "Salón del Hotel Virreynal" },
-            { src: media.galeria06, alt: "Hotel Virreynal" },
-            { src: media.galeria09, alt: "Hotel Virreynal" },
-            { src: media.mesaTalavera, alt: "Restaurante del Hotel Virreynal" },
-            { src: media.galeria08, alt: "Hotel Virreynal" },
-            { src: media.galeria13, alt: "Hotel Virreynal" },
-            { src: media.escalera, alt: "Escalera del Hotel Virreynal" },
-            { src: media.galeria10, alt: "Hotel Virreynal" },
-            { src: media.galeria03, alt: "Hotel Virreynal" },
-            { src: media.galeria12, alt: "Hotel Virreynal" },
-            { src: media.cafeManana, alt: "Desayuno en el Hotel Virreynal" },
-            { src: media.galeria14, alt: "Hotel Virreynal" },
+            { src: media.fachada, alt: "Fachada del Hotel Suites Virreynal" },
+            { src: media.galeria02, alt: "Hotel Suites Virreynal" },
+            { src: media.galeria01, alt: "Hotel Suites Virreynal" },
+            { src: media.patioTragaluz, alt: "Patio del Hotel Suites Virreynal" },
+            { src: media.galeria04, alt: "Hotel Suites Virreynal" },
+            { src: media.galeria05, alt: "Hotel Suites Virreynal" },
+            { src: media.salonCantera, alt: "Salón del Hotel Suites Virreynal" },
+            { src: media.galeria06, alt: "Hotel Suites Virreynal" },
+            { src: media.galeria09, alt: "Hotel Suites Virreynal" },
+            { src: media.mesaTalavera, alt: "Restaurante del Hotel Suites Virreynal" },
+            { src: media.galeria08, alt: "Hotel Suites Virreynal" },
+            { src: media.galeria13, alt: "Hotel Suites Virreynal" },
+            { src: media.escalera, alt: "Escalera del Hotel Suites Virreynal" },
+            { src: media.galeria10, alt: "Hotel Suites Virreynal" },
+            { src: media.galeria03, alt: "Hotel Suites Virreynal" },
+            { src: media.galeria12, alt: "Hotel Suites Virreynal" },
+            { src: media.cafeManana, alt: "Desayuno en el Hotel Suites Virreynal" },
+            { src: media.galeria14, alt: "Hotel Suites Virreynal" },
           ]}
         />
       </section>

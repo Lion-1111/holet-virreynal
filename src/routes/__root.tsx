@@ -82,14 +82,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Hotel & Suites Virreynal · Teziutlán" },
+      { title: "Hotel Suites Virreynal · Teziutlán" },
       {
         name: "description",
         content:
           "Hotel colonial en el centro de Teziutlán, Puebla: descanso, tranquilidad y servicio cálido.",
       },
-      { name: "author", content: "Hotel & Suites Virreynal" },
-      { property: "og:title", content: "Hotel & Suites Virreynal · Teziutlán" },
+      { name: "author", content: "Hotel Suites Virreynal" },
+      { property: "og:title", content: "Hotel Suites Virreynal · Teziutlán" },
       {
         property: "og:description",
         content:
@@ -102,10 +102,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "827" },
       { property: "og:image:height", content: "827" },
-      { property: "og:image:alt", content: "Logo del Hotel & Suites Virreynal" },
+      { property: "og:image:alt", content: "Logo del Hotel Suites Virreynal" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: SOCIAL_IMAGE_URL },
-      { name: "twitter:image:alt", content: "Logo del Hotel & Suites Virreynal" },
+      { name: "twitter:image:alt", content: "Logo del Hotel Suites Virreynal" },
     ],
     links: [
       {

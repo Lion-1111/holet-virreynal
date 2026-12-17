@@ -62,9 +62,7 @@ export function LegalPage({
         <div className="mx-auto max-w-4xl">
           <Reveal>
             <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-              <p className="rounded-full border border-[#c9a45c]/50 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#0f1e2e]">
-                Última actualización: 16 de diciembre de 2026
-              </p>
+              <p className="rounded-full border border-[#c9a45c]/50 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#0f1e2e]"></p>
               <a
                 href={relatedHref}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#0f1e2e] transition hover:text-[#b58f45]"

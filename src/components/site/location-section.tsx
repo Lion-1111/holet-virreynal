@@ -51,8 +51,8 @@ export function LocationSection() {
             <div className="relative h-60 overflow-hidden bg-muted sm:h-72 md:h-[22rem]">
               <iframe
                 title={t(
-                  "Mapa interactivo del Hotel & Suites Virreynal en Teziutlán",
-                  "Interactive map of Hotel & Suites Virreynal in Teziutlán",
+                  "Mapa interactivo del Hotel Suites Virreynal en Teziutlán",
+                  "Interactive map of Hotel Suites Virreynal in Teziutlán",
                 )}
                 src={hotel.mapEmbed}
                 className="absolute inset-0 size-full border-0 grayscale"

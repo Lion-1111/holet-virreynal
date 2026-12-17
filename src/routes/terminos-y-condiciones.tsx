@@ -17,6 +17,7 @@ const sections: LegalSection[] = [
       "Todas las reservas están sujetas a disponibilidad en el momento de confirmarse.",
       "Usted es responsable de que los datos de la reserva sean correctos y completos, incluidas las fechas, el número de huéspedes y sus datos de contacto.",
       "Las solicitudes especiales están sujetas a disponibilidad y solo se consideran garantizadas si se confirman expresamente por escrito.",
+        "Para grupos de más de 3 habitaciones aplican condiciones especiales, que se informarán y acordarán antes de confirmar la reserva.",
     ],
   },
   {
@@ -25,7 +26,7 @@ const sections: LegalSection[] = [
       "Los precios publicados en este sitio son de referencia, se expresan en pesos mexicanos (MXN) y no incluyen impuestos, salvo que la tarifa indique expresamente otra cosa.",
       "A los precios se les añade el 16 % de IVA y el 3 % de impuesto municipal, conforme a la normativa aplicable.",
       "Las tarifas pueden variar según la fecha, la ocupación, el tipo de habitación y la disponibilidad. El precio y las condiciones aplicables a su reserva serán los que consten en su confirmación.",
-      "Cuando la tarifa lo incluye, el desayuno es de tipo americano; el horario del desayuno se informa en recepción.",
+      "El desayuno americano está incluido; su horario se informa en recepción.",
     ],
   },
   {
@@ -73,15 +74,15 @@ const sections: LegalSection[] = [
     title: "Normas de convivencia",
     bullets: [
       "No se admiten mascotas, salvo animales de asistencia conforme a la legislación aplicable.",
-      "No se permiten fiestas, eventos ni despedidas de soltero o soltera.",
+      "No se permiten despedidas de soltero/a ni fiestas similares. Los eventos se realizan en el salón del hotel, con reserva previa y conforme a las condiciones acordadas.",
       "No se permite fumar dentro del alojamiento, salvo en la zona destinada a ello.",
       "Le pedimos respetar el descanso de los demás huéspedes y las indicaciones del personal del hotel.",
     ],
   },
   {
-    title: "Estacionamiento",
+    title: "Estacionamiento y WiFi",
     paragraphs: [
-      "Disponemos de estacionamiento privado gratuito, sujeto a disponibilidad. La reserva de una habitación no garantiza un lugar de estacionamiento.",
+      "Disponemos de estacionamiento privado gratuito, sin necesidad de reservar, sujeto a disponibilidad. El WiFi es gratuito en todo el hotel y en las habitaciones.",
     ],
   },
   {
@@ -111,7 +112,7 @@ const sections: LegalSection[] = [
   {
     title: "Cambios a estos términos",
     paragraphs: [
-      "Podemos actualizar estos términos y condiciones publicando la nueva versión en esta página con su fecha de última actualización. Los cambios se aplicarán al uso posterior del sitio y a las reservas realizadas después de su publicación, sin afectar las condiciones ya confirmadas en una reserva, salvo que una norma aplicable exija otra cosa.",
+      "Podemos actualizar estos términos y condiciones publicando la nueva versión en esta página. Los cambios se aplicarán al uso posterior del sitio y a las reservas realizadas después de su publicación, sin afectar las condiciones ya confirmadas en una reserva, salvo que una norma aplicable exija otra cosa.",
     ],
   },
   {
