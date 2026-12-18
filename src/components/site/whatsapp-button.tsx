@@ -13,7 +13,8 @@ const WHATSAPP_URL =
  *   md:bottom-5 en escritorio.
  * - WhatsApp: 12 px por encima del botón de llamada, es decir
  *   bottom-[168px] en móvil (96 + 60 + 12) y md:bottom-[92px] en
- *   escritorio (20 + 60 + 12).
+ *   escritorio (20 + 60 + 12). No lleva la clase "whatsapp-button" que
+ *   la intro navideña oculta, para que se vea desde que carga la página.
  */
 export function WhatsAppButton(): ReactElement {
   const { language } = useSiteLanguage();
@@ -31,7 +32,7 @@ export function WhatsAppButton(): ReactElement {
             : "Reservar por WhatsApp al +52 231 138 0551"
         }
         title="WhatsApp +52 231 138 0551"
-        className="whatsapp-button floating-whatsapp-button fixed bottom-[168px] right-5 md:bottom-[92px] z-40 grid size-[60px] place-items-center rounded-full border-2 border-solid border-white/90 bg-[#25d366] shadow-[0_4px_14px_rgba(0,0,0,.45)] transition-colors hover:bg-[#1ebe5b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25d366]"
+        className="floating-whatsapp-button fixed bottom-[168px] right-5 md:bottom-[92px] z-40 grid size-[60px] place-items-center rounded-full border-2 border-solid border-white/90 bg-[#25d366] shadow-[0_4px_14px_rgba(0,0,0,.45)] transition-colors hover:bg-[#1ebe5b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25d366]"
       >
         <svg
           viewBox="0 0 24 24"
