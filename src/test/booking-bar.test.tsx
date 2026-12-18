@@ -51,6 +51,42 @@ describe("BookingBar", () => {
     );
   });
 
+  it("preloads today and tomorrow, shows nights and sends each child age to Booking.com", () => {
+    renderBookingComponents();
+    const today = new Date().toLocaleDateString("en-CA");
+    const tomorrowDate = new Date();
+    tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+    const tomorrow = tomorrowDate.toLocaleDateString("en-CA");
+    expect(screen.getByLabelText(/llegada/i)).toHaveValue(today);
+    expect(screen.getByLabelText(/salida/i)).toHaveValue(tomorrow);
+    expect(screen.getByText("1 noche")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/niños/i), { target: { value: "4" } });
+    [2, 5, 9, 12].forEach((age, index) => {
+      fireEvent.change(screen.getByLabelText(new RegExp("edad del niño " + (index + 1), "i")), {
+        target: { value: String(age) },
+      });
+    });
+    const open = vi.spyOn(window, "open").mockImplementation(() => null);
+    fireEvent.click(screen.getByRole("button", { name: /reservar en línea/i }));
+    expect(open).toHaveBeenCalledTimes(1);
+    const url = String(open.mock.calls[0][0]);
+    expect(url).toContain("checkin=" + today);
+    expect(url).toContain("checkout=" + tomorrow);
+    expect(url).toContain("group_children=4");
+    expect(url).toContain("&age=2&age=5&age=9&age=12");
+    open.mockRestore();
+  });
+
+  it("shows mobile quick booking actions", () => {
+    renderBookingComponents();
+    const nav = screen.getByRole("navigation", { name: /reserva rápida/i });
+    expect(within(nav).getByRole("link", { name: /reservar/i })).toHaveAttribute("href", "#reserva");
+    expect(within(nav).getByRole("link", { name: /whatsapp/i })).toHaveAttribute(
+      "href",
+      expect.stringContaining("https://wa.me/522311380551?text="),
+    );
+  });
+
   it("translates the reservation form when English is selected", () => {
     renderBookingComponents();
     fireEvent.click(screen.getByRole("button", { name: "Elegir idioma" }));

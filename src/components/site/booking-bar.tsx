@@ -131,10 +131,10 @@ export function BookingBar() {
   const selectClass = "h-12 w-full min-w-0 appearance-none bg-transparent pr-8 text-base text-foreground outline-none";
 
   return (
-    <section id="reserva" aria-labelledby="booking-title" className="relative z-20 mx-auto -mt-8 w-full max-w-7xl scroll-mt-6 px-4 text-card-foreground sm:px-8 md:-mt-20 md:px-12">
-      <div className="rounded-2xl border-t-4 border-gold bg-card px-4 py-5 shadow-2xl ring-1 ring-border sm:px-6 sm:py-6">
-        <header className="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
-          <div>          <h2 id="booking-title" className="font-serif text-3xl font-medium leading-tight text-foreground text-balance">
+    <section id="reserva" aria-labelledby="booking-title" className="relative z-20 mx-auto -mt-8 w-full max-w-7xl scroll-mt-6 px-4 text-card-foreground sm:px-8 md:-mt-28 md:px-12">
+      <div className="rounded-2xl border-t-4 border-gold bg-card px-4 py-4 shadow-2xl ring-1 ring-border sm:px-6 sm:py-5">
+        <header className="mb-3 flex flex-wrap items-start justify-between gap-3 border-b border-border pb-3">
+          <div>          <h2 id="booking-title" className="font-serif text-2xl font-medium sm:text-3xl leading-tight text-foreground text-balance">
             {t("Reserva tu estancia", "Reserve your stay")}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -252,12 +252,12 @@ export function BookingBar() {
           </fieldset>
         )}
         {Number(rooms) > 3 && (<p className="text-sm font-medium text-[#7a5a12]" role="note">{t("Para grupos de más de 3 habitaciones aplican condiciones especiales; consúltanos antes de reservar.", "Special conditions apply to groups of more than 3 rooms; please ask us before booking.")}</p>)}
-          <div className="mt-4 grid gap-3 sm:grid-cols-2"><button type="button" onClick={reserveWhatsApp} className="flex min-h-16 w-full items-center justify-center gap-3 bg-[#101c3d] px-5 py-3 text-center font-semibold text-white shadow-lg transition hover:bg-[#1a2a57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2"><button type="button" onClick={reserveWhatsApp} className="flex min-h-12 w-full items-center justify-center gap-3 bg-[#101c3d] px-5 py-3 text-center font-semibold text-white shadow-lg transition hover:bg-[#1a2a57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2">
             <MessageCircle className="h-5 w-5 shrink-0" />
             <span>{t("Reservar por WhatsApp", "Book by WhatsApp")}</span>
             
           </button>
-          <button type="button" onClick={reserveOnline} className="flex min-h-16 w-full items-center justify-center gap-3 bg-[#c9a84c] px-5 py-3 text-center font-semibold text-[#101c3d] shadow-lg transition hover:bg-[#b8973f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#101c3d] focus-visible:ring-offset-2">
+          <button type="button" onClick={reserveOnline} className="flex min-h-12 w-full items-center justify-center gap-3 bg-[#c9a84c] px-5 py-3 text-center font-semibold text-[#101c3d] shadow-lg transition hover:bg-[#b8973f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#101c3d] focus-visible:ring-offset-2">
             <span>{t("Reservar en línea", "Book online")}</span>
             <span className="text-sm font-medium opacity-80">Booking.com</span>
           </button>
