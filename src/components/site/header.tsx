@@ -113,8 +113,8 @@ export function Header() {
               aria-expanded={languageOpen}
               aria-controls={languageOpen ? "language-menu" : undefined}
               className={`inline-flex min-h-11 items-center gap-1.5 px-2 text-xs font-semibold tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${isHome
-                  ? "text-navy hover:text-terracotta"
-                  : "text-primary-foreground hover:text-gold"
+                ? "text-navy hover:text-terracotta"
+                : "text-primary-foreground hover:text-gold"
                 }`}
             >
               <Globe className="size-4" aria-hidden="true" />
@@ -206,7 +206,7 @@ export function Header() {
 
           <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
-              <a href={hotel.facebook} aria-label="Facebook" target="_blank" rel="noreferrer" className="flex size-11 items-center justify-center rounded-full border border-primary-foreground/35 text-primary-foreground transition-colors hover:border-gold hover:text-gold"><Facebook className="size-5" /></a><a href={hotel.instagram} aria-label="Instagram" target="_blank" rel="noreferrer" className="flex size-11 items-center justify-center rounded-full border border-primary-foreground/35 text-primary-foreground transition-colors hover:border-gold hover:text-gold"><Instagram className="size-5" /></a><a href={hotel.phoneHref} className="flex size-11 items-center justify-center rounded-full border border-primary-foreground/35 text-primary-foreground transition-colors hover:border-gold hover:text-gold">
+              <a href={hotel.facebook} aria-label="Facebook" target="_blank" rel="noreferrer" className={iconLinkClass}>
                 <Facebook className="size-5" />
                 {""}
               </a>
