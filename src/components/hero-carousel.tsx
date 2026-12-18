@@ -262,33 +262,6 @@ export function HeroCarousel({
         }}
       >
         <div className="flex w-full flex-wrap items-end gap-x-[6vw] gap-y-2">
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.h2
-              key={index}
-              className="font-semibold leading-[0.88] tracking-[-0.03em]"
-              style={{ fontSize: Math.max(24, Math.round(box.h * TITLE)) }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.18 } }}
-            >
-              {lines.map((line, i) => (
-                <span key={i} className="block overflow-hidden">
-                  <motion.span
-                    className="block"
-                    initial={{ y: "110%" }}
-                    animate={{ y: 0 }}
-                    transition={
-                      reduced
-                        ? { duration: 0 }
-                        : { duration: 0.62, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }
-                    }
-                  >
-                    {line}
-                  </motion.span>
-                </span>
-              ))}
-            </motion.h2>
-          </AnimatePresence>
           {active.credit ? (
             <motion.p
               key={`credit-${index}`}

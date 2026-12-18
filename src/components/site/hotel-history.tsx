@@ -172,7 +172,7 @@ export function HotelHistory() {
             return (
               <article key={slide.heading} className="absolute inset-0" aria-hidden={!isActive}>
                 <div
-                  className={`absolute inset-x-4 top-16 h-[40svh] ${compactGallery ? " grid grid-cols-2 grid-rows-2 gap-2" : `flex items-stretch ${multiple ? "flex-col gap-2" : ""}`} ${SLIDE_TRANSITION} ${
+                  className={`absolute inset-x-4 top-28 h-[34svh] ${compactGallery ? " grid grid-cols-2 grid-rows-2 gap-2" : `flex items-stretch ${multiple ? "flex-col gap-2" : ""}`} ${SLIDE_TRANSITION} ${
                     isActive ? "translate-y-0" : "translate-y-[100svh]"
                   }`}
                 >
@@ -217,7 +217,7 @@ export function HotelHistory() {
             return (
               <article key={slide.heading} className="absolute inset-0" aria-hidden={!isActive}>
                 <div
-                  className={`absolute inset-x-0 top-24 bottom-0 ${index === 0 ? "w-full" : "w-1/2"} ${index === 0 ? " grid grid-cols-2 grid-rows-[1.2fr_1fr] gap-3 px-6 pb-6" : compactGallery ? "grid grid-cols-2 grid-rows-2 gap-3" : `flex flex-col items-stretch justify-center ${multiple ? "gap-2" : ""}`} ${SLIDE_TRANSITION} ${
+                  className={`absolute inset-x-0 top-40 bottom-0 ${index === 0 ? "w-full" : "w-1/2"} ${index === 0 ? " grid grid-cols-2 grid-rows-[1.2fr_1fr] gap-3 px-6 pb-6" : compactGallery ? "grid grid-cols-2 grid-rows-2 gap-3" : `flex flex-col items-stretch justify-center ${multiple ? "gap-2" : ""}`} ${SLIDE_TRANSITION} ${
                     isActive ? "translate-y-0" : "translate-y-full"
                   }`}
                 >

@@ -65,7 +65,7 @@ function Index() {
 
       <HotelHistory />
       <section className="relative isolate z-0 h-[clamp(480px,72svh,640px)] overflow-hidden border-y border-[#c9a84c]/40 bg-[#f5efe3]">
-        <ShowcaseHeroCarousel className="h-full" autoplay autoplayDelay={4000} items={[{ title: "La fachada", image: media.fachada, accent: "#0b2340" }, { title: "El patio", image: media.patioTragaluz, accent: "#c9a84c" }, { title: "Habitaciones", image: media.habitacionDeluxe, accent: "#0b2340" }, { title: "La mesa", image: media.mesaTalavera, accent: "#c9a84c" }, { title: "Salón de cantera", image: media.salonCantera, accent: "#0b2340" }, { title: "La escalera", image: media.escalera, accent: "#c9a84c" }, { title: "Café de mañana", image: media.cafeManana, accent: "#0b2340" }, { title: "Eventos", image: media.patioEvento, accent: "#c9a84c" }, { title: "Habitación King", image: media.habitacionKing, accent: "#0b2340" }]} />
+        <ShowcaseHeroCarousel className="h-full" autoplay autoplayDelay={4000} items={[{ title: "La fachada", image: media.fachada, accent: "#0b2340" }, { title: "El patio", image: media.patioTragaluz, accent: "#c9a84c" }, { title: "La mesa", image: media.mesaTalavera, accent: "#c9a84c" }, { title: "Salón de cantera", image: media.salonCantera, accent: "#0b2340" }, { title: "La escalera", image: media.escalera, accent: "#c9a84c" }, { title: "Café de mañana", image: media.cafeManana, accent: "#0b2340" }, { title: "Eventos", image: media.patioEvento, accent: "#c9a84c" }]} />
       </section>
 
       <ServicesSection />      
