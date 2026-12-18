@@ -1,0 +1,58 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { PageHero } from "@/components/site/page-hero";
+import { FaqSection } from "@/components/site/faq-section";
+import { BookingBar } from "@/components/site/booking-bar";
+import { media } from "@/lib/media";
+import { hotel } from "@/lib/hotel";
+import { useSiteLanguage } from "@/lib/site-language";
+
+export const Route = createFileRoute("/eventos")({
+  head: () => ({
+    meta: [
+      { title: "Eventos · Hotel Suites Virreynal" },
+      {
+        name: "description",
+        content: "Eventos en Hotel Suites Virreynal, Teziutlán: salón de eventos, patio colonial y noche de cantantes. Solicite su cotización.",
+      },
+    ],
+  }),
+  component: EventosPage,
+});
+
+function EventosPage() {
+  const { t } = useSiteLanguage();
+  const cards = [
+    { image: media.galeria10, title: t("Salón de eventos", "Events hall"), text: t("Nuestro salón de eventos es el escenario ideal para bodas, XV años, bautizos y reuniones con el encanto colonial del Virreynal.", "Our events hall is the ideal setting for weddings, quinceañeras, baptisms and gatherings with Virreynal's colonial charm.") },
+    { image: media.patioEvento, title: t("Patio colonial", "Colonial courtyard"), text: t("Celebre bajo los arcos de cantera de nuestro patio central, con la luz natural de la sierra poblana.", "Celebrate beneath the stone arches of our central courtyard, in the natural light of the Puebla highlands.") },
+    { image: media.nocheCantante, title: t("Noche de cantantes", "Singers' night"), text: t("Cada viernes el patio se llena de música en vivo con talentos locales. Pregunte por la programación de su visita.", "Every Friday the courtyard fills with live music from local talent. Ask about the programme during your visit.") },
+  ];
+  return (
+    <>
+      <PageHero image={media.patioEvento} eyebrow="Hotel Suites Virreynal" title={t("Eventos", "Events")} />
+      <section className="bg-navy px-5 py-14 text-white sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">{t("Celebre en el Virreynal", "Celebrate at Virreynal")}</p>
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl">{t("Salón de eventos y patio colonial", "Events hall and colonial courtyard")}</h2>
+          <p className="mt-4 max-w-3xl text-white/85">{t("Bodas, XV años, bautizos y reuniones con el encanto colonial del Virreynal, en el centro de Teziutlán.", "Weddings, quinceañeras, baptisms and gatherings with Virreynal's colonial charm, in the centre of Teziutlán.")}</p>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {cards.map((card) => (
+              <article key={card.title} className="overflow-hidden rounded-2xl border border-gold/40 bg-white/5">
+                <img src={card.image} alt={card.title} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+                <div className="p-5">
+                  <h3 className="font-display text-xl text-gold">{card.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/85">{card.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a href={hotel.reservationWhatsAppHref} target="_blank" rel="noreferrer" className="rounded-full bg-gold px-6 py-3 text-sm font-semibold uppercase tracking-wide text-navy">{t("Solicitar cotización", "Request a quote")}</a>
+            <Link to="/contacto" className="rounded-full border border-gold px-6 py-3 text-sm font-semibold uppercase tracking-wide text-gold">{t("Contacto", "Contact")}</Link>
+          </div>
+        </div>
+      </section>
+      <FaqSection />
+      <BookingBar />
+    </>
+  );
+}
