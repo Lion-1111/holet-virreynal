@@ -184,7 +184,7 @@ html:has(.christmas-scene--intro) header {
 }
 
 html.christmas-intro-active .whatsapp-button,
-body:has(.christmas-scene--intro) .whatsapp-button {
+body:has(.christmas-scene--intro) .whatsapp-button, html.christmas-intro-active .floating-whatsapp-button, html.christmas-intro-active .floating-call-button, html.christmas-intro-active .tcc-root, body:has(.christmas-scene--intro) .floating-whatsapp-button, body:has(.christmas-scene--intro) .floating-call-button, body:has(.christmas-scene--intro) .tcc-root {
   display: none;
 }
 

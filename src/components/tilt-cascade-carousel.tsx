@@ -109,7 +109,7 @@ export function targetFor(i: number, target: number, n: number, loop: boolean): 
 }
 
 const CSS =
-  ".tcc-root{position:relative;overflow:hidden;display:grid;place-items:center;width:100%;" +
+  ".tcc-root{position:relative;z-index:0;isolation:isolate;overflow:hidden;display:grid;place-items:center;width:100%;" +
   "color:var(--color-foreground,#262626);user-select:none;-webkit-user-select:none;touch-action:pan-y;" +
   "outline:none;-webkit-tap-highlight-color:transparent}" +
   ".tcc-root:focus-visible{box-shadow:inset 0 0 0 2px var(--color-primary,#171717)}" +
