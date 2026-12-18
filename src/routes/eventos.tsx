@@ -29,6 +29,12 @@ function EventosPage() {
   return (
     <>
       <PageHero image={media.patioEvento} eyebrow="Hotel Suites Virreynal" title={t("Eventos", "Events")} />
+      <section className="bg-navy px-5 pt-12 text-center text-white sm:px-8">
+        <h2 className="font-display text-3xl text-gold sm:text-4xl">{t("Posadas y eventos navideños", "Christmas posadas and events")}</h2>
+        <p className="mx-auto mt-3 max-w-xl text-white/85">{t("Celebre su posada o evento navideño en el Virreynal. Escríbanos por WhatsApp para cotizar su fecha.", "Celebrate your Christmas posada or event at Virreynal. Message us on WhatsApp for a quote for your date.")}</p>
+        <video className="mx-auto mt-6 aspect-[9/16] max-h-[72svh] w-full max-w-[min(22rem,calc(72svh*9/16))] rounded-2xl object-cover shadow-2xl" src="/videos/posadas-virreynal.mp4" poster={media.patioEvento} autoPlay muted loop playsInline controls preload="metadata" aria-label={t("Video de posadas y eventos navideños", "Video of Christmas posadas and events")} />
+        <a href={hotel.reservationWhatsAppHref} target="_blank" rel="noreferrer" className="mt-6 inline-block rounded-full bg-gold px-6 py-3 text-sm font-semibold uppercase tracking-wide text-navy transition hover:brightness-110">{t("Cotizar por WhatsApp", "Get a quote on WhatsApp")}</a>
+      </section>
       <section className="bg-navy px-5 py-14 text-white sm:px-8">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">{t("Celebre en el Virreynal", "Celebrate at Virreynal")}</p>
