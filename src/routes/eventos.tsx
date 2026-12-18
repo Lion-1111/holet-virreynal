@@ -27,44 +27,55 @@ function EventosPage() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    let soundOn = false;
+    let inView = false;
+    let gestureSeen = Boolean(navigator.userActivation?.hasBeenActive);
     const events = ["pointerdown", "touchend", "click", "keydown", "wheel", "scroll"] as const;
-    let observer: IntersectionObserver;
-    function cleanup() {
-      events.forEach((event) => window.removeEventListener(event, enableSound));
-      observer?.disconnect();
-    }
-    function enableSound() {
-      if (soundOn || !video) return;
+    function playWithSound() {
+      if (!video || !inView) return;
       video.muted = false;
       video.volume = 1;
       video
         .play()
         .then(() => {
-          soundOn = true;
-          cleanup();
+          gestureSeen = true;
         })
         .catch(() => {
+          if (!inView) return;
           video.muted = true;
           void video.play().catch(() => undefined);
         });
     }
-    observer = new IntersectionObserver(
+    function onGesture() {
+      gestureSeen = true;
+      if (inView) playWithSound();
+    }
+    const observer = new IntersectionObserver(
       (entries) => {
-        if (
-          entries.some((entry) => entry.isIntersecting) &&
-          navigator.userActivation?.hasBeenActive
-        )
-          enableSound();
+        const entry = entries[0];
+        if (!entry || !video) return;
+        inView = entry.isIntersecting;
+        if (inView) {
+          if (gestureSeen || navigator.userActivation?.hasBeenActive) {
+            playWithSound();
+          } else {
+            video.muted = true;
+            void video.play().catch(() => undefined);
+          }
+        } else {
+          video.pause();
+          video.muted = true;
+        }
       },
       { threshold: 0.35 },
     );
     observer.observe(video);
     events.forEach((event) =>
-      window.addEventListener(event, enableSound, { passive: true }),
+      window.addEventListener(event, onGesture, { passive: true }),
     );
-    return cleanup;
-  }, []);
+    return () => {
+      observer.disconnect();
+      events.forEach((event) => window.removeEventListener(event, onGesture));
+    };  }, []);
 
   const cards = [
     { image: media.galeria10, title: t("Salón de eventos", "Events hall"), text: t("Nuestro salón de eventos es el escenario ideal para bodas, XV años, bautizos y reuniones con el encanto colonial del Virreynal.", "Our events hall is the ideal setting for weddings, quinceañeras, baptisms and gatherings with Virreynal's colonial charm.") },
