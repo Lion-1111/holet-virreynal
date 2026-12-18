@@ -34,6 +34,10 @@ export function WhatsAppButton(): ReactElement {
         title="WhatsApp +52 231 138 0551"
         className="floating-whatsapp-button fixed bottom-[168px] right-5 md:bottom-[92px] z-40 grid size-[60px] place-items-center rounded-full border-2 border-solid border-white/90 bg-[#25d366] shadow-[0_4px_14px_rgba(0,0,0,.45)] transition-colors hover:bg-[#1ebe5b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25d366]"
       >
+        {/* Etiqueta sobre el botón verde; "whatsapp-button" la oculta durante la intro navideña. */}
+        <span className="whatsapp-button absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold leading-none text-[#075e54] shadow-[0_2px_8px_rgba(0,0,0,0.35)]">
+          {isEnglish ? "Immediate attention" : "Atención inmediata"}
+        </span>
         <svg
           viewBox="0 0 24 24"
           className="block size-[30px]"
