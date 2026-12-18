@@ -131,7 +131,7 @@ export function BookingBar() {
   const selectClass = "h-12 w-full min-w-0 appearance-none bg-transparent pr-8 text-base text-foreground outline-none";
 
   return (
-    <section id="reserva" aria-labelledby="booking-title" className="relative z-20 mx-auto -mt-8 w-full max-w-7xl scroll-mt-6 px-4 text-card-foreground sm:px-8 md:-mt-28 md:px-12">
+    <section id="reserva" aria-labelledby="booking-title" className="relative z-20 mx-auto -mt-8 w-full max-w-7xl scroll-mt-6 px-4 text-card-foreground sm:px-8 md:-mt-10 md:px-12">
       <div className="rounded-2xl border-t-4 border-gold bg-card px-4 py-4 shadow-2xl ring-1 ring-border sm:px-6 sm:py-5">
         <header className="mb-3 flex flex-wrap items-start justify-between gap-3 border-b border-border pb-3">
           <div>          <h2 id="booking-title" className="font-serif text-2xl font-medium sm:text-3xl leading-tight text-foreground text-balance">
