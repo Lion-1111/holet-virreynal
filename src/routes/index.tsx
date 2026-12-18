@@ -7,7 +7,7 @@ import { LocationSection } from "@/components/site/location-section";
 import { BookingBar, MobileBookingBar } from "@/components/site/booking-bar";
 
 import { RoomsCarousel } from "@/components/site/rooms-carousel";
-import TiltCascadeCarousel from "@/components/tilt-cascade-carousel";import { ServicesSection } from "@/components/site/services-section";import { FaqSection } from "@/components/site/faq-section";
+import { HeroCarousel as ShowcaseHeroCarousel } from "@/components/hero-carousel";import { ServicesSection } from "@/components/site/services-section";import { FaqSection } from "@/components/site/faq-section";
 import { media } from "@/lib/media";
 import { WelcomeToTeziutlan } from "@/components/site/welcome-to-teziutlan";
 
@@ -64,8 +64,8 @@ function Index() {
       </section><WelcomeToTeziutlan />
 
       <HotelHistory />
-      <section className="bg-[#f5efe3] py-12 md:py-16 border-y border-[#c9a84c]/40">
-        <TiltCascadeCarousel items={[{ title: "La fachada", src: media.fachada, alt: "Fachada del Hotel Suites Virreynal" }, { title: "El patio", src: media.patioTragaluz, alt: "Patio del Hotel Suites Virreynal" }, { title: "Suite Deluxe", src: media.habitacionDeluxe, alt: "Suite Deluxe del Hotel Suites Virreynal" }, { title: "La mesa", src: media.mesaTalavera, alt: "Restaurante del Hotel Suites Virreynal" }, { title: "Salón de cantera", src: media.salonCantera, alt: "Salón del Hotel Suites Virreynal" }, { title: "La escalera", src: media.escalera, alt: "Escalera del Hotel Suites Virreynal" }, { title: "Café de mañana", src: media.cafeManana, alt: "Desayuno en el Hotel Suites Virreynal" }, { title: "Eventos", src: media.patioEvento, alt: "Patio de eventos del Hotel Suites Virreynal" }, { title: "Habitación King", src: media.habitacionKing, alt: "Habitación King del Hotel Suites Virreynal" }]} height="clamp(380px, 62svh, 520px)" slideSize="clamp(150px, 42vw, 340px)" loop autoplay={3500} titles controls background="#f5efe3" color="#0b2340" ariaLabel="Galería de fotos del Hotel Suites Virreynal" className="mx-auto w-full max-w-6xl [&_button]:text-[#b8912f]" />
+      <section className="relative isolate z-0 h-[clamp(480px,72svh,640px)] overflow-hidden border-y border-[#c9a84c]/40 bg-[#f5efe3]">
+        <ShowcaseHeroCarousel className="h-full" autoplay autoplayDelay={4000} items={[{ title: "La fachada", image: media.fachada, accent: "#0b2340" }, { title: "El patio", image: media.patioTragaluz, accent: "#c9a84c" }, { title: "Habitaciones", image: media.habitacionDeluxe, accent: "#0b2340" }, { title: "La mesa", image: media.mesaTalavera, accent: "#c9a84c" }, { title: "Salón de cantera", image: media.salonCantera, accent: "#0b2340" }, { title: "La escalera", image: media.escalera, accent: "#c9a84c" }, { title: "Café de mañana", image: media.cafeManana, accent: "#0b2340" }, { title: "Eventos", image: media.patioEvento, accent: "#c9a84c" }, { title: "Habitación King", image: media.habitacionKing, accent: "#0b2340" }]} />
       </section>
 
       <ServicesSection />      
