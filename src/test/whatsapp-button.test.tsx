@@ -28,6 +28,14 @@ describe("WhatsAppButton", () => {
     expect(whatsapp.className).toContain("bottom-[168px]");
     expect(whatsapp.className).toContain("md:bottom-[92px]");
 
+    // Etiqueta pequeña sobre el botón verde; "whatsapp-button" la oculta
+    // durante la intro navideña, como a los demás flotantes.
+    const label = screen.getByText("Atención inmediata");
+    expect(whatsapp).toContainElement(label);
+    expect(label.className).toContain("whatsapp-button");
+    expect(label.className).toContain("absolute");
+    expect(label.className).toContain("bottom-full");
+
     const call = screen.getByRole("link", { name: "Llamar al hotel" });
     expect(call).toHaveAttribute("href", "tel:+522313120174");
     expect(call.className).toContain("bottom-24");
