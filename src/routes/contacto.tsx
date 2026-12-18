@@ -109,18 +109,16 @@ function Contacto() {
             </div>
           </Reveal>
         </div>
-        <Reveal
-          variant="media"
-          delay={160}
-          className="min-h-[460px] border-8 border-card shadow-xl"
+        <div
+          className="relative h-[460px] w-full min-w-0 overflow-hidden border-8 border-card bg-muted shadow-xl"
         >
           <iframe
             title="Mapa del Hotel Suites Virreynal"
             src={hotel.mapEmbed}
-            className="size-full min-h-[460px]"
-            loading="lazy"
+            className="block h-full w-full max-w-full border-0"
+            loading="eager" width="100%" height="100%" style={{ width: "100%", height: "100%", border: 0, display: "block" }}
           />
-        </Reveal>
+        </div>
       </section>
 
       <section className="bg-navy py-24 text-primary-foreground">

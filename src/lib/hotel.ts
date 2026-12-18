@@ -13,7 +13,7 @@ export const hotel = {
   facebook: "https://www.facebook.com/1962436987406198",
   tripadvisor: "https://www.tripadvisor.com/4398617",
   maps: "https://maps.app.goo.gl/zmz4Ctq3EAkpYUaT8",
-  mapEmbed: "https://www.google.com/maps?q=19.81621768,-97.36053181&z=17&output=embed",
+  mapEmbed: "https://www.google.com/maps?q=Av.%20Miguel%20Hidalgo%20802%2C%20Centro%2C%20Teziutl%C3%A1n%2C%20Puebla%2073800&z=17&hl=es&output=embed",
   rating: "4.1",
   reviews: 158,
   checkIn: "15:00 a 16:00",

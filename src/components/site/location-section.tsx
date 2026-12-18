@@ -47,16 +47,16 @@ export function LocationSection() {
             </div>
           </div>
 
-          <div className="overflow-hidden border border-border bg-card p-2 shadow-sm sm:p-3">
-            <div className="relative h-60 overflow-hidden bg-muted sm:h-72 md:h-[22rem]">
+          <div className="w-full min-w-0 overflow-hidden border border-border bg-card p-2 shadow-sm sm:p-3">
+            <div className="relative h-60 w-full min-w-0 overflow-hidden bg-muted sm:h-72 md:h-[22rem]">
               <iframe
                 title={t(
                   "Mapa interactivo del Hotel Suites Virreynal en Teziutlán",
                   "Interactive map of Hotel Suites Virreynal in Teziutlán",
                 )}
                 src={hotel.mapEmbed}
-                className="absolute inset-0 size-full border-0 grayscale"
-                loading="lazy"
+                className="absolute inset-0 block h-full w-full max-w-full border-0"
+                loading="eager" width="100%" height="100%" style={{ width: "100%", height: "100%", border: 0, display: "block" }}
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
               />
