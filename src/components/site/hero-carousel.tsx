@@ -25,7 +25,7 @@ export function HeroCarousel() {
       />
       <div className="absolute inset-0 bg-linear-to-t from-navy/25 via-navy/5 to-transparent" />
 
-      <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-6 pr-16 text-primary-foreground sm:px-8 sm:pb-10 sm:pr-20 md:px-12 md:pb-14">
+      <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-14 pr-16 text-primary-foreground sm:px-8 sm:pb-16 sm:pr-20 md:px-12 md:pb-32">
         <div className="max-w-2xl">
           <p className="eyebrow text-[0.62rem] tracking-[0.14em] text-gold sm:text-xs">
             {t("Teziutlán · Puebla · México", "Teziutlán · Puebla · Mexico")}

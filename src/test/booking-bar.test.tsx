@@ -1,8 +1,8 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
-import { BookingBar } from "@/components/site/booking-bar";
+import { describe, expect, it, vi } from "vitest";
+import { BookingBar, MobileBookingBar } from "@/components/site/booking-bar";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { SiteLanguageProvider } from "@/lib/site-language-provider";
@@ -19,7 +19,7 @@ function renderBookingComponents() {
     <SiteLanguageProvider>
       <RouterContextProvider router={router}>
         <Header />
-        <BookingBar />
+        <BookingBar />        <MobileBookingBar />
         <Footer />
       </RouterContextProvider>
     </SiteLanguageProvider>,
