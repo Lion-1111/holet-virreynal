@@ -7,7 +7,7 @@ import { useSiteLanguage } from "@/lib/site-language";
 const navItems = [
   { to: "/", es: "Inicio", en: "Home" },
   { to: "/", hash: "nosotros", es: "Nosotros", en: "About us" }, { to: "/habitaciones", es: "Habitaciones", en: "Rooms" },
-  { to: "/", hash: "experiencias", es: "Experiencias", en: "Experiences" }, { to: "/", hash: "restaurante", es: "Restaurante", en: "Restaurant" }, { to: "/", hash: "eventos", es: "Eventos", en: "Events" }, { to: "/", hash: "eventos", es: "Eventos", en: "Events" },
+  { to: "/", hash: "experiencias", es: "Experiencias", en: "Experiences" }, { to: "/", hash: "restaurante", es: "Restaurante", en: "Restaurant" }, { to: "/", hash: "eventos", es: "Eventos", en: "Events" },
   { to: "/contacto", es: "Contactos", en: "Contact" },
 ] as const; const iconLinkClass = "flex size-11 items-center justify-center rounded-full border border-primary-foreground/35 text-primary-foreground transition-colors hover:border-gold hover:text-gold";
 
@@ -180,7 +180,7 @@ export function Header() {
       </div>
 
       <div
-        className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${open ? "max-h-[85vh] opacity-100" : "max-h-0 opacity-0"
+        className={`overflow-y-auto transition-[max-height,opacity] duration-300 ease-out ${open ? "max-h-[85vh] opacity-100" : "max-h-0 opacity-0"
           } bg-[#0e3b2c]`}
       >
         <nav className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-10">
