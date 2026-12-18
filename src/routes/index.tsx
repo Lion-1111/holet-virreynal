@@ -7,7 +7,7 @@ import { LocationSection } from "@/components/site/location-section";
 import { BookingBar, MobileBookingBar } from "@/components/site/booking-bar";
 
 import { RoomsCarousel } from "@/components/site/rooms-carousel";
-import { TiltedGridHero } from "@/components/site/tilted-grid-hero";import { ServicesSection } from "@/components/site/services-section";import { FaqSection } from "@/components/site/faq-section";
+import TiltCascadeCarousel from "@/components/tilt-cascade-carousel";import { ServicesSection } from "@/components/site/services-section";import { FaqSection } from "@/components/site/faq-section";
 import { media } from "@/lib/media";
 import { WelcomeToTeziutlan } from "@/components/site/welcome-to-teziutlan";
 
@@ -65,33 +65,7 @@ function Index() {
 
       <HotelHistory />
       <section className="bg-[#f5efe3] py-12 md:py-16 border-y border-[#c9a84c]/40">
-        <TiltedGridHero
-          className="h-[300px] md:h-[360px]"
-          tileHeight={62}
-          axis={50}
-          curve={70}
-          speed={4}
-          images={[
-            { src: media.fachada, alt: "Fachada del Hotel Suites Virreynal" },
-            { src: media.galeria02, alt: "Hotel Suites Virreynal" },
-            { src: media.galeria01, alt: "Hotel Suites Virreynal" },
-            { src: media.patioTragaluz, alt: "Patio del Hotel Suites Virreynal" },
-            { src: media.galeria04, alt: "Hotel Suites Virreynal" },
-            { src: media.galeria05, alt: "Hotel Suites Virreynal" },
-            { src: media.salonCantera, alt: "Salón del Hotel Suites Virreynal" },
-            { src: media.galeria06, alt: "Hotel Suites Virreynal" },
-            { src: media.galeria09, alt: "Hotel Suites Virreynal" },
-            { src: media.mesaTalavera, alt: "Restaurante del Hotel Suites Virreynal" },
-            { src: media.galeria08, alt: "Hotel Suites Virreynal" },
-            { src: media.galeria13, alt: "Hotel Suites Virreynal" },
-            { src: media.escalera, alt: "Escalera del Hotel Suites Virreynal" },
-            { src: media.galeria10, alt: "Hotel Suites Virreynal" },
-            { src: media.galeria03, alt: "Hotel Suites Virreynal" },
-            { src: media.galeria12, alt: "Hotel Suites Virreynal" },
-            { src: media.cafeManana, alt: "Desayuno en el Hotel Suites Virreynal" },
-            { src: media.galeria14, alt: "Hotel Suites Virreynal" },
-          ]}
-        />
+        <TiltCascadeCarousel items={[{ title: "La fachada", src: media.fachada, alt: "Fachada del Hotel Suites Virreynal" }, { title: "El patio", src: media.patioTragaluz, alt: "Patio del Hotel Suites Virreynal" }, { title: "Suite Deluxe", src: media.habitacionDeluxe, alt: "Suite Deluxe del Hotel Suites Virreynal" }, { title: "La mesa", src: media.mesaTalavera, alt: "Restaurante del Hotel Suites Virreynal" }, { title: "Salón de cantera", src: media.salonCantera, alt: "Salón del Hotel Suites Virreynal" }, { title: "La escalera", src: media.escalera, alt: "Escalera del Hotel Suites Virreynal" }, { title: "Café de mañana", src: media.cafeManana, alt: "Desayuno en el Hotel Suites Virreynal" }, { title: "Eventos", src: media.patioEvento, alt: "Patio de eventos del Hotel Suites Virreynal" }, { title: "Habitación King", src: media.habitacionKing, alt: "Habitación King del Hotel Suites Virreynal" }]} height="520px" slideSize="clamp(200px, 32vw, 340px)" loop autoplay={3500} titles controls background="#f5efe3" color="#0b2340" ariaLabel="Galería de fotos del Hotel Suites Virreynal" className="mx-auto w-full max-w-6xl [&_button]:text-[#b8912f]" />
       </section>
 
       <ServicesSection />      
