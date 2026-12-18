@@ -188,7 +188,7 @@ export function HotelHistory() {
                 </div>
                 <div
                   className={`absolute inset-x-0 top-[55svh] bottom-0 flex items-start overflow-y-auto ${SLIDE_TRANSITION} ${
-                    isActive ? "translate-y-0" : "-translate-y-[100svh]"
+                    isActive ? "translate-y-0 opacity-100 delay-200" : "-translate-y-[100svh] opacity-0 pointer-events-none"
                   }`}
                 >
                   <div className="w-full px-4 py-6 sm:px-6">
@@ -240,7 +240,7 @@ export function HotelHistory() {
 
                 <div
                   className={`${index === 0 ? "absolute right-0 bottom-0 flex h-[42%] w-1/2 items-start" : "absolute inset-y-0 left-1/2 flex w-1/2 items-center"} ${SLIDE_TRANSITION} ${
-                    isActive ? "translate-y-0" : "-translate-y-full"
+                    isActive ? "translate-y-0 opacity-100 delay-200" : "-translate-y-full opacity-0 pointer-events-none"
                   }`}
                 >
                   <div className="w-full px-4 sm:px-8 md:px-12">
