@@ -6,8 +6,8 @@ import { useSiteLanguage } from "@/lib/site-language";
 
 const navItems = [
   { to: "/", icon: Home, es: "Inicio", en: "Home" },
-  { to: "/", hash: "nosotros", icon: Users, es: "Nosotros", en: "About us" }, { to: "/habitaciones", icon: BedDouble, es: "Habitaciones", en: "Rooms" },
-  { to: "/", hash: "experiencias", icon: Sparkles, es: "Experiencias", en: "Experiences" }, { to: "/", hash: "restaurante", icon: UtensilsCrossed, es: "Restaurante", en: "Restaurant" }, { to: "/", hash: "eventos", icon: CalendarDays, es: "Eventos", en: "Events" },
+  { to: "/nosotros", icon: Users, es: "Nosotros", en: "About us" }, { to: "/habitaciones", icon: BedDouble, es: "Habitaciones", en: "Rooms" },
+  { to: "/experiencias", icon: Sparkles, es: "Experiencias", en: "Experiences" }, { to: "/restaurante", icon: UtensilsCrossed, es: "Restaurante", en: "Restaurant" }, { to: "/eventos", icon: CalendarDays, es: "Eventos", en: "Events" },
   { to: "/contacto", icon: Mail, es: "Contactos", en: "Contact" },
 ] as const; const iconLinkClass = "flex size-9 items-center justify-center rounded-full border sm:size-11 border-primary-foreground/35 text-primary-foreground transition-colors hover:border-gold hover:text-gold";
 
