@@ -1,15 +1,15 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronDown, Facebook, Globe, Instagram, MapPin, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, BedDouble, CalendarDays, ChevronDown, Facebook, Globe, Home, Instagram, Mail, MapPin, Menu, Phone, Sparkles, Users, UtensilsCrossed, X } from "lucide-react";
 import { hotel } from "@/lib/hotel";
 import { useSiteLanguage } from "@/lib/site-language";
 
 const navItems = [
-  { to: "/", es: "Inicio", en: "Home" },
-  { to: "/", hash: "nosotros", es: "Nosotros", en: "About us" }, { to: "/habitaciones", es: "Habitaciones", en: "Rooms" },
-  { to: "/", hash: "experiencias", es: "Experiencias", en: "Experiences" }, { to: "/", hash: "restaurante", es: "Restaurante", en: "Restaurant" }, { to: "/", hash: "eventos", es: "Eventos", en: "Events" },
-  { to: "/contacto", es: "Contactos", en: "Contact" },
-] as const; const iconLinkClass = "flex size-11 items-center justify-center rounded-full border border-primary-foreground/35 text-primary-foreground transition-colors hover:border-gold hover:text-gold";
+  { to: "/", icon: Home, es: "Inicio", en: "Home" },
+  { to: "/", hash: "nosotros", icon: Users, es: "Nosotros", en: "About us" }, { to: "/habitaciones", icon: BedDouble, es: "Habitaciones", en: "Rooms" },
+  { to: "/", hash: "experiencias", icon: Sparkles, es: "Experiencias", en: "Experiences" }, { to: "/", hash: "restaurante", icon: UtensilsCrossed, es: "Restaurante", en: "Restaurant" }, { to: "/", hash: "eventos", icon: CalendarDays, es: "Eventos", en: "Events" },
+  { to: "/contacto", icon: Mail, es: "Contactos", en: "Contact" },
+] as const; const iconLinkClass = "flex size-9 items-center justify-center rounded-full border sm:size-11 border-primary-foreground/35 text-primary-foreground transition-colors hover:border-gold hover:text-gold";
 
 export function Header() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -18,7 +18,7 @@ export function Header() {
   const isEnglish = language === "en";
   const nav = navItems.map((item) => ({
     to: item.to, hash: "hash" in item ? item.hash : undefined,
-    label: isEnglish ? item.en : item.es,
+    icon: item.icon, label: isEnglish ? item.en : item.es,
   }));
   const [open, setOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -179,33 +179,31 @@ export function Header() {
         </div>
       </div>
 
-      <div
-        className={`overflow-y-auto transition-[max-height,opacity] duration-300 ease-out ${open ? "max-h-[85vh] opacity-100" : "max-h-0 opacity-0"
+      <button type="button" aria-hidden="true" tabIndex={-1} onClick={() => setOpen(false)} className={open ? "fixed left-0 top-0 z-40 h-dvh w-screen cursor-default bg-navy/60 opacity-100 transition-opacity duration-300" : "pointer-events-none fixed left-0 top-0 z-40 h-dvh w-screen cursor-default bg-navy/60 opacity-0 transition-opacity duration-300"} /><div className={`fixed right-0 top-0 z-50 flex h-dvh w-1/2 flex-col overflow-y-auto border-l border-primary-foreground/15 shadow-2xl transition-transform duration-300 ease-out sm:w-96 ${open ? "translate-x-0" : "invisible translate-x-full"
           } bg-[#0e3b2c]`}
       >
-        <nav className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-10">
-          <p className="pb-3 font-display text-3xl text-primary-foreground">{language === "es" ? "Menú" : "Menu"}</p><ul className="border-t border-primary-foreground/15">
-            {nav.map((n, i) => (
+        <nav className="flex flex-1 flex-col px-4 pb-6 pt-4 sm:px-6 sm:pb-8 sm:pt-5">
+          <div className="flex items-center justify-between gap-2 pb-4"><p className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-gold sm:text-xs">{language === "es" ? "Menú" : "Menu"}</p><button type="button" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} aria-label={t("Cerrar menú", "Close menu")} className="flex size-9 shrink-0 items-center justify-center rounded-full border border-primary-foreground/40 text-primary-foreground transition-colors hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"><X className="size-4" aria-hidden="true" /></button></div><ul className="border-t border-primary-foreground/15">
+            {nav.map((n, i) => { const Icon = n.icon; return (
               <li key={n.label}>
                 <Link
                   to={n.to} hash={n.hash}
                   activeOptions={{ exact: true }}
                   tabIndex={open ? 0 : -1}
                   style={{ transitionDelay: open ? `${60 + i * 50}ms` : "0ms" }}
-                  className={`group flex items-center justify-between border-b border-primary-foreground/10 py-4 transition-all duration-300 data-[status=active]:text-gold ${open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+                  className={`group flex items-center gap-2.5 border-b border-primary-foreground/10 py-3.5 text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-primary-foreground transition-all duration-300 hover:text-gold data-[status=active]:text-gold sm:gap-3 sm:py-4 sm:text-sm sm:tracking-[0.14em] ${open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
                     }`}
                 >
-                  <span className="font-display text-3xl text-primary-foreground group-hover:text-gold sm:text-4xl">
+                  <Icon className="size-5 shrink-0 text-gold" aria-hidden="true" /><span className="min-w-0">
                     {n.label}
                   </span>
-                  <ArrowUpRight className="size-5 shrink-0 text-gold opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <ArrowUpRight className="ml-auto hidden size-4 shrink-0 text-gold opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:block" />
                 </Link>
-              </li>
-            ))}
+              </li> ); })}
           </ul>
 
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-3">
+          <div className="mt-auto flex flex-col gap-4 pt-6">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <a href={hotel.facebook} aria-label="Facebook" target="_blank" rel="noreferrer" className={iconLinkClass}>
                 <Facebook className="size-5" />
                 {""}
@@ -215,7 +213,7 @@ export function Header() {
                   aria-label={isEnglish ? "Directions" : "Cómo llegar"}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex size-11 items-center justify-center rounded-full border border-primary-foreground/35 text-primary-foreground transition-colors hover:border-gold hover:text-gold"
+                  className="flex size-9 items-center justify-center rounded-full border sm:size-11 border-primary-foreground/35 text-primary-foreground transition-colors hover:border-gold hover:text-gold"
                 >
                 <MapPin className="size-5" /></a><a href={hotel.phoneHref} aria-label="Llamar" className={iconLinkClass}><Phone className="size-5" />
                 {""}
@@ -223,7 +221,7 @@ export function Header() {
             </div>
             <a
               href={hotel.reservationWhatsAppHref} target="_blank" rel="noreferrer"
-              className="bg-gold font-display text-lg px-7 py-3.5 text-center text-navy transition-colors duration-300 hover:bg-primary-foreground"
+              className="bg-gold px-4 py-3 text-[0.8rem] font-semibold uppercase tracking-[0.12em] sm:px-6 sm:text-sm text-center text-navy transition-colors duration-300 hover:bg-primary-foreground"
             >
               {isEnglish ? "Book my stay" : "Reservar mi estancia"}
             </a>
