@@ -160,7 +160,7 @@ export function HotelHistory() {
         className="relative border-b border-gold/30 lg:hidden"
         style={{ height: `${total * 100}svh` }}
       >
-        <div className="sticky top-0 h-[100svh] overflow-hidden bg-[oklch(0.16_0.05_270)]">
+        <div className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden bg-[oklch(0.16_0.05_270)]">
           <h2 className="absolute inset-x-4 top-3 z-20 mx-auto max-w-sm text-balance text-center font-display text-[clamp(1.8rem,8vw,2.4rem)] leading-[1.05] text-primary-foreground">
             {t("Conoce", "Discover")}{" "}
             <span className="italic text-gold">{t("nuestra historia", "our story")}</span>
@@ -205,7 +205,7 @@ export function HotelHistory() {
         className="relative hidden border-b border-gold/30 lg:block"
         style={{ height: `${total * 100}vh` }}
       >
-        <div className="sticky top-0 h-screen overflow-hidden bg-[oklch(0.16_0.05_270)]">
+        <div className="sticky top-20 h-[calc(100svh-5rem)] overflow-hidden bg-[oklch(0.16_0.05_270)]">
           <h2 className="absolute left-8 top-6 z-20 w-[calc(50%-4rem)] text-balance text-center font-display text-4xl leading-[1.05] text-primary-foreground xl:text-5xl">
             {t("Conoce", "Discover")}{" "}
             <span className="italic text-gold">{t("nuestra historia", "our story")}</span>
@@ -217,7 +217,7 @@ export function HotelHistory() {
             return (
               <article key={slide.heading} className="absolute inset-0" aria-hidden={!isActive}>
                 <div
-                  className={`absolute inset-x-0 top-40 bottom-0 ${index === 0 ? "w-full" : "w-1/2"} ${index === 0 ? " grid grid-cols-2 grid-rows-[1.2fr_1fr] gap-3 px-6 pb-6" : compactGallery ? "grid grid-cols-2 grid-rows-2 gap-3" : `flex flex-col items-stretch justify-center ${multiple ? "gap-2" : ""}`} ${SLIDE_TRANSITION} ${
+                  className={`absolute inset-x-0 top-28 bottom-0 ${index === 0 ? "w-full" : "w-1/2"} ${index === 0 ? " grid grid-cols-2 grid-rows-[1.2fr_1fr] gap-3 px-6 pb-6" : compactGallery ? "grid grid-cols-2 grid-rows-2 gap-3" : `flex flex-col items-stretch justify-center ${multiple ? "gap-2" : ""}`} ${SLIDE_TRANSITION} ${
                     isActive ? "translate-y-0" : "translate-y-full"
                   }`}
                 >
