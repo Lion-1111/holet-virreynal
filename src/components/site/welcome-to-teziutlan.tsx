@@ -21,7 +21,7 @@ export function WelcomeToTeziutlan() {
 
   return (
     <section
-      ref={sectionRef}
+      id="nosotros" ref={sectionRef}
       aria-labelledby="welcome-teziutlan-heading"
       className="relative h-[210svh] bg-background"
     >

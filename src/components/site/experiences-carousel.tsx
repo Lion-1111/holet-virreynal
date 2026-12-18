@@ -84,11 +84,11 @@ export function ExperiencesCarousel() {
           const title = t(experience.title, experience.titleEn);
           return (
             <article
-              key={experience.title}
+              key={experience.title} id={experience.title.toLowerCase()}
               data-experience-card
               aria-label={`${title}, ${index + 1} ${t("de", "of")} ${experiences.length}`}
               aria-roledescription={t("diapositiva", "slide")}
-              className="group relative h-[22rem] w-[min(78vw,22rem)] shrink-0 snap-start overflow-hidden rounded-2xl bg-navy sm:h-[25rem] md:h-[28rem]"
+              className="group relative h-[22rem] scroll-mt-28 w-[min(78vw,22rem)] shrink-0 snap-start overflow-hidden rounded-2xl bg-navy sm:h-[25rem] md:h-[28rem]"
             >
               <img
                 src={experience.image}
