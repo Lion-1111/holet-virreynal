@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/page-hero";
 import { ExperiencesCarousel } from "@/components/site/experiences-carousel";
-import { WelcomeToTeziutlan } from "@/components/site/welcome-to-teziutlan";
+import { LocationSection } from "@/components/site/location-section";
 import { FaqSection } from "@/components/site/faq-section";
 import { BookingBar } from "@/components/site/booking-bar";
 import { media } from "@/lib/media";
@@ -25,7 +25,7 @@ function ExperienciasPage() {
     <>
       <PageHero image={media.patioTragaluz} eyebrow="Hotel Suites Virreynal" title="Experiencias" />
       <ExperiencesCarousel />
-      <WelcomeToTeziutlan />
+      <LocationSection />
       <FaqSection />
       <BookingBar />
     </>
