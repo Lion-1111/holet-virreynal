@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/page-hero";
 import { FaqSection } from "@/components/site/faq-section";
@@ -21,6 +22,50 @@ export const Route = createFileRoute("/eventos")({
 
 function EventosPage() {
   const { t } = useSiteLanguage();
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    let soundOn = false;
+    const events = ["pointerdown", "touchend", "click", "keydown", "wheel", "scroll"] as const;
+    let observer: IntersectionObserver;
+    function cleanup() {
+      events.forEach((event) => window.removeEventListener(event, enableSound));
+      observer?.disconnect();
+    }
+    function enableSound() {
+      if (soundOn || !video) return;
+      video.muted = false;
+      video.volume = 1;
+      video
+        .play()
+        .then(() => {
+          soundOn = true;
+          cleanup();
+        })
+        .catch(() => {
+          video.muted = true;
+          void video.play().catch(() => undefined);
+        });
+    }
+    observer = new IntersectionObserver(
+      (entries) => {
+        if (
+          entries.some((entry) => entry.isIntersecting) &&
+          navigator.userActivation?.hasBeenActive
+        )
+          enableSound();
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(video);
+    events.forEach((event) =>
+      window.addEventListener(event, enableSound, { passive: true }),
+    );
+    return cleanup;
+  }, []);
+
   const cards = [
     { image: media.galeria10, title: t("Salón de eventos", "Events hall"), text: t("Nuestro salón de eventos es el escenario ideal para bodas, XV años, bautizos y reuniones con el encanto colonial del Virreynal.", "Our events hall is the ideal setting for weddings, quinceañeras, baptisms and gatherings with Virreynal's colonial charm.") },
     { image: media.patioEvento, title: t("Patio colonial", "Colonial courtyard"), text: t("Celebre bajo los arcos de cantera de nuestro patio central, con la luz natural de la sierra poblana.", "Celebrate beneath the stone arches of our central courtyard, in the natural light of the Puebla highlands.") },
@@ -32,7 +77,7 @@ function EventosPage() {
       <section className="bg-navy px-5 pt-12 text-center text-white sm:px-8">
         <h2 className="font-display text-3xl text-gold sm:text-4xl">{t("Posadas y eventos navideños", "Christmas posadas and events")}</h2>
         <p className="mx-auto mt-3 max-w-xl text-white/85">{t("Celebre su posada o evento navideño en el Virreynal. Escríbanos por WhatsApp para cotizar su fecha.", "Celebrate your Christmas posada or event at Virreynal. Message us on WhatsApp for a quote for your date.")}</p>
-        <video className="mx-auto mt-6 aspect-[9/16] max-h-[72svh] w-full max-w-[min(22rem,calc(72svh*9/16))] rounded-2xl object-cover shadow-2xl" src="/videos/posadas-virreynal.mp4" poster={media.patioEvento} autoPlay muted loop playsInline controls preload="metadata" aria-label={t("Video de posadas y eventos navideños", "Video of Christmas posadas and events")} />
+        <video ref={videoRef} className="mx-auto mt-6 aspect-[9/16] max-h-[72svh] w-full max-w-[min(22rem,calc(72svh*9/16))] rounded-2xl object-cover shadow-2xl" src="/videos/posadas-virreynal.mp4" poster={media.patioEvento} autoPlay muted loop playsInline controls preload="metadata" aria-label={t("Video de posadas y eventos navideños", "Video of Christmas posadas and events")} />
         <a href={hotel.reservationWhatsAppHref} target="_blank" rel="noreferrer" className="mt-6 inline-block rounded-full bg-gold px-6 py-3 text-sm font-semibold uppercase tracking-wide text-navy transition hover:brightness-110">{t("Cotizar por WhatsApp", "Get a quote on WhatsApp")}</a>
       </section>
       <section className="bg-navy px-5 py-14 text-white sm:px-8">
