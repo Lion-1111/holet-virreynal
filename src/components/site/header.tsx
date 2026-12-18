@@ -84,7 +84,7 @@ export function Header() {
           ? `sticky top-0 z-50 border-b border-navy/10 bg-white text-navy transition-shadow duration-300 ${scrolled ? "shadow-md" : ""
           }`
           : `fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open
-            ? "bg-[#0e3b2c]/95 shadow-lg backdrop-blur"
+            ? "bg-navy/95 shadow-lg backdrop-blur"
             : "bg-linear-to-b from-navy/70 to-transparent"
           }`
       }
@@ -180,7 +180,7 @@ export function Header() {
       </div>
 
       <button type="button" aria-hidden="true" tabIndex={-1} onClick={() => setOpen(false)} className={open ? "fixed left-0 top-0 z-40 h-dvh w-screen cursor-default bg-navy/60 opacity-100 transition-opacity duration-300" : "pointer-events-none fixed left-0 top-0 z-40 h-dvh w-screen cursor-default bg-navy/60 opacity-0 transition-opacity duration-300"} /><div className={`fixed right-0 top-0 z-50 flex h-dvh w-1/2 flex-col overflow-y-auto border-l border-primary-foreground/15 shadow-2xl transition-transform duration-300 ease-out sm:w-96 ${open ? "translate-x-0" : "invisible translate-x-full"
-          } bg-[#0e3b2c]`}
+          } bg-navy`}
       >
         <nav className="flex flex-1 flex-col px-4 pb-6 pt-4 sm:px-6 sm:pb-8 sm:pt-5">
           <div className="flex items-center justify-between gap-2 pb-4"><p className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-gold sm:text-xs">{language === "es" ? "Menú" : "Menu"}</p><button type="button" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} aria-label={t("Cerrar menú", "Close menu")} className="flex size-9 shrink-0 items-center justify-center rounded-full border border-primary-foreground/40 text-primary-foreground transition-colors hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"><X className="size-4" aria-hidden="true" /></button></div><ul className="border-t border-primary-foreground/15">
