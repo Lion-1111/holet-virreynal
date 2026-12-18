@@ -187,7 +187,7 @@ export function HotelHistory() {
                   ))}
                 </div>
                 <div
-                  className={`absolute inset-x-0 top-[55svh] bottom-0 flex items-start overflow-y-auto ${SLIDE_TRANSITION} ${
+                  className={`absolute inset-x-0 top-[55svh] bottom-20 flex items-start overflow-y-auto ${SLIDE_TRANSITION} ${
                     isActive ? "translate-y-0 opacity-100 delay-200" : "-translate-y-[100svh] opacity-0 pointer-events-none"
                   }`}
                 >
