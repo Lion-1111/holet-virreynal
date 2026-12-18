@@ -46,7 +46,7 @@ function Contacto() {
   return (
     <>
       <PageHero image={media.galeria13} eyebrow="Contacto" title="Le esperamos" />
-      <section className="mx-auto grid max-w-7xl gap-16 px-6 py-20 md:grid-cols-2">
+      <section className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)] gap-16 px-6 py-20 md:grid-cols-2 [&>*]:min-w-0">
         <div>
           <Reveal>
             <h2 className="text-5xl">Reservaciones e informes</h2>
