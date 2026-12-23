@@ -97,9 +97,9 @@ export function Header() {
           <img
             src="/images/logo-virreynal-hotel-suites.png"
             alt="Hotel Suites Virreynal"
-            width={952}
-            height={292}
-            className={`w-auto ${isHome ? "h-11 sm:h-14 [filter:brightness(0.55)_saturate(1.4)_contrast(1.1)]" : "h-10 sm:h-12"}`}
+            width={2752}
+            height={726}
+            className={`w-auto ${isHome ? "h-11 sm:h-14" : "h-10 sm:h-12 [filter:brightness(0)_invert(1)]"}`}
           />
         </Link>
 
