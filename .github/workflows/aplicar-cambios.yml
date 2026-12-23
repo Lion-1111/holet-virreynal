@@ -75,10 +75,10 @@ jobs:
               s=s.replace('className="flex size-11 items-center justify-center text-primary-foreground','className="flex size-11 items-center justify-center text-primary-foreground xl:hidden',1)
           guardar(p,s)
           # Historia último párrafo pinturas
-          p='src/routes/nosotros.tsx'; s=leer(p)
+          p='src/components/site/hotel-history.tsx'; s=leer(p)
           parrafo='Ha sido sede de innumerables eventos sociales, culturales, gastronómicos y políticos. Su arquitectura forma parte del patrimonio cultural de Teziutlán, ya que en sus instalaciones se exhiben pinturas al óleo sobre corcho realizados por el pintor poblano Faustino Salazar García.'
           if parrafo not in s:
-              s,n=re.subn(r'(Desde su apertura.*?</p>)', lambda m: m.group(1)+NL+'              <p className="mt-4 text-base leading-relaxed text-ink/75">'+parrafo+'</p>', s, count=1, flags=re.S)
+              capitulo='  {'+NL+'    images: [{ src: "/images/hero/image-46efbe66.png", alt: "Salón con pinturas del Hotel Suites Virreynal" }],'+NL+'    eyebrow: "NUESTRA HISTORIA", eyebrowEn: "OUR HISTORY",'+NL+'    heading: "Patrimonio y pinturas", headingEn: "Heritage and paintings",'+NL+'    text: "'+parrafo+'",'+NL+'    textEn: "It has hosted countless social, cultural, gastronomic and political events. Its architecture is part of the cultural heritage of Teziutlán, as oil-on-cork paintings by Puebla painter Faustino Salazar García are exhibited in its facilities.",'+NL+'  },'+NL; cabeza,resto=s.split(NL+'];'+NL,1); s=cabeza+NL+capitulo+'];'+NL+resto; n=1
               assert n==1, 'historia'
           guardar(p,s)
           # Eventos fotos reales añadidas, sin tanatología
