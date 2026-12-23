@@ -72,11 +72,12 @@ jobs:
           if 'Galería' not in s:
               s=s.replace(contacto,'  { to: "/galeria", icon: Images, es: "Galería", en: "Gallery" },\n  { to: "/contacto", hash: "ubicacion", icon: MapPin, es: "Ubicación", en: "Location" },\n'+contacto,1)
           assert 'Galería' in s and 'Ubicación' in s
-          if 'xl:inline' not in s:
-              cabeza, resto = s.split('nav.map',1)
-              resto2, n = re.subn(r'(<item\.icon[^>]*/>)', r'\1<span className="hidden text-[11px] font-semibold uppercase tracking-[0.12em] xl:inline">{item.label}</span>', resto, count=1)
-              assert n==1, 'No se encontró item.icon tras nav.map'
-              s=cabeza+'nav.map'+resto2
+          if 'aria-label="Principal"' not in s:
+              ancla='<div className="flex shrink-0 items-center gap-2 sm:gap-4">'
+              assert ancla in s, 'No se encontró el ancla del menú'
+              menu='<nav className="hidden items-center gap-3 xl:flex" aria-label="Principal">{nav.map((n) => (<Link key={n.label} to={n.to} hash={n.hash} className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.08em] text-primary-foreground/85 transition hover:text-gold">{n.label}</Link>))}</nav>
+        '
+              s=s.replace(ancla,menu+ancla,1); s=s.replace('max-w-7xl','max-w-[1600px]',1); s=s.replace('className="flex size-11 items-center justify-center text-primary-foreground','className="flex size-11 items-center justify-center text-primary-foreground xl:hidden',1)
           guardar(p,s)
           p='src/routes/nosotros.tsx'; s=leer(p)
           parrafo='Ha sido sede de innumerables eventos sociales, culturales, gastronómicos y políticos. Su arquitectura forma parte del patrimonio cultural de Teziutlán, ya que en sus instalaciones se exhiben pinturas al óleo sobre corcho realizados por el pintor poblano Faustino Salazar García.'
