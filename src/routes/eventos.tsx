@@ -7,6 +7,8 @@ import { media } from "@/lib/media";
 import { hotel } from "@/lib/hotel";
 import { useSiteLanguage } from "@/lib/site-language";
 
+const fotosReales = Object.values(import.meta.glob("../assets/eventos-reales/*.jpg", { eager: true, query: "?url", import: "default" })) as string[];
+
 export const Route = createFileRoute("/eventos")({
   head: () => ({
     meta: [
@@ -113,7 +115,14 @@ function EventosPage() {
           </div>
         </div>
       </section>
-      <FaqSection />
+      <section className="bg-navy px-5 py-14 text-white sm:px-8">
+      <h2 className="font-display text-4xl text-gold">Momentos <span className="italic text-gold">reales</span></h2>
+      <p className="mt-3 max-w-2xl text-white/85">Celebraciones y encuentros vividos en nuestros salones.</p>
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {fotosReales.map((src, i) => (<img key={src} src={src} alt={`Evento real en Hotel Suites Virreynal ${i + 1}`} className="aspect-[4/3] w-full rounded-2xl object-cover" loading="lazy" />))}
+      </div>
+    </section>
+    <FaqSection />
       <BookingBar />
     </>
   );

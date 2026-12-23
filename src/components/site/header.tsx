@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, BedDouble, CalendarDays, ChevronDown, Facebook, Globe, Home, Instagram, Mail, MapPin, Menu, Phone, Sparkles, Users, UtensilsCrossed, X } from "lucide-react";
+import { ArrowUpRight, BedDouble, CalendarDays, ChevronDown, Facebook, Globe, Images, Home, Instagram, Mail, MapPin, Menu, Phone, Sparkles, Users, UtensilsCrossed, X } from "lucide-react";
 import { hotel } from "@/lib/hotel";
 import { useSiteLanguage } from "@/lib/site-language";
 
@@ -8,6 +8,8 @@ const navItems = [
   { to: "/", icon: Home, es: "Inicio", en: "Home" },
   { to: "/nosotros", icon: Users, es: "Nosotros", en: "About us" }, { to: "/habitaciones", icon: BedDouble, es: "Habitaciones", en: "Rooms" },
   { to: "/experiencias", icon: Sparkles, es: "Experiencias", en: "Experiences" }, { to: "/restaurante", icon: UtensilsCrossed, es: "Restaurante", en: "Restaurant" }, { to: "/eventos", icon: CalendarDays, es: "Eventos", en: "Events" },
+  { to: "/galeria", icon: Images, es: "Galería", en: "Gallery" },
+  { to: "/contacto", hash: "ubicacion", icon: MapPin, es: "Ubicación", en: "Location" },
   { to: "/contacto", icon: Mail, es: "Contactos", en: "Contact" },
 ] as const; const iconLinkClass = "flex size-9 items-center justify-center rounded-full border sm:size-11 border-primary-foreground/35 text-primary-foreground transition-colors hover:border-gold hover:text-gold";
 
@@ -81,7 +83,7 @@ export function Header() {
     <header
       className={`${isHome ? "sticky" : "fixed inset-x-0"} top-0 z-50 h-16 border-b border-primary-foreground/10 bg-navy text-primary-foreground transition-shadow duration-300 sm:h-[4.5rem] ${scrolled ? "shadow-lg" : ""}`}
     >
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6">
+      <div className="mx-auto flex h-full max-w-[1600px] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6">
         <Link to="/" className="block shrink-0 leading-none">
           <img
             src="/images/logo-virreynal-hotel-suites.png"
@@ -92,6 +94,7 @@ export function Header() {
           />
         </Link>
 
+        <nav className="hidden items-center gap-3 xl:flex" aria-label="Principal">{nav.map((n) => (<Link key={n.label} to={n.to} hash={n.hash} className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.08em] text-primary-foreground/85 transition hover:text-gold">{n.label}</Link>))}</nav>
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <div className="relative" ref={languageMenuRef}>
             <button
@@ -157,7 +160,7 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-label={t(open ? "Cerrar menú" : "Abrir menú", open ? "Close menu" : "Open menu")}
             aria-expanded={open}
-            className="flex size-11 items-center justify-center text-primary-foreground transition-colors duration-300 hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className="flex size-11 items-center justify-center text-primary-foreground xl:hidden transition-colors duration-300 hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
