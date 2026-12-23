@@ -79,23 +79,20 @@ export function Header() {
 
   return (
     <header
-      className={`${isHome ? "sticky" : "fixed inset-x-0"} top-0 z-50 border-b border-primary-foreground/10 bg-navy text-primary-foreground transition-shadow duration-300 ${scrolled ? "shadow-lg" : ""}`}
+      className={`${isHome ? "sticky" : "fixed inset-x-0"} top-0 z-50 h-16 border-b border-primary-foreground/10 bg-navy text-primary-foreground transition-shadow duration-300 sm:h-[4.5rem] ${scrolled ? "shadow-lg" : ""}`}
     >
-      <div
-        className={`mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 ${isHome ? "h-[4.25rem]" : "h-14 sm:h-16"
-          }`}
-      >
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6">
         <Link to="/" className="block shrink-0 leading-none">
           <img
             src="/images/logo-virreynal-hotel-suites.png"
             alt="Hotel Suites Virreynal"
             width={2752}
             height={726}
-            className={`w-auto ${isHome ? "h-11 sm:h-14" : "h-10 sm:h-12"}`}
+            className="block h-9 w-auto object-contain sm:h-11"
           />
         </Link>
 
-        <div className="flex items-center gap-1 sm:gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <div className="relative" ref={languageMenuRef}>
             <button
               ref={languageTriggerRef}
