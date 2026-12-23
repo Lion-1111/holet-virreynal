@@ -201,6 +201,17 @@ body:has(.christmas-scene--intro) .whatsapp-button, html.christmas-intro-active 
   animation-play-state: paused;
 }
 
+/* Portada en escritorio: fotos del hotel en fundido suave con un acercamiento lento. */
+.hero-reel-photo {
+  opacity: 0;
+  transition: opacity 1500ms ease;
+  animation: hero-ken-burns 24s ease-in-out infinite alternate;
+}
+
+.hero-reel-photo[data-active="true"] {
+  opacity: 1;
+}
+
 .hero-caption-enter {
   animation: hero-caption-rise 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -711,6 +722,7 @@ body:has(.christmas-scene--intro) .whatsapp-button, html.christmas-intro-active 
   .hero-image,
   .hero-enter,
   .hero-reel-img,
+  .hero-reel-photo,
   .hero-caption-enter,
   .hero-progress-fill,
   .page-enter,

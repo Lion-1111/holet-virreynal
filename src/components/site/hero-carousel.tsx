@@ -1,8 +1,79 @@
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { media } from "@/lib/media";
 import { useSiteLanguage } from "@/lib/site-language";
 
+const HERO_VIDEO_SRC = "/hotel-virreynal-fachada-restaurante-celular-optimizado.mp4";
+const HERO_VIDEO_POSTER = "/images/hero-video-poster.jpg";
+// Mismo corte que el breakpoint `md` de Tailwind que ya separa celular y escritorio en la portada.
+const DESKTOP_MEDIA_QUERY = "(min-width: 768px)";
+const PHOTO_INTERVAL_MS = 6000;
+
+const heroPhotos = [
+  media.fachada,
+  media.patioTragaluz,
+  media.mesaTalavera,
+  media.nocheCantante,
+  media.escalera,
+  media.patioEvento,
+] as const;
+
+// "pending" es el estado del HTML del servidor y de la hidratación: muestra el póster en
+// celular y las fotos en escritorio sin montar el video, así no se descarga en computadora.
+type HeroViewport = "pending" | "mobile" | "desktop";
+
+function subscribeToViewport(onChange: () => void) {
+  const query = window.matchMedia(DESKTOP_MEDIA_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function getViewportSnapshot(): HeroViewport {
+  return window.matchMedia(DESKTOP_MEDIA_QUERY).matches ? "desktop" : "mobile";
+}
+
+function getServerViewportSnapshot(): HeroViewport {
+  return "pending";
+}
+
+function HeroPhotoReel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % heroPhotos.length);
+    }, PHOTO_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <div aria-hidden="true" className="absolute inset-0">
+      {heroPhotos.map((src, index) => (
+        <img
+          key={src}
+          src={src}
+          alt=""
+          loading={index === 0 ? "eager" : "lazy"}
+          fetchPriority={index === 0 ? "high" : "low"}
+          decoding="async"
+          data-active={index === activeIndex}
+          className="hero-reel-photo absolute inset-0 size-full object-cover object-center"
+        />
+      ))}
+    </div>
+  );
+}
+
 export function HeroCarousel() {
   const { t } = useSiteLanguage();
+  const viewport = useSyncExternalStore(
+    subscribeToViewport,
+    getViewportSnapshot,
+    getServerViewportSnapshot,
+  );
+  const showVideo = viewport !== "desktop";
+  const showPhotoReel = viewport !== "mobile";
+
   return (
     <section
       aria-label={t(
@@ -12,17 +83,25 @@ export function HeroCarousel() {
       data-hero-video
       className="relative aspect-[9/11] overflow-hidden bg-navy md:aspect-auto md:h-[min(70vh,680px)]"
     >
-      <video
-        src="/hotel-virreynal-fachada-restaurante-celular-optimizado.mp4"
-        poster="/images/hero-video-poster.jpg"
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-        className="hero-reel-video absolute inset-0 size-full object-cover object-center"
-      />
+      {showVideo && (
+        <video
+          key="hero-video"
+          {...(viewport === "mobile" ? { src: HERO_VIDEO_SRC } : {})}
+          poster={HERO_VIDEO_POSTER}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          className="hero-reel-video absolute inset-0 size-full object-cover object-center md:hidden"
+        />
+      )}
+      {showPhotoReel && (
+        <div key="hero-photos" className="absolute inset-0 hidden md:block">
+          <HeroPhotoReel />
+        </div>
+      )}
       <div className="absolute inset-0 bg-linear-to-t from-navy/25 via-navy/5 to-transparent" />
 
       <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-14 pr-16 text-primary-foreground sm:px-8 sm:pb-16 sm:pr-20 md:px-12 md:pb-40">
