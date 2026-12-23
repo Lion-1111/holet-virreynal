@@ -65,12 +65,18 @@ jobs:
           '''
           guardar('src/components/site/hero-carousel.tsx', hero)
           p='src/components/site/header.tsx'; s=leer(p)
-          assert 'BedDouble,' in s
-          s=s.replace('  BedDouble,\n','  BedDouble,\n  Images,\n  MapPin,\n',1)
-          s=s.replace('{ to: "/contacto", label: "Contacto"','{ to: "/galeria", label: "Galería", icon: Images },\n  { to: "/contacto", label: "Ubicación", icon: MapPin },\n  { to: "/contacto", label: "Contacto"',1)
+          if 'Images' not in s:
+              s=s.replace('Globe,','Globe, Images,',1)
+          contacto='  { to: "/contacto", icon: Phone, es: "Contacto", en: "Contact" },'
+          assert contacto in s, 'No se encontró Contacto en nav'
+          if 'Galería' not in s:
+              s=s.replace(contacto,'  { to: "/galeria", icon: Images, es: "Galería", en: "Gallery" },\n  { to: "/contacto", hash: "ubicacion", icon: MapPin, es: "Ubicación", en: "Location" },\n'+contacto,1)
           assert 'Galería' in s and 'Ubicación' in s
-          s=s.replace('flex h-11 w-11 items-center justify-center rounded-full','flex h-11 w-11 items-center justify-center gap-2 rounded-full lg:w-auto lg:px-3',1)
-          s=s.replace('<Icon className="h-5 w-5" strokeWidth={1.75} />','<Icon className="h-5 w-5 shrink-0" strokeWidth={1.75} /><span className="hidden text-[11px] font-semibold uppercase tracking-[0.14em] lg:inline">{item.label}</span>',1)
+          if 'xl:inline' not in s:
+              cabeza, resto = s.split('nav.map',1)
+              resto2, n = re.subn(r'(<item\.icon[^>]*/>)', r'\1<span className="hidden text-[11px] font-semibold uppercase tracking-[0.12em] xl:inline">{item.label}</span>', resto, count=1)
+              assert n==1, 'No se encontró item.icon tras nav.map'
+              s=cabeza+'nav.map'+resto2
           guardar(p,s)
           p='src/routes/nosotros.tsx'; s=leer(p)
           parrafo='Ha sido sede de innumerables eventos sociales, culturales, gastronómicos y políticos. Su arquitectura forma parte del patrimonio cultural de Teziutlán, ya que en sus instalaciones se exhiben pinturas al óleo sobre corcho realizados por el pintor poblano Faustino Salazar García.'
