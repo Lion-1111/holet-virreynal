@@ -1,0 +1,22 @@
+name: Borrar fotos
+on:
+  push:
+    paths: ['.github/workflows/borrar-fotos.yml']
+permissions:
+  contents: write
+jobs:
+  borrar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Borrar pareja y Birthday verde, entrada nítida
+        run: |
+          rm -f src/assets/eventos-reales/google-foto-15-video-hola_mercadito.jpg src/assets/eventos-reales/google-foto-25-video-ballontastic.party.jpg public/images/hero/images_entrance.jpg public/images/hero/image-3d993308.png
+          sed -i 's|/images/hero/image-3d993308.png|/images/fachada.jpg|' src/components/site/hero-carousel.tsx
+          grep -q '/images/fachada.jpg' src/components/site/hero-carousel.tsx
+          rm .github/workflows/borrar-fotos.yml
+          git config user.name "Leo"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Borrar fotos pareja y Birthday verde; entrada con banderas nítida"
+          git push
