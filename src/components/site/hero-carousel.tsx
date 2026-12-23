@@ -32,7 +32,7 @@ function getServerViewportSnapshot(): HeroViewport {
 }
 
 function HeroPhotoReel() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const [activeIndex, setActiveIndex] = useState(0);
   const go = (d: number) => setActiveIndex((i) => (i + d + heroPhotos.length) % heroPhotos.length);
   useEffect(() => {
@@ -47,8 +47,8 @@ function HeroPhotoReel() {
           <img key={photo.src} src={photo.src} alt={photo.alt} className="h-full w-full shrink-0 object-cover" loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} />
         ))}
       </div>
-      <button type="button" aria-label="Foto anterior" onClick={() => go(-1)} className="absolute left-5 top-1/2 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur transition hover:bg-black/60"><ChevronLeft className="size-6" /></button>
-      <button type="button" aria-label="Foto siguiente" onClick={() => go(1)} className="absolute right-5 top-1/2 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur transition hover:bg-black/60"><ChevronRight className="size-6" /></button>
+      <button type="button" aria-label="Foto anterior" onClick={() => go(-1)} className="absolute left-5 top-1/2 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur transition hover:bg-black/60"><span aria-hidden="true" className="text-3xl leading-none">‹</span></button>
+      <button type="button" aria-label="Foto siguiente" onClick={() => go(1)} className="absolute right-5 top-1/2 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur transition hover:bg-black/60"><span aria-hidden="true" className="text-3xl leading-none">›</span></button>
       <div className="absolute bottom-24 left-1/2 z-20 flex -translate-x-1/2 gap-2">
         {heroPhotos.map((photo, index) => (
           <button key={photo.src} type="button" aria-label={`Ir a la foto ${index + 1}`} onClick={() => setActiveIndex(index)} className={index === activeIndex ? "h-2.5 w-8 rounded-full bg-gold transition-all" : "size-2.5 rounded-full bg-white/60 transition-all hover:bg-white"} />
