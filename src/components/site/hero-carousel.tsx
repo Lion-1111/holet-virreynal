@@ -5,7 +5,8 @@ const HERO_VIDEO_SRC = "/hotel-virreynal-fachada-restaurante-celular-optimizado.
 const HERO_VIDEO_POSTER = "/images/hero-video-poster.jpg";
 // Mismo corte que el breakpoint `md` de Tailwind que ya separa celular y escritorio en la portada.
 const DESKTOP_MEDIA_QUERY = "(min-width: 768px)";
-const PHOTO_INTERVAL_MS = 6000;
+// Slider tipo Hoteles Único: cada foto cambia cada 5s y desliza en horizontal en 0.9s.
+const PHOTO_INTERVAL_MS = 5000;
 
 const heroPhotos = [
   {
@@ -36,94 +37,150 @@ function getServerViewportSnapshot(): HeroViewport {
   return "pending";
 }
 
-function HeroPhotoReel() {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex((index) => (index + 1) % heroPhotos.length);
-    }, PHOTO_INTERVAL_MS);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  return (
-    <div className="absolute inset-0">
-      {heroPhotos.map((photo, index) => (
-        <img
-          key={photo.src}
-          src={photo.src}
-          alt={photo.alt}
-          loading={index === 0 ? "eager" : "lazy"}
-          fetchPriority={index === 0 ? "high" : "low"}
-          decoding="async"
-          data-active={index === activeIndex}
-          className="hero-reel-photo absolute inset-0 size-full object-cover object-center"
-        />
-      ))}
-    </div>
-  );
-}
-
 export function HeroCarousel() {
-  const { t } = useSiteLanguage();
+  const { language, t } = useSiteLanguage();
   const viewport = useSyncExternalStore(
     subscribeToViewport,
     getViewportSnapshot,
     getServerViewportSnapshot,
   );
-  const showVideo = viewport !== "desktop";
-  const showPhotoReel = viewport !== "mobile";
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (viewport !== "desktop" || isPaused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const interval = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % heroPhotos.length);
+    }, PHOTO_INTERVAL_MS);
+    return () => window.clearInterval(interval);
+  }, [viewport, isPaused, activeIndex]);
+
+  const goToPhoto = (index: number) =>
+    setActiveIndex((index + heroPhotos.length) % heroPhotos.length);
 
   return (
     <section
-      aria-label={t(
-        "Presentación del Hotel Suites Virreynal",
-        "Hotel Suites Virreynal introduction",
-      )}
-      data-hero-video
-      className="relative aspect-[9/11] overflow-hidden bg-navy md:aspect-auto md:h-[min(70vh,680px)]"
+      className="relative min-h-[92svh] overflow-hidden bg-[#071a33] text-white md:min-h-[100svh]"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
     >
-      {showVideo && (
-        <video
-          key="hero-video"
-          {...(viewport === "mobile" ? { src: HERO_VIDEO_SRC } : {})}
-          poster={HERO_VIDEO_POSTER}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          className="hero-reel-video absolute inset-0 size-full object-cover object-center md:hidden"
-        />
-      )}
-      {showPhotoReel && (
-        <div key="hero-photos" className="absolute inset-0 hidden md:block">
-          <HeroPhotoReel />
-        </div>
-      )}
-      <div className="absolute inset-0 bg-linear-to-t from-navy/25 via-navy/5 to-transparent" />
-
-      <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-5 pb-14 pr-16 text-primary-foreground sm:px-8 sm:pb-16 sm:pr-20 md:px-12 md:pb-40">
-        <div className="max-w-2xl">
-          <p className="eyebrow text-[0.62rem] tracking-[0.14em] text-gold sm:text-xs">
-            {t("Teziutlán · Puebla · México", "Teziutlán · Puebla · Mexico")}
+      <div className="absolute inset-0">
+        {viewport !== "mobile" && (
+          <div className="hero-reel hidden h-full overflow-hidden md:block">
+            <div
+              className="flex h-full transition-transform duration-[900ms] ease-in-out"
+              style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+            >
+              {heroPhotos.map((photo, index) => (
+                <img
+                  key={photo.src}
+                  src={photo.src}
+                  alt={photo.alt}
+                  aria-hidden={index !== activeIndex}
+                  className="hero-reel-photo h-full w-full shrink-0 object-cover"
+                  loading={index === 0 ? "eager" : "lazy"}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+        {viewport === "pending" && (
+          <img
+            src={HERO_VIDEO_POSTER}
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover md:hidden"
+          />
+        )}
+        {viewport === "mobile" && (
+          <video
+            className="h-full w-full object-cover"
+            src={HERO_VIDEO_SRC}
+            poster={HERO_VIDEO_POSTER}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label="Video de la fachada y el restaurante del Hotel Suites Virreynal"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#071a33]/55 via-[#071a33]/25 to-transparent md:from-[#071a33]/45 md:via-[#071a33]/20" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#071a33]/70 to-transparent" />
+      </div>
+      <div className="relative z-10 mx-auto flex min-h-[92svh] w-full max-w-7xl flex-col justify-end px-5 pb-36 pt-32 sm:px-8 md:min-h-[100svh] md:items-center md:justify-center md:px-10 md:pb-28 md:pt-32 md:text-center">
+        <div key={activeIndex} className="max-w-3xl md:mx-auto">
+          <p className="hero-fade-down mb-5 text-xs font-semibold uppercase tracking-[0.32em] text-[#d7b56d] sm:text-sm">
+            Teziutlán · Puebla · México
           </p>
-          <h1 className="hero-shadow mt-2 text-[1.7rem] leading-[1.04] sm:text-5xl md:text-6xl">
-            {t(
-              "Siempre comprometidos con la calidad en el servicio",
-              "Always committed to quality service",
-            )}
+          <h1
+            className="hero-fade-down font-display text-5xl font-semibold leading-[0.95] tracking-tight text-white drop-shadow-lg sm:text-7xl lg:text-8xl"
+            style={{ animationDelay: "0.15s" }}
+          >
+            {t.heroTitle}
           </h1>
-          <p className="mt-3 hidden max-w-xl text-sm leading-relaxed text-primary-foreground/90 md:block">
-            {t(
-              "En el Hotel Suites Virreynal de Teziutlán le ofrecemos la estancia placentera que requiere su viaje de negocios, familiar o descanso.",
-              "At Hotel Suites Virreynal in Teziutlán, enjoy a pleasant stay for business, family travel, or a well-earned rest.",
-            )}
+          <p
+            className="hero-fade-down mt-6 max-w-2xl text-base leading-7 text-white/90 sm:text-lg md:mx-auto"
+            style={{ animationDelay: "0.3s" }}
+          >
+            {t.heroSubtitle}
           </p>
+          <div
+            className="hero-fade-up mt-8 hidden items-center justify-center gap-4 md:flex"
+            style={{ animationDelay: "0.45s" }}
+          >
+            <a
+              href="#reserva"
+              className="rounded-full bg-[#c9a24b] px-7 py-3 text-sm font-semibold uppercase tracking-wider text-[#071a33] transition hover:bg-[#d7b56d]"
+            >
+              {language === "en" ? "Book now" : "Reservar"}
+            </a>
+            <a
+              href="/habitaciones"
+              className="rounded-full border border-white/70 px-7 py-3 text-sm font-semibold uppercase tracking-wider text-white transition hover:bg-white/10"
+            >
+              {language === "en" ? "View rooms" : "Ver habitaciones"}
+            </a>
+          </div>
         </div>
       </div>
+      {viewport === "desktop" && (
+        <>
+          <button
+            type="button"
+            onClick={() => goToPhoto(activeIndex - 1)}
+            aria-label={language === "en" ? "Previous photo" : "Foto anterior"}
+            className="absolute left-5 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-[#071a33]/35 text-2xl leading-none text-white backdrop-blur transition hover:bg-[#071a33]/60 md:flex"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onClick={() => goToPhoto(activeIndex + 1)}
+            aria-label={language === "en" ? "Next photo" : "Foto siguiente"}
+            className="absolute right-5 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-[#071a33]/35 text-2xl leading-none text-white backdrop-blur transition hover:bg-[#071a33]/60 md:flex"
+          >
+            ›
+          </button>
+          <div className="absolute bottom-24 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2.5 md:flex">
+            {heroPhotos.map((photo, index) => (
+              <button
+                key={photo.src}
+                type="button"
+                onClick={() => goToPhoto(index)}
+                aria-label={`${language === "en" ? "Go to photo" : "Ir a la foto"} ${index + 1}`}
+                aria-current={index === activeIndex}
+                className={`h-2.5 rounded-full transition-all duration-500 ${
+                  index === activeIndex
+                    ? "w-8 bg-[#d7b56d]"
+                    : "w-2.5 bg-white/50 hover:bg-white/80"
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }
