@@ -12,8 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AvisoDePrivacidadRouteImport } from './routes/aviso-de-privacidad'
 import { Route as ContactoRouteImport } from './routes/contacto'
-import { Route as GaleriaRouteImport } from './routes/galeria' import { Route as NosotrosRouteImport } from './routes/nosotros' import { Route as ExperienciasRouteImport } from './routes/experiencias' import { Route as RestauranteRouteImport } from './routes/restaurante' import { Route as EventosRouteImport } from './routes/eventos'
+import { Route as EventosRouteImport } from './routes/eventos'
+import { Route as ExperienciasRouteImport } from './routes/experiencias'
+import { Route as GaleriaRouteImport } from './routes/galeria'
 import { Route as HabitacionesRouteImport } from './routes/habitaciones'
+import { Route as NosotrosRouteImport } from './routes/nosotros'
+import { Route as RestauranteRouteImport } from './routes/restaurante'
 import { Route as TerminosYCondicionesRouteImport } from './routes/terminos-y-condiciones'
 
 const IndexRoute = IndexRouteImport.update({
@@ -31,14 +35,34 @@ const ContactoRoute = ContactoRouteImport.update({
   path: '/contacto',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EventosRoute = EventosRouteImport.update({
+  id: '/eventos',
+  path: '/eventos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperienciasRoute = ExperienciasRouteImport.update({
+  id: '/experiencias',
+  path: '/experiencias',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GaleriaRoute = GaleriaRouteImport.update({
   id: '/galeria',
   path: '/galeria',
   getParentRoute: () => rootRouteImport,
 } as any)
-const NosotrosRoute = NosotrosRouteImport.update({ id: '/nosotros', path: '/nosotros', getParentRoute: () => rootRouteImport, } as any) const ExperienciasRoute = ExperienciasRouteImport.update({ id: '/experiencias', path: '/experiencias', getParentRoute: () => rootRouteImport, } as any) const RestauranteRoute = RestauranteRouteImport.update({ id: '/restaurante', path: '/restaurante', getParentRoute: () => rootRouteImport, } as any) const EventosRoute = EventosRouteImport.update({ id: '/eventos', path: '/eventos', getParentRoute: () => rootRouteImport, } as any) const HabitacionesRoute = HabitacionesRouteImport.update({
+const HabitacionesRoute = HabitacionesRouteImport.update({
   id: '/habitaciones',
   path: '/habitaciones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NosotrosRoute = NosotrosRouteImport.update({
+  id: '/nosotros',
+  path: '/nosotros',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestauranteRoute = RestauranteRouteImport.update({
+  id: '/restaurante',
+  path: '/restaurante',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TerminosYCondicionesRoute = TerminosYCondicionesRouteImport.update({
@@ -51,16 +75,24 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aviso-de-privacidad': typeof AvisoDePrivacidadRoute
   '/contacto': typeof ContactoRoute
+  '/eventos': typeof EventosRoute
+  '/experiencias': typeof ExperienciasRoute
   '/galeria': typeof GaleriaRoute
-  '/nosotros': typeof NosotrosRoute '/experiencias': typeof ExperienciasRoute '/restaurante': typeof RestauranteRoute '/eventos': typeof EventosRoute '/habitaciones': typeof HabitacionesRoute
+  '/habitaciones': typeof HabitacionesRoute
+  '/nosotros': typeof NosotrosRoute
+  '/restaurante': typeof RestauranteRoute
   '/terminos-y-condiciones': typeof TerminosYCondicionesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aviso-de-privacidad': typeof AvisoDePrivacidadRoute
   '/contacto': typeof ContactoRoute
+  '/eventos': typeof EventosRoute
+  '/experiencias': typeof ExperienciasRoute
   '/galeria': typeof GaleriaRoute
-  '/nosotros': typeof NosotrosRoute '/experiencias': typeof ExperienciasRoute '/restaurante': typeof RestauranteRoute '/eventos': typeof EventosRoute '/habitaciones': typeof HabitacionesRoute
+  '/habitaciones': typeof HabitacionesRoute
+  '/nosotros': typeof NosotrosRoute
+  '/restaurante': typeof RestauranteRoute
   '/terminos-y-condiciones': typeof TerminosYCondicionesRoute
 }
 export interface FileRoutesById {
@@ -68,8 +100,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/aviso-de-privacidad': typeof AvisoDePrivacidadRoute
   '/contacto': typeof ContactoRoute
+  '/eventos': typeof EventosRoute
+  '/experiencias': typeof ExperienciasRoute
   '/galeria': typeof GaleriaRoute
-  '/nosotros': typeof NosotrosRoute '/experiencias': typeof ExperienciasRoute '/restaurante': typeof RestauranteRoute '/eventos': typeof EventosRoute '/habitaciones': typeof HabitacionesRoute
+  '/habitaciones': typeof HabitacionesRoute
+  '/nosotros': typeof NosotrosRoute
+  '/restaurante': typeof RestauranteRoute
   '/terminos-y-condiciones': typeof TerminosYCondicionesRoute
 }
 export interface FileRouteTypes {
@@ -78,24 +114,36 @@ export interface FileRouteTypes {
     | '/'
     | '/aviso-de-privacidad'
     | '/contacto'
+    | '/eventos'
+    | '/experiencias'
     | '/galeria'
     | '/habitaciones'
+    | '/nosotros'
+    | '/restaurante'
     | '/terminos-y-condiciones'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/aviso-de-privacidad'
     | '/contacto'
+    | '/eventos'
+    | '/experiencias'
     | '/galeria'
     | '/habitaciones'
+    | '/nosotros'
+    | '/restaurante'
     | '/terminos-y-condiciones'
   id:
     | '__root__'
     | '/'
     | '/aviso-de-privacidad'
     | '/contacto'
+    | '/eventos'
+    | '/experiencias'
     | '/galeria'
     | '/habitaciones'
+    | '/nosotros'
+    | '/restaurante'
     | '/terminos-y-condiciones'
   fileRoutesById: FileRoutesById
 }
@@ -103,8 +151,12 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AvisoDePrivacidadRoute: typeof AvisoDePrivacidadRoute
   ContactoRoute: typeof ContactoRoute
+  EventosRoute: typeof EventosRoute
+  ExperienciasRoute: typeof ExperienciasRoute
   GaleriaRoute: typeof GaleriaRoute
-  NosotrosRoute: typeof NosotrosRoute ExperienciasRoute: typeof ExperienciasRoute RestauranteRoute: typeof RestauranteRoute EventosRoute: typeof EventosRoute HabitacionesRoute: typeof HabitacionesRoute
+  HabitacionesRoute: typeof HabitacionesRoute
+  NosotrosRoute: typeof NosotrosRoute
+  RestauranteRoute: typeof RestauranteRoute
   TerminosYCondicionesRoute: typeof TerminosYCondicionesRoute
 }
 
@@ -131,6 +183,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/eventos': {
+      id: '/eventos'
+      path: '/eventos'
+      fullPath: '/eventos'
+      preLoaderRoute: typeof EventosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experiencias': {
+      id: '/experiencias'
+      path: '/experiencias'
+      fullPath: '/experiencias'
+      preLoaderRoute: typeof ExperienciasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/galeria': {
       id: '/galeria'
       path: '/galeria'
@@ -138,11 +204,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GaleriaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/nosotros': { filePath: '/nosotros', children: undefined, preLoaderRoute: NosotrosRouteImport, parentRoute: rootRouteImport, }, '/experiencias': { filePath: '/experiencias', children: undefined, preLoaderRoute: ExperienciasRouteImport, parentRoute: rootRouteImport, }, '/restaurante': { filePath: '/restaurante', children: undefined, preLoaderRoute: RestauranteRouteImport, parentRoute: rootRouteImport, }, '/eventos': { filePath: '/eventos', children: undefined, preLoaderRoute: EventosRouteImport, parentRoute: rootRouteImport, }, '/habitaciones': {
+    '/habitaciones': {
       id: '/habitaciones'
       path: '/habitaciones'
       fullPath: '/habitaciones'
       preLoaderRoute: typeof HabitacionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nosotros': {
+      id: '/nosotros'
+      path: '/nosotros'
+      fullPath: '/nosotros'
+      preLoaderRoute: typeof NosotrosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restaurante': {
+      id: '/restaurante'
+      path: '/restaurante'
+      fullPath: '/restaurante'
+      preLoaderRoute: typeof RestauranteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terminos-y-condiciones': {
@@ -159,8 +239,12 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AvisoDePrivacidadRoute: AvisoDePrivacidadRoute,
   ContactoRoute: ContactoRoute,
+  EventosRoute: EventosRoute,
+  ExperienciasRoute: ExperienciasRoute,
   GaleriaRoute: GaleriaRoute,
-  NosotrosRoute: NosotrosRoute, ExperienciasRoute: ExperienciasRoute, RestauranteRoute: RestauranteRoute, EventosRoute: EventosRoute, HabitacionesRoute: HabitacionesRoute,
+  HabitacionesRoute: HabitacionesRoute,
+  NosotrosRoute: NosotrosRoute,
+  RestauranteRoute: RestauranteRoute,
   TerminosYCondicionesRoute: TerminosYCondicionesRoute,
 }
 export const routeTree = rootRouteImport
