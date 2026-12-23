@@ -45,7 +45,7 @@ function HeroPhotoReel() {
     <div className="absolute inset-0 hidden overflow-hidden md:block">
       <div className="flex h-full transition-transform duration-[900ms] ease-in-out" style={{ transform: `translateX(-${activeIndex * 100}%)` }}>
         {heroPhotos.map((photo, index) => (
-          {index === 0 ? (<div key={photo.src} className="relative h-full w-full shrink-0 overflow-hidden bg-navy"><img src={photo.src} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl" /><img src={photo.src} alt={photo.alt} className="relative h-full w-full object-contain" loading="eager" fetchPriority="high" /></div>) : (<img key={photo.src} src={photo.src} alt={photo.alt} className="h-full w-full shrink-0 object-cover" loading="lazy" />)}
+          index === 0 ? (<div key={photo.src} className="relative h-full w-full shrink-0 overflow-hidden bg-navy"><img src={photo.src} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl" /><img src={photo.src} alt={photo.alt} className="relative h-full w-full object-contain" loading="eager" fetchPriority="high" /></div>) : (<img key={photo.src} src={photo.src} alt={photo.alt} className="h-full w-full shrink-0 object-cover" loading="lazy" />)
         ))}
       </div>
       <button type="button" aria-label="Foto anterior" onClick={() => go(-1)} className="absolute left-5 top-1/2 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur transition hover:bg-black/60"><span aria-hidden="true" className="text-3xl leading-none">‹</span></button>
