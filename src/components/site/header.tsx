@@ -79,15 +79,7 @@ export function Header() {
 
   return (
     <header
-      className={
-        isHome
-          ? `sticky top-0 z-50 border-b border-navy/10 bg-white text-navy transition-shadow duration-300 ${scrolled ? "shadow-md" : ""
-          }`
-          : `fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open
-            ? "bg-navy/95 shadow-lg backdrop-blur"
-            : "bg-linear-to-b from-navy/70 to-transparent"
-          }`
-      }
+      className={`${isHome ? "sticky" : "fixed inset-x-0"} top-0 z-50 border-b border-primary-foreground/10 bg-navy text-primary-foreground transition-shadow duration-300 ${scrolled ? "shadow-lg" : ""}`}
     >
       <div
         className={`mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 ${isHome ? "h-[4.25rem]" : "h-14 sm:h-16"
@@ -99,7 +91,7 @@ export function Header() {
             alt="Hotel Suites Virreynal"
             width={2752}
             height={726}
-            className={`w-auto ${isHome ? "h-11 sm:h-14" : "h-10 sm:h-12 [filter:brightness(0)_invert(1)]"}`}
+            className={`w-auto ${isHome ? "h-11 sm:h-14" : "h-10 sm:h-12"}`}
           />
         </Link>
 
@@ -112,10 +104,7 @@ export function Header() {
               aria-label={isEnglish ? "Choose language" : "Elegir idioma"}
               aria-expanded={languageOpen}
               aria-controls={languageOpen ? "language-menu" : undefined}
-              className={`inline-flex min-h-11 items-center gap-1.5 px-2 text-xs font-semibold tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${isHome
-                ? "text-navy hover:text-terracotta"
-                : "text-primary-foreground hover:text-gold"
-                }`}
+              className="inline-flex min-h-11 items-center gap-1.5 px-2 text-xs font-semibold tracking-wide text-primary-foreground transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               <Globe className="size-4" aria-hidden="true" />
               <span>{isEnglish ? "EN" : "ES"}</span>
@@ -171,8 +160,7 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-label={t(open ? "Cerrar menú" : "Abrir menú", open ? "Close menu" : "Open menu")}
             aria-expanded={open}
-            className={`flex size-11 items-center justify-center transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${isHome ? "text-navy hover:text-terracotta" : "text-primary-foreground hover:text-gold"
-              }`}
+            className="flex size-11 items-center justify-center text-primary-foreground transition-colors duration-300 hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
