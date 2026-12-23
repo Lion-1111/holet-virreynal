@@ -25,7 +25,9 @@ describe("Header", () => {
   it("shows the hotel logo and the menu toggle on the home page", () => {
     renderHeader("/");
 
-    expect(screen.getByText("Virreynal")).toBeInTheDocument();
+    const logo = screen.getByRole("img", { name: "Hotel Suites Virreynal" });
+    expect(logo).toHaveAttribute("src", "/images/logo-virreynal-hotel-suites.png");
+    expect(logo.closest("a")).toHaveAttribute("href", "/");
     expect(screen.getByRole("button", { name: "Abrir menú" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Elegir idioma" })).toHaveTextContent("ES");
     expect(screen.getByRole("banner")).toHaveClass("sticky");

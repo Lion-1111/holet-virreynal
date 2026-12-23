@@ -93,14 +93,14 @@ export function Header() {
         className={`mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 ${isHome ? "h-[4.25rem]" : "h-14 sm:h-16"
           }`}
       >
-        <Link to="/" className={`leading-none ${isHome ? "text-navy" : "text-primary-foreground"}`}>
-          <span className="block font-display text-2xl italic sm:text-[1.75rem]">Virreynal</span>
-          <span
-            className={`eyebrow mt-1 block text-[0.42rem] sm:text-[0.5rem] ${isHome ? "text-terracotta" : "text-gold"
-              }`}
-          >
-            HOTEL SUITES
-          </span>
+        <Link to="/" className="block shrink-0 leading-none">
+          <img
+            src="/images/logo-virreynal-hotel-suites.png"
+            alt="Hotel Suites Virreynal"
+            width={1074}
+            height={299}
+            className={`w-auto ${isHome ? "h-11 sm:h-14" : "h-10 sm:h-12"}`}
+          />
         </Link>
 
         <div className="flex items-center gap-1 sm:gap-4">
