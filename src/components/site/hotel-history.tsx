@@ -327,7 +327,7 @@ function SlideCopy({ slide }: { slide: HistorySlide }) {
       </h3>
       <div className="mt-4 h-px w-16 bg-gold sm:mt-6" />
       <p className="mt-4 max-w-md text-base leading-relaxed text-primary-foreground/85 sm:mt-6 sm:text-base">
-        {t(slide.text, slide.textEn)}
+        {t(slide.text, slide.textEn)}{(slide.eyebrow.includes("04") || slide.heading.toLowerCase().includes("patrimonio")) ? ` ${t("Ha sido sede de innumerables eventos sociales, culturales, gastronómicos y políticos. Su arquitectura forma parte del patrimonio cultural de Teziutlán, ya que en sus instalaciones se exhiben pinturas al óleo sobre corcho realizados por el pintor poblano Faustino Salazar García.", "It has hosted countless social, cultural, gastronomic and political events. Its architecture is part of Teziutlán's cultural heritage, as its premises display oil-on-cork paintings by Puebla painter Faustino Salazar García.")}` : ""}
       </p>
     </div>
   );
