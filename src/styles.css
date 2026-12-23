@@ -793,3 +793,8 @@ body:has(.christmas-scene--intro) .whatsapp-button, html.christmas-intro-active 
 @media (prefers-reduced-motion: reduce) {
   .hero-fade-down, .hero-fade-up { animation: none; }
 }
+
+/* Slider horizontal: las fotos siempre visibles, desliza la pista. */
+.hero-reel-photo { opacity: 1 !important; transition: none !important; animation: none !important; }
+
+
