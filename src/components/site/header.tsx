@@ -77,11 +77,21 @@ export function Header() {
     };
   }, [open]);
 
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    closeOnDesktop();
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
+
   return (
     <header
       className={`${isHome ? "sticky" : "fixed inset-x-0"} top-0 z-50 h-16 border-b border-primary-foreground/10 bg-navy text-primary-foreground transition-shadow duration-300 sm:h-[4.5rem] ${scrolled ? "shadow-lg" : ""}`}
     >
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6">
+      <div className="relative mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6">
         <Link to="/" className="block shrink-0 leading-none">
           <img
             src="/images/logo-virreynal-hotel-suites.png"
@@ -91,6 +101,23 @@ export function Header() {
             className="block h-9 w-auto object-contain sm:h-11"
           />
         </Link>
+
+        <nav
+          aria-label={t("Navegación principal", "Main navigation")}
+          className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-5 xl:flex 2xl:gap-7"
+        >
+          {nav.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              hash={n.hash}
+              activeOptions={{ exact: true }}
+              className="whitespace-nowrap text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-primary-foreground transition-colors hover:text-gold data-[status=active]:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <div className="relative" ref={languageMenuRef}>
@@ -157,7 +184,7 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-label={t(open ? "Cerrar menú" : "Abrir menú", open ? "Close menu" : "Open menu")}
             aria-expanded={open}
-            className="flex size-11 items-center justify-center text-primary-foreground transition-colors duration-300 hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className="flex size-11 items-center justify-center text-primary-foreground transition-colors duration-300 hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold xl:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
