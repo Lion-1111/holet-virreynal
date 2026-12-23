@@ -9,7 +9,7 @@ const DESKTOP_MEDIA_QUERY = "(min-width: 768px)";
 const PHOTO_INTERVAL_MS = 5000;
 
 const heroPhotos = [
-  { src: "/images/fachada.jpg", alt: "Entrada principal con banderas del Hotel Suites Virreynal" },
+  { src: "/images/hero/browser-download-20261223T183314.149380203Z-1-unnamed.jpg", alt: "Patio del Hotel Suites Virreynal" },
   { src: "/images/hero/image-d4a40f4f.png", alt: "Restaurante del Hotel Suites Virreynal" },
   { src: "/images/hero/image-46efbe66.png", alt: "Salón del Hotel Suites Virreynal" },
 ] as const;
@@ -122,3 +122,4 @@ export function HeroCarousel() {
     </section>
   );
 }
+{ src: "/images/hero/browser-download-20261223T183314.149380203Z-1-unnamed.jpg", alt: "Patio del 
