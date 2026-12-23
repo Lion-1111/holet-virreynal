@@ -18,80 +18,76 @@ jobs:
         run: |
           python3 - <<'PY'
           import pathlib, re
+          NL=chr(10)
           def leer(p): return pathlib.Path(p).read_text()
           def guardar(p,s): pathlib.Path(p).write_text(s)
-          hero = '''import { useEffect, useState } from "react";
-          import { Link } from "@tanstack/react-router";
-          import { ChevronLeft, ChevronRight } from "lucide-react";
-          const heroPhotos = [
-            { src: "/images/hero/image-d4a40f4f.png", alt: "Restaurante del Hotel Suites Virreynal" },
-            { src: "/images/hero/image-46efbe66.png", alt: "Salón del Hotel Suites Virreynal" },
-          ];
-          export function HeroCarousel() {
-            const [index, setIndex] = useState(0);
-            const go = (d: number) => setIndex((i) => (i + d + heroPhotos.length) % heroPhotos.length);
+          # Hero compu: solo restaurante y salón, desliza 0.9s cada 5s, flechas/puntos
+          p='src/components/site/hero-carousel.tsx'; s=leer(p)
+          s=s.replace('const PHOTO_INTERVAL_MS = 6000;','const PHOTO_INTERVAL_MS = 5000;')
+          fotos='const heroPhotos = ['+NL+'  { src: "/images/hero/image-d4a40f4f.png", alt: "Restaurante del Hotel Suites Virreynal" },'+NL+'  { src: "/images/hero/image-46efbe66.png", alt: "Salón del Hotel Suites Virreynal" },'+NL+'] as const;'
+          s,n=re.subn(r'const heroPhotos = \[.*?\] as const;', fotos, s, count=1, flags=re.S); assert n==1
+          if 'ChevronLeft' not in s:
+              s=s.replace('import { useReducedMotion } from "motion/react";','import { useReducedMotion } from "motion/react";'+NL+'import { ChevronLeft, ChevronRight } from "lucide-react";',1)
+          reel='''function HeroPhotoReel() {
+            const prefersReducedMotion = useReducedMotion();
+            const [activeIndex, setActiveIndex] = useState(0);
+            const go = (d: number) => setActiveIndex((i) => (i + d + heroPhotos.length) % heroPhotos.length);
             useEffect(() => {
-              const id = setInterval(() => setIndex((i) => (i + 1) % heroPhotos.length), 5000);
-              return () => clearInterval(id);
-            }, []);
+              if (prefersReducedMotion) return;
+              const id = window.setInterval(() => setActiveIndex((i) => (i + 1) % heroPhotos.length), PHOTO_INTERVAL_MS);
+              return () => window.clearInterval(id);
+            }, [prefersReducedMotion]);
             return (
-              <section className="relative hidden h-[92svh] min-h-[620px] overflow-hidden bg-ink md:block">
-                <style>{`@keyframes fadeInDown{from{opacity:0;transform:translateY(-28px)}to{opacity:1;transform:translateY(0)}}.hero-fade-down{animation:fadeInDown .9s ease both}`}</style>
-                <div className="flex h-full transition-transform duration-[900ms] ease-in-out" style={{ transform: `translateX(-${index * 100}%)` }}>
-                  {heroPhotos.map((p, i) => (
-                    <img key={p.src} src={p.src} alt={p.alt} className="h-full w-full shrink-0 object-cover" loading={i === 0 ? "eager" : "lazy"} />
+              <div className="absolute inset-0 hidden overflow-hidden md:block">
+                <div className="flex h-full transition-transform duration-[900ms] ease-in-out" style={{ transform: `translateX(-${activeIndex * 100}%)` }}>
+                  {heroPhotos.map((photo, index) => (
+                    <img key={photo.src} src={photo.src} alt={photo.alt} className="h-full w-full shrink-0 object-cover" loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} />
                   ))}
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/35" />
-                <div key={index} className="hero-fade-down absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
-                  <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold">Teziutlán · Puebla</p>
-                  <h1 className="mt-4 font-display text-6xl leading-[1.02] lg:text-7xl">Hotel Suites <span className="italic text-gold">Virreynal</span></h1>
-                  <p className="mt-5 max-w-xl text-lg text-white/85">Un refugio colonial entre la niebla de la sierra, a unos pasos del centro histórico.</p>
-                  <div className="mt-8 flex flex-wrap justify-center gap-3">
-                    <Link to="/habitaciones" className="rounded-full bg-gold px-7 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-ink transition hover:bg-white">Reservar ahora</Link>
-                    <Link to="/nosotros" className="rounded-full border border-white/60 px-7 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-white/10">Descubrir el hotel</Link>
-                  </div>
-                </div>
-                <button type="button" aria-label="Foto anterior" onClick={() => go(-1)} className="absolute left-5 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur transition hover:bg-black/60"><ChevronLeft className="h-6 w-6" /></button>
-                <button type="button" aria-label="Foto siguiente" onClick={() => go(1)} className="absolute right-5 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur transition hover:bg-black/60"><ChevronRight className="h-6 w-6" /></button>
-                <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 gap-2">
-                  {heroPhotos.map((p, i) => (
-                    <button key={p.src} type="button" aria-label={`Ir a la foto ${i + 1}`} onClick={() => setIndex(i)} className={i === index ? "h-2.5 w-8 rounded-full bg-gold transition-all" : "h-2.5 w-2.5 rounded-full bg-white/60 transition-all hover:bg-white"} />
+                <button type="button" aria-label="Foto anterior" onClick={() => go(-1)} className="absolute left-5 top-1/2 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur transition hover:bg-black/60"><ChevronLeft className="size-6" /></button>
+                <button type="button" aria-label="Foto siguiente" onClick={() => go(1)} className="absolute right-5 top-1/2 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur transition hover:bg-black/60"><ChevronRight className="size-6" /></button>
+                <div className="absolute bottom-24 left-1/2 z-20 flex -translate-x-1/2 gap-2">
+                  {heroPhotos.map((photo, index) => (
+                    <button key={photo.src} type="button" aria-label={`Ir a la foto ${index + 1}`} onClick={() => setActiveIndex(index)} className={index === activeIndex ? "h-2.5 w-8 rounded-full bg-gold transition-all" : "size-2.5 rounded-full bg-white/60 transition-all hover:bg-white"} />
                   ))}
                 </div>
-              </section>
+              </div>
             );
-          }
-          '''
-          guardar('src/components/site/hero-carousel.tsx', hero)
+          }'''
+          s,n=re.subn(r'function HeroPhotoReel\(\) \{.*?^\}', reel, s, count=1, flags=re.S|re.M); assert n==1, 'reel'
+          if 'hero-fade-down' not in s:
+              s=s.replace('<div className="absolute inset-0 bg-linear-to-t','<style>{`@keyframes fadeInDown{from{opacity:0;transform:translateY(-28px)}to{opacity:1;transform:translateY(0)}}.hero-fade-down{animation:fadeInDown .9s ease both}`}</style>'+NL+'      <div className="absolute inset-0 bg-linear-to-t',1)
+              s=s.replace('<div className="max-w-2xl">','<div className="hero-fade-down max-w-2xl">',1)
+          guardar(p,s)
+          # Menú completo visible en compu
           p='src/components/site/header.tsx'; s=leer(p)
-          if 'Images' not in s:
-              s=s.replace('Globe,','Globe, Images,',1)
+          if 'Images' not in s: s=s.replace('Globe,','Globe, Images,',1)
           contacto='  { to: "/contacto", icon: Mail, es: "Contactos", en: "Contact" },'
-          assert contacto in s, 'No se encontró Contacto en nav'
+          assert contacto in s
           if 'Galería' not in s:
-              s=s.replace(contacto,'  { to: "/galeria", icon: Images, es: "Galería", en: "Gallery" },\n  { to: "/contacto", hash: "ubicacion", icon: MapPin, es: "Ubicación", en: "Location" },\n'+contacto,1)
-          assert 'Galería' in s and 'Ubicación' in s
+              s=s.replace(contacto,'  { to: "/galeria", icon: Images, es: "Galería", en: "Gallery" },'+NL+'  { to: "/contacto", hash: "ubicacion", icon: MapPin, es: "Ubicación", en: "Location" },'+NL+contacto,1)
           if 'aria-label="Principal"' not in s:
               ancla='<div className="flex shrink-0 items-center gap-2 sm:gap-4">'
-              assert ancla in s, 'No se encontró el ancla del menú'
-              menu='<nav className="hidden items-center gap-3 xl:flex" aria-label="Principal">{nav.map((n) => (<Link key={n.label} to={n.to} hash={n.hash} className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.08em] text-primary-foreground/85 transition hover:text-gold">{n.label}</Link>))}</nav>
-        '
-              s=s.replace(ancla,menu+ancla,1); s=s.replace('max-w-7xl','max-w-[1600px]',1); s=s.replace('className="flex size-11 items-center justify-center text-primary-foreground','className="flex size-11 items-center justify-center text-primary-foreground xl:hidden',1)
+              assert ancla in s
+              menu='<nav className="hidden items-center gap-3 xl:flex" aria-label="Principal">{nav.map((n) => (<Link key={n.label} to={n.to} hash={n.hash} className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.08em] text-primary-foreground/85 transition hover:text-gold">{n.label}</Link>))}</nav>'+NL+'        '
+              s=s.replace(ancla,menu+ancla,1)
+              s=s.replace('max-w-7xl','max-w-[1600px]',1)
+              s=s.replace('className="flex size-11 items-center justify-center text-primary-foreground','className="flex size-11 items-center justify-center text-primary-foreground xl:hidden',1)
           guardar(p,s)
+          # Historia último párrafo pinturas
           p='src/routes/nosotros.tsx'; s=leer(p)
           parrafo='Ha sido sede de innumerables eventos sociales, culturales, gastronómicos y políticos. Su arquitectura forma parte del patrimonio cultural de Teziutlán, ya que en sus instalaciones se exhiben pinturas al óleo sobre corcho realizados por el pintor poblano Faustino Salazar García.'
           if parrafo not in s:
-              nuevo, n = re.subn(r'(Desde su apertura.*?</p>)', r'\1\n              <p className="mt-4 text-base leading-relaxed text-ink/75">'+parrafo+'</p>', s, count=1, flags=re.S)
-              assert n==1, 'No se encontró el párrafo de apertura'
-              s=nuevo
+              s,n=re.subn(r'(Desde su apertura.*?</p>)', lambda m: m.group(1)+NL+'              <p className="mt-4 text-base leading-relaxed text-ink/75">'+parrafo+'</p>', s, count=1, flags=re.S)
+              assert n==1, 'historia'
           guardar(p,s)
+          # Eventos fotos reales añadidas, sin tanatología
           fotos=sorted(str(x) for x in pathlib.Path('src/assets/eventos-reales').glob('*.jpg'))
           assert len(fotos)==6, fotos
           assert not any('tanatolog' in f.lower() or 'funeralessanisidro' in f.lower() for f in fotos)
           p='src/routes/eventos.tsx'; s=leer(p)
           if 'eventos-reales' not in s:
-              s=s.replace('export const Route', 'const fotosReales = Object.values(import.meta.glob("../assets/eventos-reales/*.jpg", { eager: true, query: "?url", import: "default" })) as string[];\n\nexport const Route',1)
+              s=s.replace('export const Route','const fotosReales = Object.values(import.meta.glob("../assets/eventos-reales/*.jpg", { eager: true, query: "?url", import: "default" })) as string[];'+NL+NL+'export const Route',1)
               seccion='''<section className="mx-auto max-w-6xl px-6 py-16">
                 <h2 className="font-display text-4xl text-ink">Momentos <span className="italic text-gold">reales</span></h2>
                 <p className="mt-3 max-w-2xl text-ink/70">Celebraciones y encuentros vividos en nuestros salones.</p>
@@ -101,7 +97,7 @@ jobs:
               </section>
               '''
               assert '</main>' in s
-              s=s.replace('</main>', seccion+'</main>',1)
+              s=s.replace('</main>',seccion+'</main>',1)
           guardar(p,s)
           print('Cambios aplicados')
           PY
