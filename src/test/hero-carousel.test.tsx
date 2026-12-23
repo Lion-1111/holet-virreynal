@@ -4,7 +4,6 @@ import { render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { HeroCarousel } from "@/components/site/hero-carousel";
-import { media } from "@/lib/media";
 import { SiteLanguageContext } from "@/lib/site-language";
 import { routeTree } from "@/routeTree.gen";
 
@@ -62,8 +61,11 @@ describe("HeroCarousel", () => {
 
       expect(container.querySelector("video.hero-reel-video")).not.toBeInTheDocument();
       expect(container.innerHTML).not.toContain(".mp4");
-      expect(photos).toHaveLength(6);
-      expect(photos[0]).toHaveAttribute("src", media.fachada);
+      expect(photos).toHaveLength(2);
+      expect(photos[0]).toHaveAttribute("src", "/images/hero-restaurante.png");
+      expect(photos[1]).toHaveAttribute("src", "/images/hero-salon.png");
+      expect(photos[0]).toHaveAccessibleName(/Restaurante del Hotel Suites Virreynal/);
+      expect(photos[1]).toHaveAccessibleName(/Salón del Hotel Suites Virreynal/);
       expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
         "Siempre comprometidos con la calidad en el servicio",
       );
@@ -80,7 +82,8 @@ describe("HeroCarousel", () => {
     );
 
     expect(html).toContain("/images/hero-video-poster.jpg");
-    expect(html).toContain(media.fachada);
+    expect(html).toContain("/images/hero-restaurante.png");
+    expect(html).toContain("/images/hero-salon.png");
     expect(html).not.toContain(".mp4");
   });
 

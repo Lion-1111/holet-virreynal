@@ -1,5 +1,4 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { media } from "@/lib/media";
 import { useSiteLanguage } from "@/lib/site-language";
 
 const HERO_VIDEO_SRC = "/hotel-virreynal-fachada-restaurante-celular-optimizado.mp4";
@@ -9,12 +8,14 @@ const DESKTOP_MEDIA_QUERY = "(min-width: 768px)";
 const PHOTO_INTERVAL_MS = 6000;
 
 const heroPhotos = [
-  media.fachada,
-  media.patioTragaluz,
-  media.mesaTalavera,
-  media.nocheCantante,
-  media.escalera,
-  media.patioEvento,
+  {
+    src: "/images/hero-restaurante.png",
+    alt: "Restaurante del Hotel Suites Virreynal con mesas vestidas y barra de madera",
+  },
+  {
+    src: "/images/hero-salon.png",
+    alt: "Salón del Hotel Suites Virreynal con sillones, mesa de centro y columnas de cantera",
+  },
 ] as const;
 
 // "pending" es el estado del HTML del servidor y de la hidratación: muestra el póster en
@@ -47,12 +48,12 @@ function HeroPhotoReel() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="absolute inset-0">
-      {heroPhotos.map((src, index) => (
+    <div className="absolute inset-0">
+      {heroPhotos.map((photo, index) => (
         <img
-          key={src}
-          src={src}
-          alt=""
+          key={photo.src}
+          src={photo.src}
+          alt={photo.alt}
           loading={index === 0 ? "eager" : "lazy"}
           fetchPriority={index === 0 ? "high" : "low"}
           decoding="async"
