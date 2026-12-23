@@ -67,7 +67,7 @@ jobs:
           p='src/components/site/header.tsx'; s=leer(p)
           if 'Images' not in s:
               s=s.replace('Globe,','Globe, Images,',1)
-          contacto='  { to: "/contacto", icon: Phone, es: "Contacto", en: "Contact" },'
+          contacto='  { to: "/contacto", icon: Mail, es: "Contacto", en: "Contact" },'
           assert contacto in s, 'No se encontró Contacto en nav'
           if 'Galería' not in s:
               s=s.replace(contacto,'  { to: "/galeria", icon: Images, es: "Galería", en: "Gallery" },\n  { to: "/contacto", hash: "ubicacion", icon: MapPin, es: "Ubicación", en: "Location" },\n'+contacto,1)
