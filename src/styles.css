@@ -778,3 +778,18 @@ body:has(.christmas-scene--intro) .whatsapp-button, html.christmas-intro-active 
     transition: none;
   }
 }
+
+/* Hero tipo Hoteles Único: texto fadeInDown y botones fadeInUp. */
+@keyframes hero-fade-in-down {
+  from { opacity: 0; transform: translateY(-32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-fade-in-up {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-fade-down { animation: hero-fade-in-down 0.9s ease both; }
+.hero-fade-up { animation: hero-fade-in-up 0.9s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade-down, .hero-fade-up { animation: none; }
+}
